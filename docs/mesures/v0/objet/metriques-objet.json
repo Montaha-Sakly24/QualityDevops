@@ -1,0 +1,366 @@
+{
+  "commit": "330fa9b408c43e723311d58c0949ffbdc361a451",
+  "typescript": "5.9.3",
+  "totalClasses": 31,
+  "resume": {
+    "backend-main": {
+      "classes": 20,
+      "methodesInstance": 106,
+      "ditNonResolus": 0,
+      "ditMax": 1,
+      "lcomApplicables": 1,
+      "lcomPositifs": 0
+    },
+    "frontend-main": {
+      "classes": 11,
+      "methodesInstance": 56,
+      "ditNonResolus": 0,
+      "ditMax": 0,
+      "lcomApplicables": 0,
+      "lcomPositifs": 0
+    }
+  },
+  "classes": [
+    {
+      "fichier": "backend-main/src/controllers/TaskHistory.controller.ts",
+      "ligne": 7,
+      "classe": "TaskHistoryController",
+      "methodesInstance": 2,
+      "champsInstance": 0,
+      "pairesSansChampCommun": 1,
+      "pairesAvecChampCommun": 0,
+      "dit": 0,
+      "lcom": null
+    },
+    {
+      "fichier": "backend-main/src/controllers/auth.controller.ts",
+      "ligne": 14,
+      "classe": "AuthController",
+      "methodesInstance": 4,
+      "champsInstance": 0,
+      "pairesSansChampCommun": 6,
+      "pairesAvecChampCommun": 0,
+      "dit": 0,
+      "lcom": null
+    },
+    {
+      "fichier": "backend-main/src/controllers/dashboard.controller.ts",
+      "ligne": 28,
+      "classe": "DashboardController",
+      "methodesInstance": 7,
+      "champsInstance": 0,
+      "pairesSansChampCommun": 21,
+      "pairesAvecChampCommun": 0,
+      "dit": 0,
+      "lcom": null
+    },
+    {
+      "fichier": "backend-main/src/controllers/meeting.controller.ts",
+      "ligne": 9,
+      "classe": "MeetingController",
+      "methodesInstance": 6,
+      "champsInstance": 0,
+      "pairesSansChampCommun": 15,
+      "pairesAvecChampCommun": 0,
+      "dit": 0,
+      "lcom": null
+    },
+    {
+      "fichier": "backend-main/src/controllers/report.controller.ts",
+      "ligne": 8,
+      "classe": "ReportController",
+      "methodesInstance": 5,
+      "champsInstance": 0,
+      "pairesSansChampCommun": 10,
+      "pairesAvecChampCommun": 0,
+      "dit": 0,
+      "lcom": null
+    },
+    {
+      "fichier": "backend-main/src/controllers/tasks.controller.ts",
+      "ligne": 12,
+      "classe": "TaskController",
+      "methodesInstance": 6,
+      "champsInstance": 0,
+      "pairesSansChampCommun": 15,
+      "pairesAvecChampCommun": 0,
+      "dit": 0,
+      "lcom": null
+    },
+    {
+      "fichier": "backend-main/src/controllers/userStory.controller.ts",
+      "ligne": 11,
+      "classe": "UserStoryController",
+      "methodesInstance": 5,
+      "champsInstance": 0,
+      "pairesSansChampCommun": 10,
+      "pairesAvecChampCommun": 0,
+      "dit": 0,
+      "lcom": null
+    },
+    {
+      "fichier": "backend-main/src/controllers/validation.controller.ts",
+      "ligne": 12,
+      "classe": "ValidationController",
+      "methodesInstance": 5,
+      "champsInstance": 0,
+      "pairesSansChampCommun": 10,
+      "pairesAvecChampCommun": 0,
+      "dit": 0,
+      "lcom": null
+    },
+    {
+      "fichier": "backend-main/src/services/dashboard.service.ts",
+      "ligne": 11,
+      "classe": "DashboardService",
+      "methodesInstance": 15,
+      "champsInstance": 0,
+      "pairesSansChampCommun": 105,
+      "pairesAvecChampCommun": 0,
+      "dit": 0,
+      "lcom": null
+    },
+    {
+      "fichier": "backend-main/src/services/htmlReport.service.ts",
+      "ligne": 39,
+      "classe": "HtmlReportService",
+      "methodesInstance": 7,
+      "champsInstance": 0,
+      "pairesSansChampCommun": 21,
+      "pairesAvecChampCommun": 0,
+      "dit": 0,
+      "lcom": null
+    },
+    {
+      "fichier": "backend-main/src/services/meeting.service.ts",
+      "ligne": 14,
+      "classe": "MeetingService",
+      "methodesInstance": 6,
+      "champsInstance": 0,
+      "pairesSansChampCommun": 15,
+      "pairesAvecChampCommun": 0,
+      "dit": 0,
+      "lcom": null
+    },
+    {
+      "fichier": "backend-main/src/services/report.service.ts",
+      "ligne": 8,
+      "classe": "ReportService",
+      "methodesInstance": 6,
+      "champsInstance": 0,
+      "pairesSansChampCommun": 15,
+      "pairesAvecChampCommun": 0,
+      "dit": 0,
+      "lcom": null
+    },
+    {
+      "fichier": "backend-main/src/services/sprint.service.ts",
+      "ligne": 4,
+      "classe": "SprintService",
+      "methodesInstance": 2,
+      "champsInstance": 0,
+      "pairesSansChampCommun": 1,
+      "pairesAvecChampCommun": 0,
+      "dit": 0,
+      "lcom": null
+    },
+    {
+      "fichier": "backend-main/src/services/task.service.ts",
+      "ligne": 12,
+      "classe": "TaskService",
+      "methodesInstance": 10,
+      "champsInstance": 0,
+      "pairesSansChampCommun": 45,
+      "pairesAvecChampCommun": 0,
+      "dit": 0,
+      "lcom": null
+    },
+    {
+      "fichier": "backend-main/src/services/taskHistory.service.ts",
+      "ligne": 9,
+      "classe": "TaskHistoryService",
+      "methodesInstance": 3,
+      "champsInstance": 0,
+      "pairesSansChampCommun": 3,
+      "pairesAvecChampCommun": 0,
+      "dit": 0,
+      "lcom": null
+    },
+    {
+      "fichier": "backend-main/src/services/user.service.ts",
+      "ligne": 1,
+      "classe": "UserService",
+      "methodesInstance": 0,
+      "champsInstance": 0,
+      "pairesSansChampCommun": 0,
+      "pairesAvecChampCommun": 0,
+      "dit": 0,
+      "lcom": null
+    },
+    {
+      "fichier": "backend-main/src/services/userStory.service.ts",
+      "ligne": 7,
+      "classe": "UserStoryService",
+      "methodesInstance": 7,
+      "champsInstance": 0,
+      "pairesSansChampCommun": 21,
+      "pairesAvecChampCommun": 0,
+      "dit": 0,
+      "lcom": null
+    },
+    {
+      "fichier": "backend-main/src/services/validation.service.ts",
+      "ligne": 7,
+      "classe": "ValidationService",
+      "methodesInstance": 6,
+      "champsInstance": 0,
+      "pairesSansChampCommun": 15,
+      "pairesAvecChampCommun": 0,
+      "dit": 0,
+      "lcom": null
+    },
+    {
+      "fichier": "backend-main/src/swagger/swagger.manager.ts",
+      "ligne": 3,
+      "classe": "SwaggerManager",
+      "methodesInstance": 4,
+      "champsInstance": 1,
+      "pairesSansChampCommun": 0,
+      "pairesAvecChampCommun": 6,
+      "dit": 0,
+      "lcom": 0
+    },
+    {
+      "fichier": "backend-main/src/util/httpError.ts",
+      "ligne": 6,
+      "classe": "HttpError",
+      "methodesInstance": 0,
+      "champsInstance": 2,
+      "pairesSansChampCommun": 0,
+      "pairesAvecChampCommun": 0,
+      "dit": 1,
+      "lcom": null
+    },
+    {
+      "fichier": "frontend-main/src/services/auth.service.ts",
+      "ligne": 11,
+      "classe": "AuthService",
+      "methodesInstance": 8,
+      "champsInstance": 0,
+      "pairesSansChampCommun": 28,
+      "pairesAvecChampCommun": 0,
+      "dit": 0,
+      "lcom": null
+    },
+    {
+      "fichier": "frontend-main/src/services/dashboard.service.ts",
+      "ligne": 4,
+      "classe": "DashboardService",
+      "methodesInstance": 6,
+      "champsInstance": 0,
+      "pairesSansChampCommun": 15,
+      "pairesAvecChampCommun": 0,
+      "dit": 0,
+      "lcom": null
+    },
+    {
+      "fichier": "frontend-main/src/services/htmlReport.service.ts",
+      "ligne": 4,
+      "classe": "HtmlReportService",
+      "methodesInstance": 2,
+      "champsInstance": 0,
+      "pairesSansChampCommun": 1,
+      "pairesAvecChampCommun": 0,
+      "dit": 0,
+      "lcom": null
+    },
+    {
+      "fichier": "frontend-main/src/services/meeting.service.ts",
+      "ligne": 10,
+      "classe": "MeetingService",
+      "methodesInstance": 6,
+      "champsInstance": 0,
+      "pairesSansChampCommun": 15,
+      "pairesAvecChampCommun": 0,
+      "dit": 0,
+      "lcom": null
+    },
+    {
+      "fichier": "frontend-main/src/services/project.service.ts",
+      "ligne": 11,
+      "classe": "ProjectService",
+      "methodesInstance": 8,
+      "champsInstance": 0,
+      "pairesSansChampCommun": 28,
+      "pairesAvecChampCommun": 0,
+      "dit": 0,
+      "lcom": null
+    },
+    {
+      "fichier": "frontend-main/src/services/report.service.ts",
+      "ligne": 10,
+      "classe": "ReportService",
+      "methodesInstance": 5,
+      "champsInstance": 0,
+      "pairesSansChampCommun": 10,
+      "pairesAvecChampCommun": 0,
+      "dit": 0,
+      "lcom": null
+    },
+    {
+      "fichier": "frontend-main/src/services/sprint.service.ts",
+      "ligne": 11,
+      "classe": "SprintService",
+      "methodesInstance": 5,
+      "champsInstance": 0,
+      "pairesSansChampCommun": 10,
+      "pairesAvecChampCommun": 0,
+      "dit": 0,
+      "lcom": null
+    },
+    {
+      "fichier": "frontend-main/src/services/task.service.ts",
+      "ligne": 13,
+      "classe": "TaskService",
+      "methodesInstance": 6,
+      "champsInstance": 0,
+      "pairesSansChampCommun": 15,
+      "pairesAvecChampCommun": 0,
+      "dit": 0,
+      "lcom": null
+    },
+    {
+      "fichier": "frontend-main/src/services/userStory.service.ts",
+      "ligne": 11,
+      "classe": "UserStoryService",
+      "methodesInstance": 5,
+      "champsInstance": 0,
+      "pairesSansChampCommun": 10,
+      "pairesAvecChampCommun": 0,
+      "dit": 0,
+      "lcom": null
+    },
+    {
+      "fichier": "frontend-main/src/services/validation.service.ts",
+      "ligne": 9,
+      "classe": "ValidationService",
+      "methodesInstance": 2,
+      "champsInstance": 0,
+      "pairesSansChampCommun": 1,
+      "pairesAvecChampCommun": 0,
+      "dit": 0,
+      "lcom": null
+    },
+    {
+      "fichier": "frontend-main/src/services/workflow.service.ts",
+      "ligne": 8,
+      "classe": "WorkflowService",
+      "methodesInstance": 3,
+      "champsInstance": 0,
+      "pairesSansChampCommun": 3,
+      "pairesAvecChampCommun": 0,
+      "dit": 0,
+      "lcom": null
+    }
+  ]
+}
