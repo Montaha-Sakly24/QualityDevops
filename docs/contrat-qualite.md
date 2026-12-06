@@ -1,0 +1,130 @@
+# Contrat de qualité : PFE Tracker
+
+> **Ce fichier fait référence.** Il fixe ce que l'on mesure, avec quel outil, et à partir de quel seuil le résultat est acceptable.
+> Le Quality Gate du pipeline applique **ces seuils**, et non les valeurs par défaut des outils.
+> Toute modification d'un seuil doit passer par un commit sur ce fichier. Le message de commit donne la justification, par exemple :
+> `docs(contrat): couverture M9 60 % -> 50 % ; v0 mesurée à 0 %, 60 % irréaliste en 4 semaines`.
+
+| | |
+|---|---|
+| **Version du contrat** | 1.0, issue de la phase Define |
+| **Normes** | ISO/IEC 25010:2023 (qualité du produit) · modèle de qualité à l'utilisation de l'ISO/IEC 25010:2011, équivalent ISO/IEC 25019:2023 · ISO/IEC 5055 (qualité du code source) |
+| **Références de mesure** | Tag `v0-baseline` (état zéro), tag `v1-final` (état final) |
+| **Détail** | Rapport, chapitre Define ; justification des seuils en section 1 bis ci-dessous |
+
+---
+
+## 1. Qualité du produit (ISO/IEC 25010:2023)
+
+Caractéristiques retenues :
+
+- **Sécurité** : priorité n° 1 pour 6 répondants sur 7.
+- **Fiabilité** : priorité n° 2 pour 5 répondants sur 7.
+- **Capacité d'interaction** : seuls 62 % des scénarios sont réussis sans aide.
+
+Pour chaque mesure, la colonne « Bloquant » indique si un dépassement du seuil fait échouer le pipeline.
+
+### Sécurité
+
+| ID | Sous-caractéristique | Mesure | Outil | Seuil | Bloquant | Cible v1 |
+|---|---|---|---|---|---|---|
+| M1 | Confidentialité | Vulnérabilités dans le code / note de sécurité | SonarQube | 0 vulnérabilité (note A) | ✅ | 0 vulnérabilité (note A) |
+| M2 | Confidentialité | Dépendances vulnérables de niveau *high* ou *critical* | `npm audit --audit-level=high` | 0 | ✅ | 0 |
+| M3 | Confidentialité | Secrets présents dans le dépôt et dans l'historique | Gitleaks | 0 | ✅ | 0 |
+| M4 | Confidentialité | Routes protégées qui renvoient 401 ou 403 sans jeton valide ou sans le bon rôle | Jest + Supertest | 100 % | ✅ (via les tests) | 100 % |
+| M5 | Intégrité | *Security hotspots* revus | SonarQube | 100 % des hotspots revus | ✅ | 100 % |
+| M6 | Intégrité | Requêtes malformées ou injectées acceptées par l'API | Jest + Supertest | 0 | ✅ (via les tests) | 0 |
+| M7 | Authenticité | Alertes du scan dynamique (cookies, en-têtes de sécurité) | OWASP ZAP *baseline*, sur staging | 0 *High* | ✅ (stage CD) | 0 *High*, 0 *Medium* |
+
+### Fiabilité
+
+| ID | Sous-caractéristique | Mesure | Outil | Seuil | Bloquant | Cible v1 |
+|---|---|---|---|---|---|---|
+| M8 | Absence de défaut | Bugs bloquants ou critiques / note de fiabilité | SonarQube | 0 bug (note A) | ✅ | 0 bug |
+| M9 | Absence de défaut | Couverture de tests (lignes) du nouveau code | Jest `--coverage`, lu par SonarQube | ≥ 60 % | ✅ | ≥ 50 % sur l'ensemble du backend |
+| M10 | Absence de défaut | Taux de réussite des tests | Jest, Vitest | 100 % | ✅ | 100 % |
+| M11 | Tolérance aux pannes | Réponses 500 ou arrêts du serveur sur des cas anormaux | Jest + Supertest | 0 | ✅ (via les tests) | 0 |
+| M12 | Disponibilité | Taux d'erreurs 5xx avec 50 utilisateurs simultanés pendant 60 s | k6, sur staging | — | ❌ (mesure ponctuelle) | 0 % |
+| M13 | Disponibilité | Réponse du healthcheck `/health` après déploiement | `deploy.sh` + `healthcheck` Docker | 200 | ✅ (stage CD) | 200 |
+
+### Capacité d'interaction
+
+| ID | Sous-caractéristique | Mesure | Outil | Seuil | Bloquant | Cible v1 |
+|---|---|---|---|---|---|---|
+| M14 | Opérabilité | Nombre de clics pour atteindre le sprint en cours (S1) et pour planifier une réunion (S3) | Playwright | — | ❌ | ≤ 3 |
+| M15 | Protection contre les erreurs de l'utilisateur | Formulaires principaux qui bloquent une saisie invalide et affichent un message | Vitest + Testing Library | 100 % des formulaires testés | ✅ (via les tests) | 100 % |
+| M16 | Inclusivité | Score d'accessibilité Lighthouse (moyenne sur 6 écrans : `/login`, `/projects`, `/sprints`, `/user-stories`, `/tasks`, `/meetings`) | Lighthouse CI | ≥ 80 | ✅ | ≥ 90 |
+| M17 | Inclusivité | Violations d'accessibilité de niveau *critical* | axe-core | 0 | ✅ | 0 *critical*, 0 *serious* |
+| M18 | Inclusivité | Boutons et liens qui ont un nom accessible | axe-core | — | ❌ | 100 % |
+
+## 1 bis. Justification des seuils
+
+Le Quality Gate applique ces seuils, et non les valeurs proposées par défaut par les outils.
+
+| Seuil | Mesures | Pourquoi |
+|---|---|---|
+| 0 | M1, M2, M3, M6, M8, M11, M17 | La sécurité est la première priorité des répondants. Une seule faille, un seul secret publié ou un seul plantage suffit à exposer les comptes ou à perdre des données. Pour `npm audit`, seuls *high* et *critical* bloquent, car une partie des alertes plus faibles n'a pas encore de correctif publié. |
+| 100 % | M4, M5, M10, M15 | Un test qui échoue ou une route non protégée est un défaut connu. Pour M5, « revu » veut dire que chaque hotspot a été examiné puis corrigé ou accepté avec une justification. |
+| ≥ 60 % | M9 (nouveau code) | La valeur par défaut de SonarQube est 80 %. Nous partons de zéro test, sur un code qui n'a pas été écrit pour être testé, à trois : 60 % couvre les cas nominaux et les cas d'erreur des services. Le « nouveau code » est compté à partir du tag `v0-baseline`. La cible globale de 50 % sur le backend (environ 8 500 lignes) reste réaliste. |
+| ≥ 80 | M16 | Lighthouse classe 90 à 100 comme bon et 50 à 89 comme à améliorer. 80 évite de bloquer pour des détails mineurs tout en refusant une vraie régression ; la cible de 90 correspond à la zone « bon ». La moyenne porte sur les six écrans parcourus dans les scénarios. |
+| 0 *High* | M7 | ZAP bloque sur les alertes graves. Les alertes *Medium* (par exemple la politique CSP) dépendent de la configuration du serveur web : elles sont visées en v1 sans bloquer dès le départ. |
+| 200 | M13 | Tout autre code après déploiement signifie que la version ne doit pas être mise en service. |
+| — | M12, M14, M18 | Mesures ponctuelles hors pipeline : une cible v1, pas de blocage. |
+
+Ces seuils restent provisoires jusqu'à la mesure de l'état zéro. S'ils se révèlent irréalistes, ils seront révisés par un commit sur ce fichier, avec la raison dans le message.
+
+## 2. Qualité à l'utilisation
+
+Les mesures se font par mise en situation, avec 6 scénarios, le questionnaire et la fiche d'observation Google Forms. Les valeurs sont calculées par [`docs/questionnaire/calcul_qualite_utilisation.py`](questionnaire/calcul_qualite_utilisation.py). La v0 a été mesurée en local ; la v1 sera mesurée sur le staging.
+
+| ID | Caractéristique | Mesure | v0 (mesuré) | Cible v1 |
+|---|---|---|---|---|
+| QU1 | Efficacité | Scénarios réussis sans aide | 62 % (13 sur 21) | ≥ 85 % |
+| QU2 | Efficience | Scénarios réalisés « vite » ou « normalement » | 24 % (5 sur 21) | ≥ 60 % |
+| QU3 | Efficience perçue | Facilité perçue (SEQ, de 1 à 7) | 3,5 | ≥ 5,0, aucun scénario sous 4 |
+| QU4 | Satisfaction (utilité) | Score SUS court, sur 100 | 44,0 | ≥ 65 |
+| QU5 | Satisfaction (confiance) | Confiance dans la protection des données (de 1 à 5) | 3,57 | ≥ 4,2 |
+
+Pour QU2, l'observateur note « vite fait » quand le participant enchaîne les étapes sans hésiter ni revenir en arrière, et « normalement » quand il hésite un peu mais trouve seul. QU4 vient de six items repris du SUS, notés de 1 à 5 : un item positif vaut sa note moins 1, un item négatif 5 moins sa note, et la somme (sur 24) est ramenée sur 100. Ce n'est pas le SUS standard à dix items : le score ne se compare pas à la moyenne de référence du SUS (68), et la cible de 65 mesure seulement le progrès entre v0 et v1.
+
+## 3. Mesures suivies sans seuil bloquant (phase Measure)
+
+Ces familles sont exigées par l'énoncé. Elles sont mesurées en v0 et en v1 avec les mêmes outils, mais ne font pas partie du modèle ciblé :
+
+- **ISO 5055** : les 4 caractéristiques, dont la maintenabilité et l'efficacité de performance, avec la densité de violations (SonarQube). La maintenabilité n'est pas ciblée, mais elle est suivie (dette technique, densité de violations, LCOM) pour qu'un refactoring en phase Improve puisse être justifié par un défaut mesuré.
+- **Métriques orientées objet** : outil précisé en phase Measure.
+- **Métriques web** : performance, bonnes pratiques et SEO (Lighthouse).
+- **Les 4 indicateurs DORA.**
+
+## 4. Quality Gate : récapitulatif des contrôles bloquants
+
+| Stage du pipeline | Contrôle | Seuil |
+|---|---|---|
+| Test | M10 tests (M4, M6, M11 et M15 en font partie) | 100 % réussis |
+| Analyse | M1 vulnérabilités, M8 bugs, M5 hotspots, M9 couverture du nouveau code | 0 vulnérabilité (note A), 0 bug (note A), 100 % des hotspots revus, ≥ 60 % |
+| Sécurité | M2 `npm audit`, M3 Gitleaks | 0 *high*, 0 secret |
+| Web | M16 Lighthouse accessibilité, M17 axe-core | ≥ 80, 0 *critical* |
+| Déploiement staging | M13 healthcheck, M7 ZAP | 200, 0 *High* |
+
+Trois contrôles de sécurité sont bloquants (`npm audit`, Gitleaks, OWASP ZAP), un de plus que les deux contrôles DevSecOps exigés.
+
+## 5. Definition of Done
+
+Une tâche est terminée seulement si toutes les conditions suivantes sont remplies :
+
+1. La PR est fusionnée dans `develop` après au moins une revue.
+2. Le pipeline est vert et le Quality Gate de la section 4 est respecté.
+3. La modification est couverte par des tests, si elle modifie du code.
+4. Elle n'introduit ni secret ni vulnérabilité *high*.
+5. La documentation est à jour.
+6. La modification est vérifiée sur le staging.
+
+Les critères 2 et 6 s'appliquent dès que le pipeline et le staging sont en place (phase Improve).
+
+## Historique des modifications
+
+Ce tableau résume les versions. La justification de chaque changement de seuil figure dans le message du commit correspondant, qui fait foi.
+
+| Version | Date | Modification | Justification |
+|---|---|---|---|
+| 1.0 | 06/12/2026 | Création du contrat (phase Define) | Questionnaire de 7 répondants (§ 1.1), audit DevOps (§ 1.4) |

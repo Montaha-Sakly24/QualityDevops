@@ -1,0 +1,8 @@
+Timestamp,"Code participant (le même que dans le questionnaire, ex. P1)",Rôle joué par le participant,Comment le participant a-t-il réalisé chaque scénario ? [S1 - Se connecter et trouver son projet et son sprint en cours],Comment le participant a-t-il réalisé chaque scénario ? [S2 - Créer une user story et y ajouter une tâche],Comment le participant a-t-il réalisé chaque scénario ? [S3 - Planifier une réunion avec l'encadrant],Comment le participant a-t-il réalisé chaque scénario ? [E1 - Se connecter et trouver le projet de son étudiant],Comment le participant a-t-il réalisé chaque scénario ? [E2 - Valider une tâche terminée],Comment le participant a-t-il réalisé chaque scénario ? [E3 - Consulter le rapport d'avancement du projet]
+12/5/2026 21:55:14,p1,Étudiant,Avec l'aide de l'observateur,Avec l'aide de l'observateur,Avec l'aide de l'observateur,,,
+12/5/2026 22:11:25,p2,Étudiant,Avec l'aide de l'observateur,"Lentement, avec hésitations",Avec l'aide de l'observateur,,,
+12/5/2026 23:47:18,p3,Encadrant,,,,"Vite fait, sans hésiter","Lentement, avec hésitations","Lentement, avec hésitations"
+12/5/2026 23:53:59,p4,Étudiant,"Lentement, avec hésitations","Lentement, avec hésitations",Avec l'aide de l'observateur,,,
+12/6/2026 10:23:45,p6,Étudiant,"Lentement, avec hésitations",Normalement,Avec l'aide de l'observateur,,,
+12/6/2026 10:45:12,p7,Encadrant,,,,Normalement,"Lentement, avec hésitations","Lentement, avec hésitations"
+12/6/2026 11:56:28,8,Étudiant,Non réussi / abandonné,"Vite fait, sans hésiter",Normalement,,,

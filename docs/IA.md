@@ -1,0 +1,43 @@
+# Déclaration d'usage de l'intelligence artificielle
+
+Ce fichier est tenu à jour tout au long du projet, conformément à la charte d'usage de l'IA (section XI de l'énoncé). Chaque entrée précise quatre choses :
+
+- l'outil utilisé ;
+- la tâche confiée ;
+- ce que l'équipe a **gardé**, **modifié** ou **rejeté** ;
+- la raison de ce choix.
+
+## Outil utilisé
+
+| Outil                               | Version         | Mode d'usage                                                                               |
+| ----------------------------------- | --------------- | ------------------------------------------------------------------------------------------ |
+| Claude (application Claude Desktop) | Claude Opus 5.5 | Assistant conversationnel. Toutes ses productions ont été relues et décidées par l'équipe. |
+
+---
+
+## Phase 1 - Define (5 et 6 décembre 2026)
+
+### 1. Vérifier nos choix de modèles de qualité
+
+|                                     |                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Tâche**                           | Vérifier notre choix de caractéristiques ISO/IEC 25010:2023 pour le **modèle de qualité du produit** (Sécurité, Fiabilité, Capacité d'interaction) et pour le **modèle de qualité à l'utilisation** (Efficacité, Efficience, Satisfaction). Vérifier que chaque mesure a un outil et un seuil, et que ces choix sont cohérents avec les résultats du questionnaire. Proposer la rédaction des tableaux. |
+| **Gardé**                           | Les trois caractéristiques du produit et leurs sous-caractéristiques, avec le vocabulaire de la version 2023 (_Capacité d'interaction_, _Absence de défaut_, _Inclusivité_). La justification des caractéristiques écartées.                                                                                                                                                                            |
+| **Modifié ou vérifié par l'équipe** | Nous avons validé les seuils un par un. Ils restent provisoires jusqu'à la mesure de l'état zéro : la couverture minimale de 60 % sera revue une fois la v0 connue. Toute révision se fera par commit dans le contrat de qualité.                                                                                                                                                                       |
+| **Point critique relevé**           | L'IA a signalé que, depuis la révision de 2023, le modèle de qualité à l'utilisation ne fait plus partie de la norme 25010. Il est désormais publié dans l'ISO/IEC 25019:2023. Nous avons vérifié ce point dans le cours (famille SQuaRE). Nous gardons le vocabulaire du cahier des charges et indiquons l'équivalent dans la 25019.                                                                   |
+
+### 2. Vérifier l'audit DevOps de l'existant
+
+|                          |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Tâche**                | Vérifier notre audit DevOps, point par point : workflow Git, tests, conteneurisation, CI, déploiement, supervision, documentation, secrets. Recompter les chiffres à partir des sources : nombre de fichiers et de lignes de code (`find` et `wc`, lignes vides exclues), nombre de commits, de branches, de PR et de revues, commits poussés directement sur `main`, délai de fusion des PR (`git log` et `gh api` sur les dépôts d'origine). Rechercher des tests, des Dockerfile, des workflows de CI et toute automatisation du déploiement. |
+| **Gardé**                | Les chiffres recalculés : 180 commits, 15 PR relues sur 42, 33 commits poussés directement sur `main`, 0 test, 0 exécution de CI, 0 tag. Le constat que `JWT_SECRET=secret` reste dans l'historique Git.                                                                                                                                                                                                                                                                                                                                         |
+| **Vérifié par l'équipe** | Nous avons relancé l'application en local pour confirmer les constats (démarrage sans `.env.example`, origine CORS écrite en dur dans le code).                                                                                                                                                                                                                                                                                                                                                                                                  |
+
+### 3. Fichiers de travail générés au-delà du cahier des charges
+
+|            |                                                                                                                                                                                                                                                                                                                                                                                         |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Tâche**  | Préparer les livrables de la phase Define.                                                                                                                                                                                                                                                                                                                                              |
+| **Rejeté** | L'IA a créé un fichier `.md` par sous-section (`1.1-questionnaire.md` … `1.4-…`, `fiche-de-cadrage.md`, `rapport/01-define.md`). En relisant l'énoncé (§ 1.5 et arborescence § IX), nous avons constaté que seul `docs/contrat-qualite.md` est exigé dans le dépôt. Le contenu a été intégré au rapport LaTeX unique, puis les brouillons ont été supprimés avant la création du dépôt. |
+| **Gardé**  | Les exports anonymisés du questionnaire et le script de calcul dans `docs/questionnaire/`, pour que les mesures d'usage puissent être refaites.                                                                                                                                                                                                                                         |
