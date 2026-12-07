@@ -1,0 +1,279 @@
+% À insérer dans le chapitre Measure avec \input{mesure-dora}.
+% Le fichier ne requiert aucun paquet particulier.
+\section{Indicateurs DORA}
+\label{sec:mesure-dora}
+
+Les quatre indicateurs DORA sont mesurés sur le tag \texttt{v0-baseline},
+commit \texttt{330fa9b}. Les arbres \texttt{backend-main} et
+\texttt{frontend-main} de ce tag sont identiques à ceux des deux dépôts
+d'origine, \texttt{backend} (\texttt{104c9b1}) et \texttt{frontend}
+(\texttt{e3a4a32}) : les identifiants d'arbre Git coïncident, ce qui rend
+la mesure reproductible. La période va du premier commit, le
+12 septembre 2025, au 3 avril 2026, date de l'unique mise en service
+retenue, soit 203 jours. La ligne principale contient 70 livraisons :
+33 commits poussés directement et 37 fusions, qui ont amené 97 commits
+supplémentaires.
+
+\subsection{Protocole et proxys}
+
+Le projet n'a jamais été livré automatiquement : il n'existe ni pipeline
+de déploiement, ni environnement de production, ni supervision. Les quatre
+indicateurs sont donc reconstitués à partir de Git, et chaque définition
+est adaptée au contexte. Le tableau~\ref{tab:dora-proxy} indique ce que
+chaque proxy mesure et ce qu'il laisse de côté.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Définition retenue pour chaque indicateur DORA}
+  \label{tab:dora-proxy}
+  \begin{tabular}{@{}p{3.1cm}p{6.2cm}p{5.6cm}@{}}
+    \hline
+    Indicateur & Définition retenue & Ce que le proxy ne mesure pas \\
+    \hline
+    Fréquence de déploiement &
+    Mises en service réelles divisé par la durée de vie du projet. &
+    Ni les mises en production réelles, ni leur régularité : une seule
+    date est documentée. \\
+    Délai de mise en production &
+    Temps médian entre la date d'auteur d'un commit et son arrivée sur la
+    ligne principale : date de la fusion, ou date de commit pour un push
+    direct. &
+    Le temps de build, de validation et de déploiement, qui n'existe pas
+    ici. \\
+    Taux de livraisons problématiques &
+    Part des livraisons suivies, dans les 48 heures, d'un correctif qui
+    touche un fichier ou un contrat livré. &
+    La notion d'incident en production : aucun incident n'est tracé. \\
+    Temps de rétablissement &
+    Délai entre la livraison fautive et le correctif qui la répare. &
+    Le délai de détection, faute de supervision : la détection est
+    supposée immédiate. \\
+    \hline
+  \end{tabular}
+\end{table}
+
+Les quatre valeurs proviennent d'une seule exécution du script
+\texttt{scripts/dora/dora\_v0.py}, avec Python 3.15.0 et Git 2.56.0, sur
+des clones des deux dépôts d'origine. Le script n'utilise que la
+bibliothèque standard et produit un fichier JSON ainsi qu'un CSV par dépôt.
+
+\begin{verbatim}
+python scripts/dora/dora_v0.py \
+  --repo ../dora-origine/backend ../dora-origine/frontend \
+  --deployments 1 --end 2026-04-03 \
+  --review-file docs/mesures/v0/dora/revue-correctifs.csv \
+  --csv-dir docs/mesures/v0/dora \
+  --out docs/mesures/v0/dora/dora-v0.json \
+  --generated-at 2026-12-07T12:00:00+01:00
+\end{verbatim}
+
+\subsection{Résultats}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Indicateurs DORA à l'état zéro}
+  \label{tab:mesure-dora-v0}
+  \begin{tabular}{@{}p{3.6cm}r p{7.4cm}@{}}
+    \hline
+    Indicateur & Valeur & Outil et mode de calcul \\
+    \hline
+    Fréquence de déploiement &
+    \(0{,}03\)/sem. &
+    \texttt{dora\_v0.py} ; une mise en service sur 203 jours, soit une
+    tous les 29 semaines (\(0{,}15\)/mois). \\
+    Délai de mise en production &
+    \(12{,}6\)~h &
+    \texttt{dora\_v0.py} ; médiane des écarts entre date d'auteur et
+    arrivée sur \texttt{origin/main}. \\
+    Taux de livraisons problématiques &
+    \(7{,}1\,\%\) &
+    \texttt{dora\_v0.py} ; 5 livraisons sur 70 après revue manuelle,
+    contre 8 sur 70 avant revue. \\
+    Temps de rétablissement &
+    \(23{,}2\)~h &
+    \texttt{dora\_v0.py} ; médiane des délais entre livraison fautive et
+    correctif. \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Fréquence de déploiement.} Une seule mise en service est
+    documentée, celle de la soutenance. La valeur traduit surtout l'absence
+    de chaîne de livraison : le projet n'a jamais eu de déploiement
+    automatisé à mesurer. Elle ne renseigne pas sur la qualité du logiciel.
+  \item \textbf{Délai de mise en production.} La médiane de \(12{,}6\)~h est
+    tirée vers le bas par les 33 poussées directes, dont 31 ont un délai
+    nul. Les commits arrivés par une fusion attendent \(21{,}9\)~h en
+    médiane, et le frontend est plus rapide (\(3{,}0\)~h) que le backend
+    (\(14{,}3\)~h). Le maximum de \(209{,}9\)~h vient de la pull request
+    #10, dont la branche est restée ouverte neuf jours ; quatre des cinq
+    plus longs délais appartiennent à cette même branche.
+  \item \textbf{Taux de livraisons problématiques.} La détection
+    automatique par mots-clés trouve 11 correctifs, dont 9 seulement sont
+    de vrais correctifs : deux passes de formatage sont écartées. Sur ces
+    9 correctifs, 4 ne peuvent être imputés à aucune livraison récente, ce
+    qui laisse 5 livraisons fautives sur 70. Le résultat brut, 8 sur 70,
+    est donc surestimé par la règle de recouvrement de fichiers.
+  \item \textbf{Temps de rétablissement.} Les cinq rétablissements vont de
+    \(0{,}2\)~h à \(46{,}0\)~h, pour une moyenne de \(22{,}8\)~h. La
+    médiane est peu robuste : avec cinq valeurs, elle bascule à
+    \(0{,}3\)~h si la fenêtre est resserrée à 24 heures. Le maximum reste
+    sous 48~h, ce qui indique des régressions corrigées le jour même ou le
+    lendemain, sans pouvoir mesurer leur durée réelle en production.
+\end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Indicateurs DORA par dépôt}
+  \label{tab:mesure-dora-depots}
+  \begin{tabular}{@{}lrr@{}}
+    \hline
+    Mesure & Backend & Frontend \\
+    \hline
+    Livraisons sur la ligne principale & 45 & 25 \\
+    Commits poussés directement & 25 & 8 \\
+    Fusions & 20 & 17 \\
+    Délai médian (h) & 14,3 & 3,0 \\
+    Délai médian via fusion (h) & 35,7 & 7,8 \\
+    Délai maximal (h) & 209,9 & 48,1 \\
+    Livraisons problématiques, brut & 6 (13,3~\%) & 2 (8,0~\%) \\
+    Livraisons problématiques, ajusté & 3 (6,7~\%) & 2 (8,0~\%) \\
+    Rétablissement médian (h) & 23,2 & 23,1 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\subsection{Revue manuelle des correctifs}
+
+La détection repose sur les mots-clés \texttt{fix}, \texttt{correct},
+\texttt{bug}, \texttt{hotfix}, \texttt{répar} et sur le recouvrement de
+fichiers entre une livraison et un correctif postérieur. Un mot-clé ne
+prouve pas qu'un défaut fonctionnel a été corrigé, et un fichier commun ne
+prouve pas que la livraison est fautive. Pour chaque correctif candidat,
+on a demandé à \texttt{git blame}, sur la version juste avant le correctif,
+quel commit avait écrit les lignes supprimées, puis on a cherché la
+première livraison de la ligne principale qui contient ce commit. Les 11
+décisions sont consignées dans \texttt{revue-correctifs.csv}, avec la
+raison et le SHA de la livraison retenue.
+
+Le tableau~\ref{tab:dora-revue} présente les cinq correctifs imputables.
+Deux correctifs supplémentaires sont des passes de formatage, écartées
+comme faux positifs, et quatre ne peuvent être imputés à aucune livraison
+de la fenêtre.
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \caption{Correctifs imputables à une livraison}
+  \label{tab:dora-revue}
+  \begin{tabular}{@{}llp{1.9cm}p{7.4cm}@{}}
+    \hline
+    Correctif & Livraison & Rétablissement & Justification \\
+    \hline
+    \texttt{10f554d} & \texttt{b18534d} & 0,3~h &
+    Signature \texttt{HttpError} et imports cassés, introduits 0,3~h avant. \\
+    \texttt{269ce8d} & \texttt{bb5e463} & 23,2~h &
+    Champs \texttt{studentId} invalides introduits par la PR #2 ;
+    \texttt{f651fbe} n'est qu'un renommage. \\
+    \texttt{1cbf76d} & \texttt{099f3c7} & 44,5~h &
+    Import \texttt{htmlReportController} cassé par le renommage, route
+    \texttt{/api/html-reports} hors service. \\
+    \texttt{5860bb1} & \texttt{3db8c45} & 46,0~h &
+    \texttt{getAll} renommé \texttt{getAllReports} sans mise à jour de
+    \texttt{MeetingsPage} : rupture de contrat, sans fichier commun. \\
+    \texttt{e3a4a32} & \texttt{38f9778} & 0,2~h &
+    Chaîne non terminée introduite par la résolution de conflit
+    \texttt{a1b24f9}, build cassé. \\
+    \hline
+  \end{tabular}
+\end{table}
+
+Deux cas montrent la limite de l'heuristique de fichiers. \texttt{269ce8d}
+corrige du code livré par \texttt{bb5e463}, mais le fichier a été renommé
+et migré de JavaScript vers TypeScript entre-temps : l'heuristique remonte
+donc au renommage, 11,7~h plus tard seulement. \texttt{5860bb1} corrige
+l'appel à une méthode renommée dans un autre fichier : aucun fichier
+commun, mais une rupture de contrat réelle, que seule la revue permet de
+voir. À l'inverse, \texttt{2fa7b9b} et \texttt{2917f80} partagent un
+fichier sans lien de cause à effet.
+
+\subsection{Sensibilité et limites}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Sensibilité à la fenêtre de correction}
+  \label{tab:dora-fenetre}
+  \begin{tabular}{@{}lrrr@{}}
+    \hline
+    Fenêtre & Livraisons problématiques & Taux & Rétablissement médian (h) \\
+    \hline
+    24~h & 3 & 4,3~\% & 0,3 \\
+    48~h & 5 & 7,1~\% & 23,2 \\
+    72~h & 5 & 7,1~\% & 23,2 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+Le taux est stable au-delà de 48~h ; c'est la médiane du rétablissement qui
+dépend de la fenêtre, parce que les deux valeurs extrêmes sont des
+correctifs de build et de signature, corrigés dans l'heure.
+
+\begin{itemize}
+  \item \textbf{Aucun déploiement réel.} Les indicateurs mesurent la ligne
+    principale d'un dépôt, pas un environnement de production. Ils
+    supposent qu'un défaut livré sur \texttt{main} a été détecté et corrigé
+    immédiatement, sans supervision pour le prouver.
+  \item \textbf{Une seule mise en service.} La fréquence de déploiement
+    vaut \(0{,}03\) par semaine par construction : elle mesure l'absence de
+    chaîne de livraison, pas la performance de l'équipe.
+  \item \textbf{Détection par mots-clés.} Les messages de commit ne suivent
+    aucune convention. Un correctif sans mot-clé est manqué, un mot-clé sans
+    correctif est un faux positif. La revue corrige les seconds, pas les
+    premiers.
+  \item \textbf{Condition d'immédiateté.} Deux correctifs arrivent plus de
+    48~h après leur livraison : \texttt{aeb6412} à 123~h et
+    \texttt{031f328} à 59~h. Les compter porterait le taux à
+    9~livraisons sur 70, soit \(12{,}9\,\%\). Le chiffre de
+    \(7{,}1\,\%\) ne décrit donc que les régressions corrigées dans les
+    48~h, conformément à la définition retenue.
+  \item \textbf{Heuristique de fichiers.} Elle rate les ruptures de contrat
+    et les renommages, et elle confond deux modifications d'un même fichier
+    sans lien. La revue corrige les cas identifiés, pas les cas non
+    examinés.
+  \item \textbf{Petit échantillon.} Cinq livraisons problématiques ne
+    suffisent pas à conclure sur une tendance. Les valeurs servent de
+    référence pour comparer v0 et v1, pas de diagnostic.
+  \item \textbf{Frontière des dépôts.} Une régression frontend causée par un
+    changement d'API backend n'est imputée qu'au dépôt qui contient le
+    correctif. Aucun cas de ce type n'a été trouvé ici, mais la mesure ne le
+    détecterait pas.
+\end{itemize}
+
+\subsection{Rejouer la mesure}
+
+Depuis la racine du dépôt, cloner les deux dépôts d'origine, puis lancer le
+script. Aucun paquet Python n'est nécessaire.
+
+\begin{verbatim}
+git clone https://github.com/2ING-PROJECT/backend.git ../dora-origine/backend
+git clone https://github.com/2ING-PROJECT/frontend.git ../dora-origine/frontend
+git -C ../dora-origine/backend checkout 104c9b1d53d59805d61db3ee5a9fb780a179dbcd
+git -C ../dora-origine/frontend checkout e3a4a32f4ad04de40d8ac8a85da59fc91c3a1c63
+
+python scripts/dora/dora_v0.py \
+  --repo ../dora-origine/backend ../dora-origine/frontend \
+  --deployments 1 --end 2026-04-03 \
+  --review-file docs/mesures/v0/dora/revue-correctifs.csv \
+  --csv-dir docs/mesures/v0/dora \
+  --out docs/mesures/v0/dora/dora-v0.json
+\end{verbatim}
+
+Sans le fichier de revue, le script donne le résultat brut ; avec lui, il
+applique les décisions et produit le résultat ajusté. Le champ
+\texttt{meta.revue\_sha256} du JSON permet de vérifier que la revue
+utilisée est bien celle du dépôt.

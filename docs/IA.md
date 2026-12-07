@@ -62,3 +62,13 @@ Ce fichier est tenu à jour tout au long du projet, conformément à la charte d
 - **Vérification critique** : la commande de build du frontend échoue sur la référence. Sa sortie est conservée. Vite sert à produire le bundle pour les audits sans corriger le code mesuré.
 - **Complément M14** : ajout de deux parcours Playwright à partir du compte étudiant. Les clics de connexion sont documentés séparément. La création de réunion est vérifiée par la réponse HTTP et l’affichage dans la liste.
 - **Complément orienté objet après relecture** : ajout du PF et de la moyenne LCOM au script et réexécution sur `v0-baseline`. Le PF sans dénominateur est conservé comme valeur non définie. La moyenne LCOM est accompagnée du nombre de classes mesurables.
+
+### 6. Indicateurs DORA (Wiem ASSADI)
+
+|            | |
+| ---------- | --- |
+| **Outil utilisé** | ChatGPT / Codex. |
+| **Tâche** | Écrire `scripts/dora/dora_v0.py`, qui reconstitue les quatre indicateurs DORA depuis Git, produire les exports de `docs/mesures/v0/dora/` et rédiger la section Measure correspondante. |
+| **Rejeté** | Une première version attribuait chaque correctif à toutes les livraisons antérieures partageant un fichier : elle donnait 13 livraisons problématiques et 18,6 %, un chiffre non reproductible. La règle a été ramenée à la livraison la plus récente, puis corrigée par une revue manuelle. L’IA proposait aussi de retenir la détection par mots-clés telle quelle ; les deux passes de formatage et les quatre correctifs sans livraison imputable ont été écartés après lecture des diffs. Enfin, les niveaux de la grille DORA n’ont pas été repris comme résultats : les proxys ne mesurent pas la production. |
+| **Gardé** | Le script, le fichier de revue `revue-correctifs.csv` et les exports JSON et CSV. Chaque correctif a été vérifié par `git blame` sur la version précédente, puis par la première livraison de la ligne principale contenant le commit fautif. |
+| **Vérifié par l’équipe** | Nous avons comparé les identifiants d’arbre de `v0-baseline` à ceux des deux dépôts d’origine : ils sont identiques, ce qui garantit que la mesure porte bien sur l’état zéro. Le script a été relancé avec et sans le fichier de revue pour retrouver le résultat brut et le résultat ajusté. |
