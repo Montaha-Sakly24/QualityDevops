@@ -1,0 +1,68 @@
+[
+  {
+    "key": "cf567603-1dc8-4618-841d-0276e1da8b27",
+    "component": "pfe-tracker:backend-main/src/middlewares/multer.middleware.ts",
+    "project": "pfe-tracker",
+    "securityCategory": "weak-cryptography",
+    "vulnerabilityProbability": "MEDIUM",
+    "status": "TO_REVIEW",
+    "line": 17,
+    "message": "Make sure that using this pseudorandom number generator is safe here.",
+    "author": "",
+    "creationDate": "2026-12-07T11:58:03+0000",
+    "updateDate": "2026-12-07T11:58:03+0000",
+    "textRange": {
+      "startLine": 17,
+      "endLine": 17,
+      "startOffset": 55,
+      "endOffset": 68
+    },
+    "flows": [],
+    "ruleKey": "typescript:S2245",
+    "messageFormattings": []
+  },
+  {
+    "key": "d1a09a62-aef4-471b-88f8-c2413f47c1b6",
+    "component": "pfe-tracker:frontend-main/src/components/dashboard/project-card.tsx",
+    "project": "pfe-tracker",
+    "securityCategory": "weak-cryptography",
+    "vulnerabilityProbability": "MEDIUM",
+    "status": "TO_REVIEW",
+    "line": 59,
+    "message": "Make sure that using this pseudorandom number generator is safe here.",
+    "author": "",
+    "creationDate": "2026-12-07T11:58:03+0000",
+    "updateDate": "2026-12-07T11:58:03+0000",
+    "textRange": {
+      "startLine": 59,
+      "endLine": 59,
+      "startOffset": 20,
+      "endOffset": 33
+    },
+    "flows": [],
+    "ruleKey": "typescript:S2245",
+    "messageFormattings": []
+  },
+  {
+    "key": "f522aadb-090d-4a4e-a786-ba8affe84d78",
+    "component": "pfe-tracker:backend-main/src/app.ts",
+    "project": "pfe-tracker",
+    "securityCategory": "others",
+    "vulnerabilityProbability": "LOW",
+    "status": "TO_REVIEW",
+    "line": 32,
+    "message": "This framework implicitly discloses version information by default. Make sure it is safe here.",
+    "author": "",
+    "creationDate": "2026-12-07T11:58:03+0000",
+    "updateDate": "2026-12-07T11:58:03+0000",
+    "textRange": {
+      "startLine": 32,
+      "endLine": 32,
+      "startOffset": 6,
+      "endOffset": 9
+    },
+    "flows": [],
+    "ruleKey": "typescript:S5689",
+    "messageFormattings": []
+  }
+]

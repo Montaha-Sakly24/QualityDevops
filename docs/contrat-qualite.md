@@ -7,7 +7,7 @@
 
 | | |
 |---|---|
-| **Version du contrat** | 1.0, issue de la phase Define |
+| **Version du contrat** | 1.1, seuils SonarQube précisés après la mesure de l'état zéro |
 | **Normes** | ISO/IEC 25010:2023 (qualité du produit) · modèle de qualité à l'utilisation de l'ISO/IEC 25010:2011, équivalent ISO/IEC 25019:2023 · ISO/IEC 5055 (qualité du code source) |
 | **Références de mesure** | Tag `v0-baseline` (état zéro), tag `v1-final` (état final) |
 | **Détail** | Rapport, chapitre Define ; justification des seuils en section 1 bis ci-dessous |
@@ -28,11 +28,11 @@ Pour chaque mesure, la colonne « Bloquant » indique si un dépassement du seui
 
 | ID | Sous-caractéristique | Mesure | Outil | Seuil | Bloquant | Cible v1 |
 |---|---|---|---|---|---|---|
-| M1 | Confidentialité | Vulnérabilités dans le code / note de sécurité | SonarQube | 0 vulnérabilité (note A) | ✅ | 0 vulnérabilité (note A) |
+| M1 | Confidentialité | Vulnérabilités dans le code / note de sécurité | SonarQube | 0 vulnérabilité (note A) sur tout le code | ✅ | 0 vulnérabilité (note A) |
 | M2 | Confidentialité | Dépendances vulnérables de niveau *high* ou *critical* | `npm audit --audit-level=high` | 0 | ✅ | 0 |
 | M3 | Confidentialité | Secrets présents dans le dépôt et dans l'historique | Gitleaks | 0 | ✅ | 0 |
 | M4 | Confidentialité | Routes protégées qui renvoient 401 ou 403 sans jeton valide ou sans le bon rôle | Jest + Supertest | 100 % | ✅ (via les tests) | 100 % |
-| M5 | Intégrité | *Security hotspots* revus | SonarQube | 100 % des hotspots revus | ✅ | 100 % |
+| M5 | Intégrité | *Security hotspots* revus | SonarQube | 100 % des hotspots revus sur le nouveau code | ✅ | 100 % sur tout le code |
 | M6 | Intégrité | Requêtes malformées ou injectées acceptées par l'API | Jest + Supertest | 0 | ✅ (via les tests) | 0 |
 | M7 | Authenticité | Alertes du scan dynamique (cookies, en-têtes de sécurité) | OWASP ZAP *baseline*, sur staging | 0 *High* | ✅ (stage CD) | 0 *High*, 0 *Medium* |
 
@@ -40,7 +40,7 @@ Pour chaque mesure, la colonne « Bloquant » indique si un dépassement du seui
 
 | ID | Sous-caractéristique | Mesure | Outil | Seuil | Bloquant | Cible v1 |
 |---|---|---|---|---|---|---|
-| M8 | Absence de défaut | Bugs bloquants ou critiques / note de fiabilité | SonarQube | 0 bug (note A) | ✅ | 0 bug |
+| M8 | Absence de défaut | Bugs, toutes sévérités / note de fiabilité (mode standard de SonarQube) | SonarQube | 0 nouveau bug sur le nouveau code | ✅ | 0 bug (note A) sur tout le code, hors faux positifs documentés |
 | M9 | Absence de défaut | Couverture de tests (lignes) du nouveau code | Jest `--coverage`, lu par SonarQube | ≥ 60 % | ✅ | ≥ 50 % sur l'ensemble du backend |
 | M10 | Absence de défaut | Taux de réussite des tests | Jest, Vitest | 100 % | ✅ | 100 % |
 | M11 | Tolérance aux pannes | Réponses 500 ou arrêts du serveur sur des cas anormaux | Jest + Supertest | 0 | ✅ (via les tests) | 0 |
@@ -70,6 +70,12 @@ Le Quality Gate applique ces seuils, et non les valeurs proposées par défaut p
 | 0 *High* | M7 | ZAP bloque sur les alertes graves. Les alertes *Medium* (par exemple la politique CSP) dépendent de la configuration du serveur web : elles sont visées en v1 sans bloquer dès le départ. |
 | 200 | M13 | Tout autre code après déploiement signifie que la version ne doit pas être mise en service. |
 | — | M12, M14, M18 | Mesures ponctuelles hors pipeline : une cible v1, pas de blocage. |
+
+**Nouveau code ou tout le code.** Le « nouveau code » est compté à partir du tag `v0-baseline`. M1 porte sur tout le code, car la v0 compte déjà 0 vulnérabilité : le seuil peut être tenu dès le premier pipeline. M5 et M8 portent sur le nouveau code : la v0 compte 3 *hotspots* non revus et 9 bugs, et un seuil sur tout le code bloquerait chaque PR, même une PR qui n'ajoute que des tests, tant que ces défauts ne sont pas corrigés. Leur correction sur tout le code reste la cible v1.
+
+**Mode de SonarQube.** M1 et M8 sont lus dans le mode standard de SonarQube (types *Bug* et *Vulnerability*, notes de A à E). En mode standard, la note A exige 0 bug de toute sévérité ; un bug mineur donne B, un bug majeur C. Le mode MQR, qui compte une violation par qualité logicielle touchée, est cité en complément seulement ; v0 et v1 utilisent le même mode.
+
+**Faux positifs.** Un faux positif est déclaré dans `infra/mesure/faux-positifs.json`, avec sa raison. La mesure garde le chiffre brut, et le tableau de bord donne les deux valeurs, brute et hors faux positifs documentés, en v0 comme en v1.
 
 Ces seuils restent provisoires jusqu'à la mesure de l'état zéro. S'ils se révèlent irréalistes, ils seront révisés par un commit sur ce fichier, avec la raison dans le message.
 
@@ -101,7 +107,7 @@ Ces familles sont exigées par l'énoncé. Elles sont mesurées en v0 et en v1 a
 | Stage du pipeline | Contrôle | Seuil |
 |---|---|---|
 | Test | M10 tests (M4, M6, M11 et M15 en font partie) | 100 % réussis |
-| Analyse | M1 vulnérabilités, M8 bugs, M5 hotspots, M9 couverture du nouveau code | 0 vulnérabilité (note A), 0 bug (note A), 100 % des hotspots revus, ≥ 60 % |
+| Analyse | M1 vulnérabilités (tout le code) ; M8 bugs, M5 hotspots et M9 couverture (nouveau code) | 0 vulnérabilité (note A), 0 nouveau bug, 100 % des hotspots revus, ≥ 60 % |
 | Sécurité | M2 `npm audit`, M3 Gitleaks | 0 *high*, 0 secret |
 | Web | M16 Lighthouse accessibilité, M17 axe-core | ≥ 80, 0 *critical* |
 | Déploiement staging | M13 healthcheck, M7 ZAP | 200, 0 *High* |
@@ -128,3 +134,4 @@ Ce tableau résume les versions. La justification de chaque changement de seuil 
 | Version | Date | Modification | Justification |
 |---|---|---|---|
 | 1.0 | 06/12/2026 | Création du contrat (phase Define) | Questionnaire de 7 répondants (§ 1.1), audit DevOps (§ 1.4) |
+| 1.1 | 07/12/2026 | M8 : « bloquants ou critiques » retiré, seuil sur le nouveau code ; M5 sur le nouveau code ; M1 sur tout le code ; mode standard et faux positifs précisés | « Bloquants ou critiques » contredisait la note A ; v0 = 9 bugs (0 bloquant, note C) et 3 *hotspots* non revus |

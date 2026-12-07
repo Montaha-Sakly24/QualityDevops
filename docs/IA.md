@@ -42,7 +42,19 @@ Ce fichier est tenu à jour tout au long du projet, conformément à la charte d
 | **Rejeté** | L'IA a créé un fichier `.md` par sous-section (`1.1-questionnaire.md` … `1.4-…`, `fiche-de-cadrage.md`, `rapport/01-define.md`). En relisant l'énoncé (§ 1.5 et arborescence § IX), nous avons constaté que seul `docs/contrat-qualite.md` est exigé dans le dépôt. Le contenu a été intégré au rapport LaTeX unique, puis les brouillons ont été supprimés avant la création du dépôt. |
 | **Gardé**  | Les exports anonymisés du questionnaire et le script de calcul dans `docs/questionnaire/`, pour que les mesures d'usage puissent être refaites.                                                                                                                                                                                                                                         |
 
+---
+
 ## Phase 2 - Measure
+
+### 4. Rattacher les constats SonarQube aux CWE de l'ISO 5055 (Montaha SAKLY)
+
+|            |                                                                                                                                                                                                                                                                                                                                              |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Tâche**  | Aider à écrire le service d'analyse conteneurisé (`infra/mesure/`) et à relier les règles SonarQube aux CWE de la liste ISO 5055.                                                                                                                                                                                                            |
+| **Gardé**  | Le service d'analyse, que nous avons relancé deux fois sur une base vierge pour vérifier qu'il redonne les mêmes chiffres.                                                                                                                                                                                                                   |
+| **Rejeté** | L'IA proposait de classer la complexité cognitive et les imports inutilisés en Maintenabilité ISO 5055. En comparant avec la liste officielle des CWE (vue CWE-1305 du MITRE), nous avons constaté que leurs CWE n'y figurent pas : nous les avons laissés hors ISO 5055, avec la raison écrite dans `infra/mesure/correspondance-cwe.json`. |
+
+### 5. Mesures orientées objet et web
 
 - **Outil utilisé** : ChatGPT / Codex.
 - **Tâches** : préparer et exécuter les scripts de mesure orientée objet et web sur `v0-baseline`, puis rédiger une première version du compte rendu à partir des résultats.
