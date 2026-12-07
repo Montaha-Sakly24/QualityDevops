@@ -34,7 +34,7 @@ import subprocess
 import sys
 from datetime import date, datetime
 
-SCRIPT_VERSION = "1.2"
+SCRIPT_VERSION = "1.3"
 DEFAULT_NOISE = r"(^|/)(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|npm-shrinkwrap\.json)$"
 SEP = "\x1f"
 
@@ -479,7 +479,11 @@ def main():
     review_sha = None
     if a.review_file:
         with open(a.review_file, "rb") as f:
-            review_sha = hashlib.sha256(f.read()).hexdigest()
+            raw = f.read()
+        # Empreinte du contenu, fins de ligne normalisees (CRLF/CR -> LF),
+        # pour que le meme fichier donne le meme hash quel que soit le checkout.
+        review_sha = hashlib.sha256(
+            raw.replace(b"\r\n", b"\n").replace(b"\r", b"\n")).hexdigest()
     meta = {
         "script": "scripts/dora/dora_v0.py",
         "version": SCRIPT_VERSION,

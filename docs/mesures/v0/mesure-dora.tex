@@ -355,7 +355,9 @@ build livré.
     des onze décisions de revue. Le fichier
     \texttt{revue-correctifs.csv} est versionné et son empreinte SHA-256
     est dans le JSON, ce qui rend la règle auditable ; il n'en reste pas
-    moins un jugement humain sur onze cas.
+    moins un jugement humain sur onze cas. L'empreinte est calculée sur le
+    contenu du fichier, fins de ligne normalisées, et ne dépend donc ni du
+    système ni du \texttt{checkout}.
 \end{itemize}
 
 \subsection{Rejouer la mesure}

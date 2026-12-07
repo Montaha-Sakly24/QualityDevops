@@ -1,7 +1,7 @@
 {
   "meta": {
     "script": "scripts/dora/dora_v0.py",
-    "version": "1.2",
+    "version": "1.3",
     "genere_le": "2026-12-07T12:00:00+01:00",
     "commande": "scripts\\dora\\dora_v0.py --repo ..\\dora-origine\\backend ..\\dora-origine\\frontend --branch HEAD --deployments 0 --review-file docs\\mesures\\v0\\dora\\revue-correctifs.csv --csv-dir docs\\mesures\\v0\\dora --out docs\\mesures\\v0\\dora\\dora-v0.json --generated-at 2026-12-07T12:00:00+01:00",
     "branche": "HEAD",

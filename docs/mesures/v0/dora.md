@@ -132,7 +132,7 @@ Les cibles v1 sont fixées dans `docs/contrat-qualite.md` (section 3 bis) : au m
 - **Frontière des dépôts.** Une régression frontend causée par un changement d’API backend n’est imputée qu’au dépôt qui contient le correctif. Aucun cas de ce type n’a été trouvé ici, mais la mesure ne le détecterait pas.
 - **Historique réécrit.** Des commits de branche rebasés peuvent apparaître avec une date d’auteur antérieure à leur livraison. Le script borne les délais négatifs à zéro et compte ces cas : zéro anomalie sur 130 commits.
 - **Traçabilité GitHub.** `gh` n’est pas disponible sur le poste de mesure. Les revues de pull request ne sont donc pas vérifiées ; seules les fusions visibles dans Git sont comptées.
-- **Fenêtre et revue.** Le taux dépend de la fenêtre de 48 h et des onze décisions de revue. Le fichier `revue-correctifs.csv` est versionné et son empreinte SHA-256 est dans le JSON, ce qui rend la règle auditable ; il n’en reste pas moins un jugement humain sur onze cas.
+- **Fenêtre et revue.** Le taux dépend de la fenêtre de 48 h et des onze décisions de revue. Le fichier `revue-correctifs.csv` est versionné et son empreinte SHA-256 est dans le JSON, ce qui rend la règle auditable ; il n’en reste pas moins un jugement humain sur onze cas. L’empreinte est calculée sur le contenu du fichier, fins de ligne normalisées, et ne dépend donc ni du système ni du `checkout`.
 
 ## Rejouer la mesure
 
