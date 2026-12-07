@@ -11,6 +11,11 @@ deploye automatiquement :
   suivies, dans une fenetre donnee, d'un correctif touchant un meme fichier ;
 - temps de retablissement : delai entre la livraison fautive et le correctif.
 
+Aucune mise en service reelle n'est comptee si --deployments vaut 0 : la
+frequence vaut alors 0, et le taux reste calcule sur les livraisons de la ligne
+principale, conformement a la definition de l'enonce (« part des livraisons
+ayant necessite un correctif immediat »).
+
 La detection automatique des correctifs par mots-cles produit des faux positifs.
 Le fichier --review-file permet de consigner une revue manuelle, SHA par SHA,
 et de distinguer le resultat brut du resultat ajuste. Le script n'utilise que la
@@ -29,7 +34,7 @@ import subprocess
 import sys
 from datetime import date, datetime
 
-SCRIPT_VERSION = "1.1"
+SCRIPT_VERSION = "1.2"
 DEFAULT_NOISE = r"(^|/)(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|npm-shrinkwrap\.json)$"
 SEP = "\x1f"
 
@@ -199,6 +204,17 @@ def attribute(rows, window_h, review, use_review, verbose=False):
                 correction["correction_retenue"] = False
                 continue
             if entry["decision"] == "sans_livraison":
+                # Correctif reel mais non imputable dans la fenetre. Si la
+                # livraison fautive est identifiee et trop ancienne, on la
+                # compte comme hors fenetre : c'est un fait de mesure, meme si
+                # elle ne peut pas entrer dans le taux.
+                if entry["livraison"]:
+                    target = by_sha.get(entry["livraison"])
+                    if target is not None and target["date"] < correction["date"]:
+                        hours = (correction["date"] - target["date"]).total_seconds() / 3600
+                        if hours > window_h:
+                            out_of_window += 1
+                            correction["recouvrement"] = "hors_fenetre"
                 continue
             target = by_sha.get(entry["livraison"])
             if target is None:
@@ -421,6 +437,7 @@ def main():
     total_corr_raw = sum(d["livraisons_correctives_brutes"] for d in repo_data)
     total_faux = sum(d["faux_positifs_ecartes"] for d in repo_data)
     total_sans = sum(d["corrections_sans_livraison"] for d in repo_data)
+    total_out = sum(d["corrections_hors_fenetre"] for d in repo_data)
 
     app.update({
         "fenetre_correctif_immediat_heures": a.window_hours,
@@ -428,6 +445,7 @@ def main():
         "livraisons_correctives_brutes": total_corr_raw,
         "faux_positifs_ecartes": total_faux,
         "corrections_sans_livraison": total_sans,
+        "corrections_hors_fenetre": total_out,
         "livraisons_correctives": total_corr,
         "livraisons_problematiques": total_prob,
         "taux_problematiques_pct": percent(total_prob, total_deliveries),

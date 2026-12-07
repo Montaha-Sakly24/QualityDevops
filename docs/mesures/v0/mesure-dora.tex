@@ -9,10 +9,12 @@ commit \texttt{330fa9b}. Les arbres \texttt{backend-main} et
 d'origine, \texttt{backend} (\texttt{104c9b1}) et \texttt{frontend}
 (\texttt{e3a4a32}) : les identifiants d'arbre Git coïncident, ce qui rend
 la mesure reproductible. La période va du premier commit, le
-12 septembre 2025, au 3 avril 2026, date de l'unique mise en service
-retenue, soit 203 jours. La ligne principale contient 70 livraisons :
-33 commits poussés directement et 37 fusions, qui ont amené 97 commits
-supplémentaires.
+12 septembre 2025, au dernier commit, le 30 mars 2026, soit 199 jours.
+La date de soutenance n'est consignée ni dans le dépôt ni dans un document
+du projet : elle n'est donc pas utilisée. La ligne principale est
+\texttt{HEAD}, épinglé sur les deux SHA ci-dessus, et contient
+70 livraisons : 33 commits poussés directement et 37 fusions, qui ont amené
+97 commits supplémentaires.
 
 \subsection{Protocole et proxys}
 
@@ -32,9 +34,10 @@ chaque proxy mesure et ce qu'il laisse de côté.
     Indicateur & Définition retenue & Ce que le proxy ne mesure pas \\
     \hline
     Fréquence de déploiement &
-    Mises en service réelles divisé par la durée de vie du projet. &
-    Ni les mises en production réelles, ni leur régularité : une seule
-    date est documentée. \\
+    Nombre de mises en service réelles divisé par la durée de vie du
+    projet. &
+    Aucun déploiement automatisé, aucun environnement de production : la
+    valeur mesure une absence, pas une cadence. \\
     Délai de mise en production &
     Temps médian entre la date d'auteur d'un commit et son arrivée sur la
     ligne principale : date de la fusion, ou date de commit pour un push
@@ -53,6 +56,27 @@ chaque proxy mesure et ce qu'il laisse de côté.
   \end{tabular}
 \end{table}
 
+Deux précisions de vocabulaire changent la lecture des chiffres.
+\textbf{Aucune mise en service réelle.} L'énoncé prévoit qu'un projet
+étudiant compte souvent une seule mise en service, le jour de la soutenance
+(cahier des charges, p.~5). Nous ne retenons pas cette convention comme
+résultat principal : une soutenance est une démonstration locale
+(\texttt{npm start} lance \texttt{nodemon}, le CORS est écrit en dur sur
+\texttt{localhost:5173}), sans build de production, sans environnement
+déployé et sans utilisateur. L'audit Define conclut d'ailleurs à
+«~aucune mise en service réelle~». La fréquence vaut donc 0. La variante
+conforme à la convention de l'énoncé, qui compte la soutenance pour un
+déploiement, donnerait 1 événement sur 199 jours, soit \(0{,}035\) par
+semaine (\(0{,}15\) par mois) ; elle ne change pas l'interprétation.
+\textbf{Les deux taux n'ont pas le même dénominateur.} La fréquence se
+divise par les déploiements (0 ici) ; le taux de livraisons problématiques
+se divise par les livraisons sur la ligne principale (70), conformément à
+la définition de l'énoncé : «~part des livraisons ayant nécessité un
+correctif immédiat~». Au sens strict de DORA, le \emph{change failure rate}
+se divise par les déploiements ; avec zéro déploiement il serait indéfini.
+Le chiffre de \(7{,}1\,\%\) est donc un proxy sur les livraisons, pas le
+CFR de DORA, et il est nommé ainsi dans tout le document.
+
 Les quatre valeurs proviennent d'une seule exécution du script
 \texttt{scripts/dora/dora\_v0.py}, avec Python 3.15.0 et Git 2.56.0, sur
 des clones des deux dépôts d'origine. Le script n'utilise que la
@@ -61,7 +85,7 @@ bibliothèque standard et produit un fichier JSON ainsi qu'un CSV par dépôt.
 \begin{verbatim}
 python scripts/dora/dora_v0.py \
   --repo ../dora-origine/backend ../dora-origine/frontend \
-  --deployments 1 --end 2026-04-03 \
+  --branch HEAD --deployments 0 \
   --review-file docs/mesures/v0/dora/revue-correctifs.csv \
   --csv-dir docs/mesures/v0/dora \
   --out docs/mesures/v0/dora/dora-v0.json \
@@ -80,13 +104,13 @@ python scripts/dora/dora_v0.py \
     Indicateur & Valeur & Outil et mode de calcul \\
     \hline
     Fréquence de déploiement &
-    \(0{,}03\)/sem. &
-    \texttt{dora\_v0.py} ; une mise en service sur 203 jours, soit une
-    tous les 29 semaines (\(0{,}15\)/mois). \\
+    \(0{,}00\)/sem. &
+    \texttt{dora\_v0.py} ; aucune mise en service réelle sur 199 jours.
+    La variante qui compte la soutenance vaut \(0{,}035\)/sem. \\
     Délai de mise en production &
     \(12{,}6\)~h &
     \texttt{dora\_v0.py} ; médiane des écarts entre date d'auteur et
-    arrivée sur \texttt{origin/main}. \\
+    arrivée sur \texttt{HEAD}. \\
     Taux de livraisons problématiques &
     \(7{,}1\,\%\) &
     \texttt{dora\_v0.py} ; 5 livraisons sur 70 après revue manuelle,
@@ -100,23 +124,31 @@ python scripts/dora/dora_v0.py \
 \end{table}
 
 \begin{itemize}
-  \item \textbf{Fréquence de déploiement.} Une seule mise en service est
-    documentée, celle de la soutenance. La valeur traduit surtout l'absence
-    de chaîne de livraison : le projet n'a jamais eu de déploiement
-    automatisé à mesurer. Elle ne renseigne pas sur la qualité du logiciel.
-  \item \textbf{Délai de mise en production.} La médiane de \(12{,}6\)~h est
-    tirée vers le bas par les 33 poussées directes, dont 31 ont un délai
-    nul. Les commits arrivés par une fusion attendent \(21{,}9\)~h en
-    médiane, et le frontend est plus rapide (\(3{,}0\)~h) que le backend
-    (\(14{,}3\)~h). Le maximum de \(209{,}9\)~h vient de la pull request
-    #10, dont la branche est restée ouverte neuf jours ; quatre des cinq
-    plus longs délais appartiennent à cette même branche.
+  \item \textbf{Fréquence de déploiement.} Zéro mise en service sur
+    199 jours. Le chiffre traduit l'absence de chaîne de livraison, pas la
+    performance de l'équipe : il n'y a jamais eu de déploiement automatisé
+    à mesurer. La variante «~soutenance = 1 déploiement~», autorisée par
+    l'énoncé, vaut \(0{,}035\) par semaine ; nous la reportons pour la
+    transparence, sans en faire le résultat.
+  \item \textbf{Délai de mise en production.} La médiane de \(12{,}6\)~h
+    est tirée vers le bas par les 33 poussées directes : 31 ont un délai
+    nul (même auteur et même committer), les deux autres 29~s et 52~s. Les
+    commits arrivés par une fusion attendent \(21{,}9\)~h en médiane ; le
+    backend est plus lent (\(14{,}3\)~h en médiane globale, \(35{,}7\)~h
+    via fusion) que le frontend (\(3{,}0\)~h et \(7{,}8\)~h). Le maximum de
+    \(209{,}9\)~h vient de la pull request \#10, dont la branche est restée
+    ouverte neuf jours ; quatre des cinq plus longs délais appartiennent à
+    cette même branche.
   \item \textbf{Taux de livraisons problématiques.} La détection
     automatique par mots-clés trouve 11 correctifs, dont 9 seulement sont
     de vrais correctifs : deux passes de formatage sont écartées. Sur ces
-    9 correctifs, 4 ne peuvent être imputés à aucune livraison récente, ce
-    qui laisse 5 livraisons fautives sur 70. Le résultat brut, 8 sur 70,
-    est donc surestimé par la règle de recouvrement de fichiers.
+    9, 4 n'entrent pas dans le taux : 2 sont tardifs
+    (\texttt{aeb6412} à 123~h et \texttt{2fa7b9b} à 2\,853~h), 1 a été
+    corrigé à l'intérieur de sa propre PR avant d'atteindre \texttt{main}
+    (\texttt{031f328}) et 1 est un ajout de règle, pas la réparation d'une
+    ligne livrée (\texttt{2917f80}). Il reste 5 livraisons fautives sur 70.
+    Le résultat brut, 8 sur 70, est surestimé par la règle de recouvrement
+    de fichiers.
   \item \textbf{Temps de rétablissement.} Les cinq rétablissements vont de
     \(0{,}2\)~h à \(46{,}0\)~h, pour une moyenne de \(22{,}8\)~h. La
     médiane est peu robuste : avec cinq valeurs, elle bascule à
@@ -124,6 +156,14 @@ python scripts/dora/dora_v0.py \
     sous 48~h, ce qui indique des régressions corrigées le jour même ou le
     lendemain, sans pouvoir mesurer leur durée réelle en production.
 \end{itemize}
+
+Le chapitre Define annonce «~11,2~h~» et «~0,6~h~» de délai médian. Ce sont
+des délais d'ouverture de PR à fusion, lus avec \texttt{gh api} ; le délai
+mesuré ici part du commit et inclut l'attente sur la branche avant
+l'ouverture de la PR. Les deux ne se comparent pas : 11,2~h et 0,6~h ne
+doivent pas être opposés à 35,7~h et 7,8~h. C'est la définition DORA
+(commit \(\rightarrow\) état livrable) qui est retenue, et c'est elle que la
+v1 devra améliorer.
 
 \begin{table}[htbp]
   \centering
@@ -142,6 +182,7 @@ python scripts/dora/dora_v0.py \
     Délai maximal (h) & 209,9 & 48,1 \\
     Livraisons problématiques, brut & 6 (13,3~\%) & 2 (8,0~\%) \\
     Livraisons problématiques, ajusté & 3 (6,7~\%) & 2 (8,0~\%) \\
+    Correctifs hors fenêtre identifiés & 2 & 0 \\
     Rétablissement médian (h) & 23,2 & 23,1 \\
     \hline
   \end{tabular}
@@ -162,8 +203,7 @@ raison et le SHA de la livraison retenue.
 
 Le tableau~\ref{tab:dora-revue} présente les cinq correctifs imputables.
 Deux correctifs supplémentaires sont des passes de formatage, écartées
-comme faux positifs, et quatre ne peuvent être imputés à aucune livraison
-de la fenêtre.
+comme faux positifs, et quatre n'entrent pas dans le taux.
 
 \begin{table}[htbp]
   \centering
@@ -177,7 +217,7 @@ de la fenêtre.
     \texttt{10f554d} & \texttt{b18534d} & 0,3~h &
     Signature \texttt{HttpError} et imports cassés, introduits 0,3~h avant. \\
     \texttt{269ce8d} & \texttt{bb5e463} & 23,2~h &
-    Champs \texttt{studentId} invalides introduits par la PR #2 ;
+    Champs \texttt{studentId} invalides introduits par la PR \#2 ;
     \texttt{f651fbe} n'est qu'un renommage. \\
     \texttt{1cbf76d} & \texttt{099f3c7} & 44,5~h &
     Import \texttt{htmlReportController} cassé par le renommage, route
@@ -221,24 +261,70 @@ fichier sans lien de cause à effet.
 
 Le taux est stable au-delà de 48~h ; c'est la médiane du rétablissement qui
 dépend de la fenêtre, parce que les deux valeurs extrêmes sont des
-correctifs de build et de signature, corrigés dans l'heure.
+correctifs de build et de signature, corrigés dans l'heure. Quatre chiffres
+encadrent le taux, et il faut les distinguer :
+5 sur 70 (\(7{,}1\,\%\)), résultat retenu ; 7 sur 70 (\(10{,}0\,\%\),
+en ajoutant \texttt{aeb6412} (123~h) et \texttt{2fa7b9b} (2\,853~h), deux
+corrections réelles mais hors fenêtre) ; 9 sur 70 (\(12{,}9\,\%\), en
+ajoutant les quatre correctifs non imputables, borne qui n'est pas
+défendable car \texttt{031f328} n'a jamais été livré et \texttt{2917f80}
+n'est pas un correctif) ; enfin 8 sur 70 (\(11{,}4\,\%\)), résultat brut de
+l'heuristique avant revue.
+
+\subsection{Comparabilité v0 / v1}
+
+La comparaison v0 \(\rightarrow\) v1 n'a de sens qu'à règle identique.
+Quatre différences sont à garder en tête.
+
+\begin{enumerate}
+  \item \textbf{Déploiements.} En v1, la fréquence se lira dans le pipeline
+    (tags d'image, jobs de déploiement réussis), pas dans Git. Les
+    0 déploiements de la v0 ne sont pas comparables à des déploiements
+    staging : c'est le passage de «~aucune chaîne~» à «~une chaîne~» qui
+    est mesuré.
+  \item \textbf{Détection des correctifs.} En v1, les commits suivront
+    \emph{Conventional Commits} et les PR seront relues : \texttt{fix:}
+    désignera un correctif de façon fiable. En v0, l'heuristique par
+    mots-clés surestime (deux passes de formatage sur onze candidats).
+    La référence v0 à comparer est donc la valeur ajustée
+    (\(7{,}1\,\%\)), pas la valeur brute (\(11{,}4\,\%\)).
+  \item \textbf{Délai.} Le délai v1 inclura le build et le déploiement,
+    absents en v0. Pour rester comparable, on continuera à publier le
+    délai auteur\(\rightarrow\)fusion, et on ajoutera séparément le délai
+    fusion\(\rightarrow\)staging.
+  \item \textbf{Revues.} En v1, une PR non relue sera un écart au
+    processus ; en v0, \texttt{gh} n'est pas disponible et les revues ne
+    sont pas vérifiables. Le nombre de PR relues n'est donc pas une série
+    comparable.
+\end{enumerate}
+
+Les cibles v1 sont fixées dans \texttt{docs/contrat-qualite.md}
+(section 3 bis) : au moins 2 déploiements staging par semaine, délai médian
+via fusion \(\leq 24\)~h, taux de livraisons problématiques
+\(\leq 7\,\%\), rétablissement médian \(\leq 24\)~h et aucun correctif de
+build livré.
 
 \begin{itemize}
   \item \textbf{Aucun déploiement réel.} Les indicateurs mesurent la ligne
     principale d'un dépôt, pas un environnement de production. Ils
     supposent qu'un défaut livré sur \texttt{main} a été détecté et corrigé
     immédiatement, sans supervision pour le prouver.
-  \item \textbf{Une seule mise en service.} La fréquence de déploiement
-    vaut \(0{,}03\) par semaine par construction : elle mesure l'absence de
-    chaîne de livraison, pas la performance de l'équipe.
+  \item \textbf{Zéro mise en service.} La fréquence vaut 0 par
+    construction : elle mesure l'absence de chaîne de livraison, pas la
+    performance de l'équipe. La date exacte de la soutenance n'est pas
+    documentée.
+  \item \textbf{Dénominateur du taux.} Le taux porte sur 70 livraisons, pas
+    sur des déploiements. C'est la définition de l'énoncé, mais ce n'est
+    pas le CFR de DORA au sens strict : avec zéro déploiement, celui-ci
+    serait indéfini.
   \item \textbf{Détection par mots-clés.} Les messages de commit ne suivent
-    aucune convention. Un correctif sans mot-clé est manqué, un mot-clé sans
-    correctif est un faux positif. La revue corrige les seconds, pas les
-    premiers.
+    aucune convention. Un correctif sans mot-clé est manqué, un mot-clé
+    sans correctif est un faux positif. La revue corrige les seconds, pas
+    les premiers.
   \item \textbf{Condition d'immédiateté.} Deux correctifs arrivent plus de
     48~h après leur livraison : \texttt{aeb6412} à 123~h et
-    \texttt{031f328} à 59~h. Les compter porterait le taux à
-    9~livraisons sur 70, soit \(12{,}9\,\%\). Le chiffre de
+    \texttt{2fa7b9b} à 2\,853~h. Les compter porterait le taux à
+    7~livraisons sur 70, soit \(10{,}0\,\%\). Le chiffre de
     \(7{,}1\,\%\) ne décrit donc que les régressions corrigées dans les
     48~h, conformément à la définition retenue.
   \item \textbf{Heuristique de fichiers.} Elle rate les ruptures de contrat
@@ -252,12 +338,25 @@ correctifs de build et de signature, corrigés dans l'heure.
     changement d'API backend n'est imputée qu'au dépôt qui contient le
     correctif. Aucun cas de ce type n'a été trouvé ici, mais la mesure ne le
     détecterait pas.
+  \item \textbf{Historique réécrit.} Des commits de branche rebasés peuvent
+    apparaître avec une date d'auteur antérieure à leur livraison. Le
+    script borne les délais négatifs à zéro et compte ces cas : aucune
+    anomalie sur 130 commits.
+  \item \textbf{Traçabilité GitHub.} \texttt{gh} n'est pas disponible sur
+    le poste de mesure. Les revues de pull request ne sont donc pas
+    vérifiées ; seules les fusions visibles dans Git sont comptées.
+  \item \textbf{Fenêtre et revue.} Le taux dépend de la fenêtre de 48~h et
+    des onze décisions de revue. Le fichier
+    \texttt{revue-correctifs.csv} est versionné et son empreinte SHA-256
+    est dans le JSON, ce qui rend la règle auditable ; il n'en reste pas
+    moins un jugement humain sur onze cas.
 \end{itemize}
 
 \subsection{Rejouer la mesure}
 
-Depuis la racine du dépôt, cloner les deux dépôts d'origine, puis lancer le
-script. Aucun paquet Python n'est nécessaire.
+Depuis la racine du dépôt, cloner les deux dépôts d'origine, les épingler
+sur les SHA mesurés, puis lancer le script. Aucun paquet Python n'est
+nécessaire.
 
 \begin{verbatim}
 git clone https://github.com/2ING-PROJECT/backend.git ../dora-origine/backend
@@ -267,13 +366,31 @@ git -C ../dora-origine/frontend checkout e3a4a32f4ad04de40d8ac8a85da59fc91c3a1c6
 
 python scripts/dora/dora_v0.py \
   --repo ../dora-origine/backend ../dora-origine/frontend \
-  --deployments 1 --end 2026-04-03 \
+  --branch HEAD --deployments 0 \
   --review-file docs/mesures/v0/dora/revue-correctifs.csv \
   --csv-dir docs/mesures/v0/dora \
-  --out docs/mesures/v0/dora/dora-v0.json
+  --out docs/mesures/v0/dora/dora-v0.json \
+  --generated-at 2026-12-07T12:00:00+01:00
 \end{verbatim}
+
+\texttt{--branch HEAD} mesure les commits réellement épinglés par les
+\texttt{git checkout}, et non un \texttt{origin/main} qui pourrait avancer
+après le clone : c'est le contrôle de reproductibilité. Sans
+\texttt{--end}, la période s'arrête au dernier commit des deux dépôts
+(2026-03-30). L'horodatage \texttt{--generated-at} est fixé pour que deux
+exécutions produisent des fichiers identiques ; sans lui, seul le champ
+\texttt{genere\_le} changerait.
 
 Sans le fichier de revue, le script donne le résultat brut ; avec lui, il
 applique les décisions et produit le résultat ajusté. Le champ
 \texttt{meta.revue\_sha256} du JSON permet de vérifier que la revue
-utilisée est bien celle du dépôt.
+utilisée est bien celle du dépôt. Les identifiants d'arbre de
+\texttt{v0-baseline} doivent être identiques à ceux des clones.
+
+Le champ \texttt{corrections\_hors\_fenetre} compte les correctifs dont la
+livraison fautive est identifiée mais trop ancienne pour la fenêtre
+(2 ici : \texttt{aeb6412} et \texttt{2fa7b9b}). Les deux autres correctifs
+non imputables le sont pour une autre raison : \texttt{031f328} n'a jamais
+été livré sur \texttt{main}, \texttt{2917f80} est un ajout. C'est pourquoi
+\texttt{corrections\_sans\_livraison} vaut 4 et
+\texttt{corrections\_hors\_fenetre} vaut 2.

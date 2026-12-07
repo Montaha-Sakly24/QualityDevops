@@ -28,7 +28,7 @@ c37d458;2025-12-03T13:32:24+01:00;direct;1;0;0;0;;;faux_positif;;fix: mal format
 403916f;2025-12-03T13:33:30+01:00;direct;0;0;1;0;;;;;renaming htmlReportService -> htmlReport.service.ts
 099f3c7;2025-12-03T13:35:09+01:00;direct;1;0;1;1;1cbf76d;44.5;faux_positif;;fix formating
 06a0bba;2025-12-04T18:12:31+01:00;fusion;0;0;0;0;;;;;Merge pull request #11 from 2ING-PROJECT/dashboard
-aeb6412;2025-12-04T19:44:27+01:00;fusion;1;1;0;0;;;sans_livraison;;Merge pull request #12 from 2ING-PROJECT/fix-report
+aeb6412;2025-12-04T19:44:27+01:00;fusion;1;1;0;0;;;sans_livraison;hors_fenetre;Merge pull request #12 from 2ING-PROJECT/fix-report
 fe86fbf;2025-12-05T10:02:54+01:00;fusion;0;0;0;0;;;;;Merge pull request #13 from 2ING-PROJECT/dashboard
 1cbf76d;2025-12-05T10:03:10+01:00;fusion;1;1;0;0;;;retenue;oui;Merge pull request #16 from 2ING-PROJECT/fix/create-task
 031f328;2025-12-05T10:03:17+01:00;fusion;1;1;0;0;;;sans_livraison;;Merge pull request #15 from 2ING-PROJECT/sprintv2
@@ -36,7 +36,7 @@ fe86fbf;2025-12-05T10:02:54+01:00;fusion;0;0;0;0;;;;;Merge pull request #13 from
 c85c459;2025-12-08T09:35:59+01:00;direct;0;0;0;0;;;;;update README
 53a65b3;2026-03-16T00:09:47+01:00;direct;0;0;0;0;;;;;fetching back to front
 65c9edb;2026-03-16T00:10:18+01:00;fusion;0;0;0;0;;;;;Merge branch 'main' of https://github.com/2ING-PROJECT/backend
-2fa7b9b;2026-03-16T03:01:39+01:00;fusion;1;1;1;0;;;sans_livraison;;Merge pull request #21 from 2ING-PROJECT/projectV2
+2fa7b9b;2026-03-16T03:01:39+01:00;fusion;1;1;1;0;;;sans_livraison;hors_fenetre;Merge pull request #21 from 2ING-PROJECT/projectV2
 2917f80;2026-03-16T03:18:23+01:00;fusion;1;1;0;0;;;sans_livraison;;Merge pull request #22 from 2ING-PROJECT/projectV2
 2576130;2026-03-17T04:56:49+01:00;direct;0;0;0;0;;;;;Améliorations rapport HTML
 b5013eb;2026-03-20T03:27:31+01:00;direct;0;0;0;0;;;;; derniere modifications generations rapporthtml

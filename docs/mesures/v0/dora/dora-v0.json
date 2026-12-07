@@ -1,10 +1,10 @@
 {
   "meta": {
     "script": "scripts/dora/dora_v0.py",
-    "version": "1.1",
+    "version": "1.2",
     "genere_le": "2026-12-07T12:00:00+01:00",
-    "commande": "scripts/dora/dora_v0.py --repo ..\\dora-origine\\backend ..\\dora-origine\\frontend --deployments 1 --end 2026-04-03 --review-file docs/mesures/v0/dora/revue-correctifs.csv --csv-dir docs/mesures/v0/dora --out docs/mesures/v0/dora/dora-v0.json --generated-at 2026-12-07T12:00:00+01:00",
-    "branche": "origin/main",
+    "commande": "scripts\\dora\\dora_v0.py --repo ..\\dora-origine\\backend ..\\dora-origine\\frontend --branch HEAD --deployments 0 --review-file docs\\mesures\\v0\\dora\\revue-correctifs.csv --csv-dir docs\\mesures\\v0\\dora --out docs\\mesures\\v0\\dora\\dora-v0.json --generated-at 2026-12-07T12:00:00+01:00",
+    "branche": "HEAD",
     "depots": [
       {
         "depot": "backend",
@@ -17,25 +17,25 @@
         "head": "e3a4a32f4ad04de40d8ac8a85da59fc91c3a1c63"
       }
     ],
-    "revue_fichier": "docs/mesures/v0/dora/revue-correctifs.csv",
-    "revue_sha256": "255f718312af9b34a2f65652ec59335c70fa3d71c9b29b597ed5682c8e8ef519",
+    "revue_fichier": "docs\\mesures\\v0\\dora\\revue-correctifs.csv",
+    "revue_sha256": "c71e4531855b4e42a75c3742e9ad463ef34610b5c53a9b415dcbb332dd7e881e",
     "parametres": {
-      "deploiements": 1,
-      "fin_periode": "2026-04-03",
+      "deploiements": 0,
+      "fin_periode": "2026-03-30",
       "fenetre_h": 48,
       "motif_correction": "fix|correct|bug|hotfix|répar|repar",
       "fichiers_exclus": "(^|/)(package-lock\\.json|yarn\\.lock|pnpm-lock\\.yaml|npm-shrinkwrap\\.json)$",
-      "revue_manuelle": "docs/mesures/v0/dora/revue-correctifs.csv"
+      "revue_manuelle": "docs\\mesures\\v0\\dora\\revue-correctifs.csv"
     }
   },
   "application": {
     "debut": "2025-09-12",
     "dernier_commit": "2026-03-30",
-    "fin_periode": "2026-04-03",
-    "duree_jours": 203,
-    "deploiements": 1,
-    "frequence_par_semaine": 0.034,
-    "frequence_par_mois": 0.15,
+    "fin_periode": "2026-03-30",
+    "duree_jours": 199,
+    "deploiements": 0,
+    "frequence_par_semaine": 0.0,
+    "frequence_par_mois": 0.0,
     "commits_directs_sur_main": 33,
     "commits_via_fusion": 97,
     "anomalies_dates_negatives": 0,
@@ -54,6 +54,7 @@
     "livraisons_correctives_brutes": 11,
     "faux_positifs_ecartes": 2,
     "corrections_sans_livraison": 4,
+    "corrections_hors_fenetre": 2,
     "livraisons_correctives": 9,
     "livraisons_problematiques": 5,
     "taux_problematiques_pct": 7.1,
@@ -72,7 +73,7 @@
     "sensibilite_72h_taux_pct": 7.1,
     "sensibilite_72h_retablissement_median_h": 23.2,
     "revue_manuelle": {
-      "fichier": "docs/mesures/v0/dora/revue-correctifs.csv",
+      "fichier": "docs\\mesures\\v0\\dora\\revue-correctifs.csv",
       "corrections_brutes": 11,
       "corrections_revues": 11,
       "corrections_non_revues": [],
@@ -96,7 +97,7 @@
     {
       "depot": "backend",
       "url": "https://github.com/2ING-PROJECT/backend.git",
-      "branche": "origin/main",
+      "branche": "HEAD",
       "head": "104c9b1d53d59805d61db3ee5a9fb780a179dbcd",
       "debut": "2025-09-12",
       "dernier_commit": "2026-03-27",
@@ -119,7 +120,7 @@
       "corrections_sans_livraison": 4,
       "livraisons_correctives": 7,
       "corrections_attribuees": 3,
-      "corrections_hors_fenetre": 0,
+      "corrections_hors_fenetre": 2,
       "livraisons_problematiques": 3,
       "taux_problematiques_pct": 6.7,
       "livraisons_problematiques_brut": 6,
@@ -128,7 +129,7 @@
       "retablissement_moyen_heures": 22.7,
       "retablissement_max_heures": 44.5,
       "revue_manuelle": {
-        "fichier": "docs/mesures/v0/dora/revue-correctifs.csv",
+        "fichier": "docs\\mesures\\v0\\dora\\revue-correctifs.csv",
         "corrections_brutes": 9,
         "corrections_revues": 9,
         "corrections_non_revues": [],
@@ -150,7 +151,7 @@
     {
       "depot": "frontend",
       "url": "https://github.com/2ING-PROJECT/frontend.git",
-      "branche": "origin/main",
+      "branche": "HEAD",
       "head": "e3a4a32f4ad04de40d8ac8a85da59fc91c3a1c63",
       "debut": "2026-02-28",
       "dernier_commit": "2026-03-30",
@@ -182,7 +183,7 @@
       "retablissement_moyen_heures": 23.1,
       "retablissement_max_heures": 46.0,
       "revue_manuelle": {
-        "fichier": "docs/mesures/v0/dora/revue-correctifs.csv",
+        "fichier": "docs\\mesures\\v0\\dora\\revue-correctifs.csv",
         "corrections_brutes": 2,
         "corrections_revues": 2,
         "corrections_non_revues": [],
