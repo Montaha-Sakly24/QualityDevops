@@ -146,9 +146,12 @@ services:
         condition: service_completed_successfully
 
   # 8. Indicateurs DORA : historique Git complet des deux dépôts d'origine, épinglés.
-  # BACKEND_REPO / FRONTEND_REPO : clones complets, chemins relatifs à infra/mesure ou absolus.
-  # Le service clone sans modifier ces sources, puis checkout BACKEND_SHA / FRONTEND_SHA.
-  # GENERATED_AT permet une sortie reproductible octet pour octet.
+  # Source principale : clones Git complets déjà obtenus, ou clonage automatique des URL GitHub.
+  # BACKEND_REPO / FRONTEND_REPO : clones locaux optionnels, chemins relatifs à infra/mesure ou absolus.
+  # BACKEND_REPO_URL / FRONTEND_REPO_URL : clonage automatique si aucun clone local n'est monté.
+  # GIT_USERNAME + GIT_TOKEN (ou GITHUB_TOKEN) : uniquement pour un dépôt privé ; jamais inscrits dans l'image.
+  # Le service clone sans modifier les sources, checkout BACKEND_SHA / FRONTEND_SHA, conserve l'URL d'origine.
+  # OUT=v0 produit dora-v0.json ; OUT=v1 produit dora-v1.json. GENERATED_AT fixe une sortie reproductible.
   dora:
     build:
       context: .
@@ -160,13 +163,19 @@ services:
         WORKDIR /repo
     environment:
       OUT: ${OUT:-v0}
+      DORA_OUTPUT_NAME: ${DORA_OUTPUT_NAME:-}
       DEPLOYMENTS: ${DEPLOYMENTS:-0}
       END: ${END:-}
       WINDOW_HOURS: ${WINDOW_HOURS:-48}
       GENERATED_AT: ${GENERATED_AT:-}
       REVIEW_FILE: ${REVIEW_FILE:-docs/mesures/v0/dora/revue-correctifs.csv}
+      BACKEND_REPO_URL: ${BACKEND_REPO_URL:-https://github.com/2ING-PROJECT/backend.git}
+      FRONTEND_REPO_URL: ${FRONTEND_REPO_URL:-https://github.com/2ING-PROJECT/frontend.git}
       BACKEND_SHA: ${BACKEND_SHA:-104c9b1d53d59805d61db3ee5a9fb780a179dbcd}
       FRONTEND_SHA: ${FRONTEND_SHA:-e3a4a32f4ad04de40d8ac8a85da59fc91c3a1c63}
+      GIT_USERNAME: ${GIT_USERNAME:-}
+      GIT_TOKEN: ${GIT_TOKEN:-}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
     volumes:
       - ../..:/repo:ro
       - ${BACKEND_REPO:-../../../dora-origine/backend}:/sources/backend:ro
@@ -177,23 +186,60 @@ services:
     command:
       - |
         set -e
-        out="/out/$${OUT:-v0}"
-        review="/repo/$${REVIEW_FILE:-docs/mesures/v0/dora/revue-correctifs.csv}"
-        mkdir -p "$$out/dora"
-        rm -rf /work/dora-origine
-        mkdir -p /work/dora-origine
-        git clone /sources/backend /work/dora-origine/backend
+        phase="$${OUT:-v0}"
+        out="/out/$${phase}"
+        json_name="$${DORA_OUTPUT_NAME:-dora-$${phase}.json}"
+        review_file="$${REVIEW_FILE:-docs/mesures/v0/dora/revue-correctifs.csv}"
+        case "$${review_file}" in
+          /*) review="$${review_file}" ;;
+          *) review="/repo/$${review_file}" ;;
+        esac
+        mkdir -p "$${out}/dora" /work/dora-origine
+        export GIT_TERMINAL_PROMPT=0
+
+        if [ -n "$${GIT_TOKEN:-$${GITHUB_TOKEN:-}}" ]; then
+          printf '%s\n' \
+            '#!/bin/sh' \
+            'case "$1" in' \
+            '  *Username*|*username*) printf "%s\n" "${GIT_USERNAME:-x-access-token}" ;;' \
+            '  *Password*|*password*) printf "%s\n" "${GIT_TOKEN:-${GITHUB_TOKEN:-}}" ;;' \
+            '  *) printf "\n" ;;' \
+            'esac' > /work/git-askpass.sh
+          chmod +x /work/git-askpass.sh
+          export GIT_ASKPASS=/work/git-askpass.sh
+        fi
+
+        clone_repo() {
+          source_dir="$${1}"
+          repo_url="$${2}"
+          dest="$${3}"
+
+          if [ -d "$${source_dir}/.git" ]; then
+            clone_source="$${source_dir}"
+            provenance=$(git -C "$${source_dir}" remote get-url origin 2>/dev/null || true)
+            if [ -z "$${provenance}" ]; then provenance="$${repo_url}"; fi
+          else
+            clone_source="$${repo_url}"
+            provenance="$${repo_url}"
+          fi
+          git clone "$${clone_source}" "$${dest}"
+          git -C "$${dest}" remote set-url origin "$${provenance}"
+        }
+
+        rm -rf /work/dora-origine/backend /work/dora-origine/frontend
+        clone_repo /sources/backend "$${BACKEND_REPO_URL}" /work/dora-origine/backend
         git -C /work/dora-origine/backend checkout "$${BACKEND_SHA}"
-        git clone /sources/frontend /work/dora-origine/frontend
+        clone_repo /sources/frontend "$${FRONTEND_REPO_URL}" /work/dora-origine/frontend
         git -C /work/dora-origine/frontend checkout "$${FRONTEND_SHA}"
+
         set -- \
           --repo /work/dora-origine/backend /work/dora-origine/frontend \
           --branch HEAD \
           --deployments "$${DEPLOYMENTS:-0}" \
           --window-hours "$${WINDOW_HOURS:-48}" \
-          --review-file "$$review" \
-          --csv-dir "$$out/dora" \
-          --out "$$out/dora/dora-v0.json"
+          --review-file "$${review}" \
+          --csv-dir "$${out}/dora" \
+          --out "$${out}/dora/$${json_name}"
         if [ -n "$${END:-}" ]; then
           set -- "$$@" --end "$${END}"
         fi
