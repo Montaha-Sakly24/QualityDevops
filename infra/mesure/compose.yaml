@@ -145,6 +145,64 @@ services:
       gitleaks:
         condition: service_completed_successfully
 
+  # 8. Indicateurs DORA : historique Git complet des deux dépôts d'origine, épinglés.
+  # BACKEND_REPO / FRONTEND_REPO : clones complets, chemins relatifs à infra/mesure ou absolus.
+  # Le service clone sans modifier ces sources, puis checkout BACKEND_SHA / FRONTEND_SHA.
+  # GENERATED_AT permet une sortie reproductible octet pour octet.
+  dora:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM python:3.12-slim
+        RUN apt-get update \
+            && apt-get install -y --no-install-recommends ca-certificates git \
+            && rm -rf /var/lib/apt/lists/*
+        WORKDIR /repo
+    environment:
+      OUT: ${OUT:-v0}
+      DEPLOYMENTS: ${DEPLOYMENTS:-0}
+      END: ${END:-}
+      WINDOW_HOURS: ${WINDOW_HOURS:-48}
+      GENERATED_AT: ${GENERATED_AT:-}
+      REVIEW_FILE: ${REVIEW_FILE:-docs/mesures/v0/dora/revue-correctifs.csv}
+      BACKEND_SHA: ${BACKEND_SHA:-104c9b1d53d59805d61db3ee5a9fb780a179dbcd}
+      FRONTEND_SHA: ${FRONTEND_SHA:-e3a4a32f4ad04de40d8ac8a85da59fc91c3a1c63}
+    volumes:
+      - ../..:/repo:ro
+      - ${BACKEND_REPO:-../../../dora-origine/backend}:/sources/backend:ro
+      - ${FRONTEND_REPO:-../../../dora-origine/frontend}:/sources/frontend:ro
+      - ../../docs/mesures:/out
+      - dora-work:/work
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        set -e
+        out="/out/$${OUT:-v0}"
+        review="/repo/$${REVIEW_FILE:-docs/mesures/v0/dora/revue-correctifs.csv}"
+        mkdir -p "$$out/dora"
+        rm -rf /work/dora-origine
+        mkdir -p /work/dora-origine
+        git clone /sources/backend /work/dora-origine/backend
+        git -C /work/dora-origine/backend checkout "$${BACKEND_SHA}"
+        git clone /sources/frontend /work/dora-origine/frontend
+        git -C /work/dora-origine/frontend checkout "$${FRONTEND_SHA}"
+        set -- \
+          --repo /work/dora-origine/backend /work/dora-origine/frontend \
+          --branch HEAD \
+          --deployments "$${DEPLOYMENTS:-0}" \
+          --window-hours "$${WINDOW_HOURS:-48}" \
+          --review-file "$$review" \
+          --csv-dir "$$out/dora" \
+          --out "$$out/dora/dora-v0.json"
+        if [ -n "$${END:-}" ]; then
+          set -- "$$@" --end "$${END}"
+        fi
+        if [ -n "$${GENERATED_AT:-}" ]; then
+          set -- "$$@" --generated-at "$${GENERATED_AT}"
+        fi
+        python /repo/scripts/dora/dora_v0.py "$$@"
+
 volumes:
   src:
   work:
+  dora-work:

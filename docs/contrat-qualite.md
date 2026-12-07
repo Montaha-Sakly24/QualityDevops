@@ -7,7 +7,7 @@
 
 | | |
 |---|---|
-| **Version du contrat** | 1.2, cibles DORA ajoutées après la mesure de l'état zéro |
+| **Version du contrat** | 1.3, cibles DORA v1 validées, mesure conteneurisée, doublons retirés |
 | **Normes** | ISO/IEC 25010:2023 (qualité du produit) · modèle de qualité à l'utilisation de l'ISO/IEC 25010:2011, équivalent ISO/IEC 25019:2023 · ISO/IEC 5055 (qualité du code source) |
 | **Références de mesure** | Tag `v0-baseline` (état zéro), tag `v1-final` (état final) |
 | **Détail** | Rapport, chapitre Define ; justification des seuils en section 1 bis ci-dessous |
@@ -104,7 +104,7 @@ Ces familles sont exigées par l'énoncé. Elles sont mesurées en v0 et en v1 a
 
 ## 3 bis. Indicateurs DORA : cibles v1
 
-Les définitions et la méthode sont dans le rapport, chapitre Measure (section « Indicateurs DORA ») et dans `docs/mesures/v0/dora.md`. La v0 est mesurée sur 199 jours, du premier au dernier commit. Aucune mise en service réelle n'a eu lieu : la soutenance n'est pas comptée comme déploiement, car elle se déroule sur un poste local (`nodemon`, CORS `localhost`).
+Les définitions et la méthode sont dans le rapport, chapitre Measure (section « Indicateurs DORA »). La v0 est mesurée sur 199 jours, du premier au dernier commit. Les exports sont dans `docs/mesures/v0/dora/`. La v0 est reproductible avec `scripts/dora/dora_v0.py`, en local ou en conteneur : `docker compose -f infra/mesure/compose.yaml run --rm dora`. Pour une comparaison octet pour octet, fixer `GENERATED_AT`. Aucune mise en service réelle n'a eu lieu : la soutenance n'est pas comptée comme déploiement, car elle se déroule sur un poste local (`nodemon`, CORS `localhost`).
 
 | Indicateur | v0 mesuré | Cible v1 | Mesure en v1 |
 |---|---|---|---|
@@ -149,3 +149,4 @@ Ce tableau résume les versions. La justification de chaque changement de seuil 
 | 1.0 | 06/12/2026 | Création du contrat (phase Define) | Questionnaire de 7 répondants (§ 1.1), audit DevOps (§ 1.4) |
 | 1.1 | 07/12/2026 | M8 : « bloquants ou critiques » retiré, seuil sur le nouveau code ; M5 sur le nouveau code ; M1 sur tout le code ; mode standard et faux positifs précisés | « Bloquants ou critiques » contredisait la note A ; v0 = 9 bugs (0 bloquant, note C) et 3 *hotspots* non revus |
 | 1.2 | 07/12/2026 | Section 3 bis : cibles v1 des quatre indicateurs DORA | Mesure v0 : 0 mise en service, 12,6 h de délai médian, 7,1 % de livraisons problématiques, 23,2 h de rétablissement. La soutenance n'est pas comptée comme déploiement (démonstration locale) ; la cible de fréquence mesure la mise en place du staging |
+| 1.3 | 07/12/2026 | Cibles v1 DORA validées : fréquence ≥ 2 déploiements staging/semaine, délai via fusion ≤ 24 h, taux ≤ 7 % + 0 correctif de build, rétablissement médian ≤ 24 h + max ≤ 48 h | Relecture demandée de la proposition v1 `12 h / 5 % / 8 h` : seuils plus ambitieux, mais non soutenus par la v0 ni nécessaires pour fixer une cible v1 ; proposition retenue plus simple. Ajout `docker compose run dora`, retrait des doublons repo `mesure-dora.tex` et `dora.md`, raccourcissement `docs/IA.md`. Références corrigées vers `docs/mesures/v0/dora/`. Choix justifié en message de commit.
