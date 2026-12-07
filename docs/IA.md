@@ -53,3 +53,11 @@ Ce fichier est tenu à jour tout au long du projet, conformément à la charte d
 | **Tâche**  | Aider à écrire le service d'analyse conteneurisé (`infra/mesure/`) et à relier les règles SonarQube aux CWE de la liste ISO 5055.                                                                                                                                                                                                            |
 | **Gardé**  | Le service d'analyse, que nous avons relancé deux fois sur une base vierge pour vérifier qu'il redonne les mêmes chiffres.                                                                                                                                                                                                                   |
 | **Rejeté** | L'IA proposait de classer la complexité cognitive et les imports inutilisés en Maintenabilité ISO 5055. En comparant avec la liste officielle des CWE (vue CWE-1305 du MITRE), nous avons constaté que leurs CWE n'y figurent pas : nous les avons laissés hors ISO 5055, avec la raison écrite dans `infra/mesure/correspondance-cwe.json`. |
+
+### 5. Mesures orientées objet et web
+
+- **Outil utilisé** : ChatGPT / Codex.
+- **Tâches** : préparer et exécuter les scripts de mesure orientée objet et web sur `v0-baseline`, puis rédiger une première version du compte rendu à partir des résultats.
+- **Choix de mesure** : le compilateur TypeScript distingue les classes, les interfaces et les composants React fonctionnels. Le LCOM reste sans valeur quand le partage de champs d’instance ne peut pas être évalué.
+- **Vérification critique** : la commande de build du frontend échoue sur la référence. Sa sortie est conservée. Vite sert à produire le bundle pour les audits sans corriger le code mesuré.
+- **Complément M14** : ajout de deux parcours Playwright à partir du compte étudiant. Les clics de connexion sont documentés séparément. La création de réunion est vérifiée par la réponse HTTP et l’affichage dans la liste.
