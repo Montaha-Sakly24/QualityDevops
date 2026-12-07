@@ -61,3 +61,4 @@ Ce fichier est tenu à jour tout au long du projet, conformément à la charte d
 - **Choix de mesure** : le compilateur TypeScript distingue les classes, les interfaces et les composants React fonctionnels. Le LCOM reste sans valeur quand le partage de champs d’instance ne peut pas être évalué.
 - **Vérification critique** : la commande de build du frontend échoue sur la référence. Sa sortie est conservée. Vite sert à produire le bundle pour les audits sans corriger le code mesuré.
 - **Complément M14** : ajout de deux parcours Playwright à partir du compte étudiant. Les clics de connexion sont documentés séparément. La création de réunion est vérifiée par la réponse HTTP et l’affichage dans la liste.
+- **Complément orienté objet après relecture** : ajout du PF et de la moyenne LCOM au script et réexécution sur `v0-baseline`. Le PF sans dénominateur est conservé comme valeur non définie. La moyenne LCOM est accompagnée du nombre de classes mesurables.

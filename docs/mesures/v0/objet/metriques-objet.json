@@ -2,6 +2,15 @@
   "commit": "330fa9b408c43e723311d58c0949ffbdc361a451",
   "typescript": "5.9.3",
   "totalClasses": 31,
+  "lcomApplicables": 1,
+  "lcomMoyen": 0,
+  "pf": {
+    "redefinitions": 0,
+    "possibilites": 0,
+    "pairesAncetreDescendantInternes": 0,
+    "hierarchiesNonResolues": 0,
+    "valeur": null
+  },
   "resume": {
     "backend-main": {
       "classes": 20,
@@ -9,6 +18,7 @@
       "ditNonResolus": 0,
       "ditMax": 1,
       "lcomApplicables": 1,
+      "lcomMoyen": 0,
       "lcomPositifs": 0
     },
     "frontend-main": {
@@ -17,6 +27,7 @@
       "ditNonResolus": 0,
       "ditMax": 0,
       "lcomApplicables": 0,
+      "lcomMoyen": null,
       "lcomPositifs": 0
     }
   },
