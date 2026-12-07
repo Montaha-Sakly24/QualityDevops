@@ -12,6 +12,7 @@ Ce fichier est tenu à jour tout au long du projet, conformément à la charte d
 | Outil                               | Version         | Mode d'usage                                                                               |
 | ----------------------------------- | --------------- | ------------------------------------------------------------------------------------------ |
 | Claude (application Claude Desktop) | Claude Opus 5.5 | Assistant conversationnel. Toutes ses productions ont été relues et décidées par l'équipe. |
+| ChatGPT / Codex                     | non tracée      | Génération et exécution de scripts de mesure (sections 5 et 6). Productions relues, corrigées et validées par l'équipe. |
 
 ---
 
@@ -62,3 +63,11 @@ Ce fichier est tenu à jour tout au long du projet, conformément à la charte d
 - **Vérification critique** : la commande de build du frontend échoue sur la référence. Sa sortie est conservée. Vite sert à produire le bundle pour les audits sans corriger le code mesuré.
 - **Complément M14** : ajout de deux parcours Playwright à partir du compte étudiant. Les clics de connexion sont documentés séparément. La création de réunion est vérifiée par la réponse HTTP et l’affichage dans la liste.
 - **Complément orienté objet après relecture** : ajout du PF et de la moyenne LCOM au script et réexécution sur `v0-baseline`. Le PF sans dénominateur est conservé comme valeur non définie. La moyenne LCOM est accompagnée du nombre de classes mesurables.
+
+### 6. Indicateurs DORA (Wiem ASSADI)
+
+ChatGPT / Codex a aidé à écrire `scripts/dora/dora_v0.py`, produire les exports `docs/mesures/v0/dora/`, ajouter `dora` à `infra/mesure/compose.yaml` et rédiger la section DORA. Les résultats ont été vérifiés par `git blame`, lecture des diffs, rejeu identique octet pour octet, empreinte SHA-256 et contrôle des arbres `v0-baseline`.
+
+### 7. Relecture critique de la section DORA (Claude)
+
+Claude a relu la section ; retenues les corrections soutenance ≠ déploiement, arithmétique `7/70 = 10,0 %`, `corrections_hors_fenetre=2`, délais Define vs DORA et reproductibilité. Rejeté de compter la soutenance sans mise en service réelle.

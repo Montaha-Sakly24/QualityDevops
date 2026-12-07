@@ -1,0 +1,12 @@
+correction;livraison;decision;raison
+10f554d;b18534d;retenue;Signature HttpError et imports casses - blame : lignes introduites par b18534d 0,3 h avant
+269ce8d;bb5e463;retenue;Champs studentId/companySupervisorId invalides introduits par la PR #2 (7732525 et 89ce004) livree 23,2 h avant - f651fbe n est qu un renommage JS vers TS
+c37d458;1e9cfbb;faux_positif;Indentation et import inutilise uniquement - aucun defaut fonctionnel corrige
+099f3c7;403916f;faux_positif;Passe de formatage Prettier sur 20 fichiers - ne corrige aucun defaut
+aeb6412;ee8df5e;sans_livraison;Refactor cloudinary vers stockage local - lignes corrigees introduites le 29/11 soit 123 h avant - hors fenetre
+1cbf76d;099f3c7;retenue;Import ../controllers/htmlReportController casse par le renommage de 099f3c7 - route /api/html-reports hors service
+031f328;;sans_livraison;Documentation Swagger corrigee dans la meme PR #15 (bd53f9b, 22:43) avant la fusion 031f328 (10:03) - le defaut n a jamais ete livre sur main
+2fa7b9b;cc63ded;sans_livraison;Complete la regle createProject avec l etat ACTIVE - ligne introduite par d0412d1, livree par cc63ded le 17/11 - 118,9 jours avant - hors fenetre
+2917f80;;sans_livraison;Ajout d une garde de reactivation et d un code d erreur 4205 - diff purement additif, ne corrige aucune ligne livree
+5860bb1;3db8c45;retenue;getAll renomme en getAllReports par la PR #12 sans mise a jour de MeetingsPage - rupture de contrat sans fichier commun
+e3a4a32;38f9778;retenue;Chaine non terminee title=Reports introduite par la resolution de conflit a1b24f9 - build casse

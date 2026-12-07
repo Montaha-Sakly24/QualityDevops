@@ -1,0 +1,46 @@
+﻿sha;date;type;correction;correction_retenue;problematique_brut;problematique;corrige_par;retablissement_h;revue_correction;recouvrement_fichier;sujet
+29fb656;2025-09-12T12:12:39+01:00;direct;0;0;0;0;;;;;init
+b18534d;2025-10-09T16:55:55+01:00;direct;0;0;1;1;10f554d;0.3;;;auth implementation
+592a5da;2025-10-09T16:58:50+01:00;direct;0;0;0;0;;;;;change expiration of jwt
+10f554d;2025-10-09T17:12:58+01:00;direct;1;1;0;0;;;retenue;oui;fix validation
+83c970e;2025-10-24T14:02:37+01:00;direct;0;0;0;0;;;;;new error format
+d2a49b9;2025-10-31T16:34:58+01:00;direct;0;0;0;0;;;;;migrate to typescript
+a0b4179;2025-10-31T18:41:36+01:00;direct;0;0;0;0;;;;;types for typescript
+1a2dc19;2025-11-02T09:25:59+01:00;direct;0;0;0;0;;;;;models
+6e97f11;2025-11-02T09:39:44+01:00;direct;0;0;0;0;;;;;auth middlewares
+3619728;2025-11-08T18:01:03+01:00;direct;0;0;0;0;;;;;validation and meeting schemas changes
+bb5e463;2025-11-16T18:43:16+01:00;fusion;0;0;0;1;269ce8d;23.2;;;Merge pull request #2 from 2ING-PROJECT/validation-endpoints
+f651fbe;2025-11-17T06:15:58+01:00;direct;0;0;1;0;;;;;change file naming
+cc63ded;2025-11-17T06:20:39+01:00;fusion;0;0;0;0;;;;;Merge branch 'project'
+1ec5303;2025-11-17T06:54:35+01:00;direct;0;0;0;0;;;;;restructure the project
+6dbe46e;2025-11-17T16:12:02+01:00;direct;0;0;0;0;;;;;add errors
+269ce8d;2025-11-17T17:55:13+01:00;direct;1;1;0;0;;;retenue;non;fix bug in authorization of task , sprint , userStory
+945b02c;2025-11-23T10:56:27+01:00;fusion;0;0;0;0;;;;;Merge pull request #6 from 2ING-PROJECT/validation-doc
+5cdbe1a;2025-11-23T10:57:22+01:00;fusion;0;0;0;0;;;;;Merge pull request #5 from 2ING-PROJECT/meeting
+526636f;2025-11-23T11:00:05+01:00;fusion;0;0;0;0;;;;;Merge pull request #4 from 2ING-PROJECT/feature/user-stories
+1d188c5;2025-11-23T11:07:52+01:00;direct;0;0;0;0;;;;;update README
+f23e093;2025-11-28T19:25:13+01:00;fusion;0;0;0;0;;;;;Merge pull request #7 from 2ING-PROJECT/tasks
+ee8df5e;2025-11-29T16:36:21+01:00;fusion;0;0;0;0;;;;;Merge pull request #8 from 2ING-PROJECT/report
+1c7d785;2025-11-29T16:38:16+01:00;direct;0;0;0;0;;;;;update task Done in README
+178f9a6;2025-12-03T13:24:39+01:00;fusion;0;0;0;0;;;;;Merge pull request #9 from 2ING-PROJECT/feature/generation_rapport_html
+1e9cfbb;2025-12-03T13:28:25+01:00;fusion;0;0;1;0;;;;;Merge pull request #10 from 2ING-PROJECT/sprint
+c37d458;2025-12-03T13:32:24+01:00;direct;1;0;0;0;;;faux_positif;;fix: mal formated error file
+403916f;2025-12-03T13:33:30+01:00;direct;0;0;1;0;;;;;renaming htmlReportService -> htmlReport.service.ts
+099f3c7;2025-12-03T13:35:09+01:00;direct;1;0;1;1;1cbf76d;44.5;faux_positif;;fix formating
+06a0bba;2025-12-04T18:12:31+01:00;fusion;0;0;0;0;;;;;Merge pull request #11 from 2ING-PROJECT/dashboard
+aeb6412;2025-12-04T19:44:27+01:00;fusion;1;1;0;0;;;sans_livraison;hors_fenetre;Merge pull request #12 from 2ING-PROJECT/fix-report
+fe86fbf;2025-12-05T10:02:54+01:00;fusion;0;0;0;0;;;;;Merge pull request #13 from 2ING-PROJECT/dashboard
+1cbf76d;2025-12-05T10:03:10+01:00;fusion;1;1;0;0;;;retenue;oui;Merge pull request #16 from 2ING-PROJECT/fix/create-task
+031f328;2025-12-05T10:03:17+01:00;fusion;1;1;0;0;;;sans_livraison;;Merge pull request #15 from 2ING-PROJECT/sprintv2
+03ad8fd;2025-12-06T00:36:38+01:00;fusion;0;0;0;0;;;;;Merge pull request #19 from 2ING-PROJECT/meetingDoc
+c85c459;2025-12-08T09:35:59+01:00;direct;0;0;0;0;;;;;update README
+53a65b3;2026-03-16T00:09:47+01:00;direct;0;0;0;0;;;;;fetching back to front
+65c9edb;2026-03-16T00:10:18+01:00;fusion;0;0;0;0;;;;;Merge branch 'main' of https://github.com/2ING-PROJECT/backend
+2fa7b9b;2026-03-16T03:01:39+01:00;fusion;1;1;1;0;;;sans_livraison;hors_fenetre;Merge pull request #21 from 2ING-PROJECT/projectV2
+2917f80;2026-03-16T03:18:23+01:00;fusion;1;1;0;0;;;sans_livraison;;Merge pull request #22 from 2ING-PROJECT/projectV2
+2576130;2026-03-17T04:56:49+01:00;direct;0;0;0;0;;;;;Améliorations rapport HTML
+b5013eb;2026-03-20T03:27:31+01:00;direct;0;0;0;0;;;;; derniere modifications generations rapporthtml
+e711054;2026-03-20T07:50:31+01:00;direct;0;0;0;0;;;;;rapport
+0ae300f;2026-03-21T05:36:16+01:00;fusion;0;0;0;0;;;;;Merge pull request #23 from 2ING-PROJECT/UpdateTaskBranch
+0a7df19;2026-03-26T16:29:30+01:00;fusion;0;0;0;0;;;;;Merge pull request #24 from 2ING-PROJECT/reportVersionsUpdates
+104c9b1;2026-03-27T23:50:23+01:00;direct;0;0;0;0;;;;;update report version

@@ -7,7 +7,7 @@
 
 | | |
 |---|---|
-| **Version du contrat** | 1.1, seuils SonarQube précisés après la mesure de l'état zéro |
+| **Version du contrat** | 1.4, cibles DORA v1 renforcées, mesure conteneurisée, doublons retirés |
 | **Normes** | ISO/IEC 25010:2023 (qualité du produit) · modèle de qualité à l'utilisation de l'ISO/IEC 25010:2011, équivalent ISO/IEC 25019:2023 · ISO/IEC 5055 (qualité du code source) |
 | **Références de mesure** | Tag `v0-baseline` (état zéro), tag `v1-final` (état final) |
 | **Détail** | Rapport, chapitre Define ; justification des seuils en section 1 bis ci-dessous |
@@ -102,6 +102,19 @@ Ces familles sont exigées par l'énoncé. Elles sont mesurées en v0 et en v1 a
 - **Métriques web** : performance, bonnes pratiques et SEO (Lighthouse).
 - **Les 4 indicateurs DORA.**
 
+## 3 bis. Indicateurs DORA : cibles v1
+
+Les définitions et la méthode sont dans le rapport, chapitre Measure (section « Indicateurs DORA »). La v0 est mesurée sur 199 jours, du premier au dernier commit. Les exports sont dans `docs/mesures/v0/dora/`. La v0 est reproductible avec `scripts/dora/dora_v0.py`, en local ou en conteneur : `docker compose -f infra/mesure/compose.yaml run --rm dora`. Pour une comparaison octet pour octet, fixer `GENERATED_AT`. Aucune mise en service réelle n'a eu lieu : la soutenance n'est pas comptée comme déploiement, car elle se déroule sur un poste local (`nodemon`, CORS `localhost`).
+
+| Indicateur | v0 mesuré | Cible v1 | Mesure en v1 |
+|---|---|---|---|
+| Fréquence de déploiement | 0 mise en service sur 199 jours | ≥ 2 déploiements staging par semaine | Jobs de déploiement réussis dans le pipeline, images taguées |
+| Délai de livraison (auteur→`main`) | 12,6 h en médiane ; 21,9 h via fusion | ≤ 12 h en médiane via fusion | `scripts/dora/dora_v0.py` rejoué sur `v1-final`, même règle |
+| Taux de livraisons problématiques | 7,1 % (5 sur 70) après revue ; 11,4 % brut | ≤ 5 %, 0 correctif de build livré, 0 régression de build | Même script, même fenêtre de 48 h, revue manuelle de la v1 |
+| Temps de rétablissement | 23,2 h en médiane ; 46,0 h au maximum | ≤ 12 h en médiane ; ≤ 24 h au maximum | Même script, appariement livraison-correctif |
+
+Deux précautions de lecture. D'abord, la fréquence v0 n'est pas une référence de performance : elle vaut 0 parce qu'il n'existe aucune chaîne de déploiement ; la cible v1 mesure l'existence de cette chaîne, pas un progrès de cadence. Ensuite, le taux v0 porte sur les livraisons sur `main` (70), conformément à la définition de l'énoncé, et non sur les déploiements : avec 0 déploiement, le CFR de DORA au sens strict serait indéfini. La comparaison v0/v1 se fait donc à règle identique, sur la valeur ajustée (7,1 %) et non sur la valeur brute (11,4 %), que l'heuristique par mots-clés surestime.
+
 ## 4. Quality Gate : récapitulatif des contrôles bloquants
 
 | Stage du pipeline | Contrôle | Seuil |
@@ -135,3 +148,6 @@ Ce tableau résume les versions. La justification de chaque changement de seuil 
 |---|---|---|---|
 | 1.0 | 06/12/2026 | Création du contrat (phase Define) | Questionnaire de 7 répondants (§ 1.1), audit DevOps (§ 1.4) |
 | 1.1 | 07/12/2026 | M8 : « bloquants ou critiques » retiré, seuil sur le nouveau code ; M5 sur le nouveau code ; M1 sur tout le code ; mode standard et faux positifs précisés | « Bloquants ou critiques » contredisait la note A ; v0 = 9 bugs (0 bloquant, note C) et 3 *hotspots* non revus |
+| 1.2 | 07/12/2026 | Section 3 bis : cibles v1 des quatre indicateurs DORA | Mesure v0 : 0 mise en service, 12,6 h de délai médian, 7,1 % de livraisons problématiques, 23,2 h de rétablissement. La soutenance n'est pas comptée comme déploiement (démonstration locale) ; la cible de fréquence mesure la mise en place du staging |
+| 1.3 | 07/12/2026 | Cibles v1 DORA validées : fréquence ≥ 2 déploiements staging/semaine, délai via fusion ≤ 24 h, taux ≤ 7 % + 0 correctif de build, rétablissement médian ≤ 24 h + max ≤ 48 h | Relecture demandée de la proposition v1 `12 h / 5 % / 8 h` : seuils plus ambitieux, mais non soutenus par la v0 ni nécessaires pour fixer une cible v1 ; proposition retenue plus simple. Ajout `docker compose run dora`, retrait des doublons repo `mesure-dora.tex` et `dora.md`, raccourcissement `docs/IA.md`. Références corrigées vers `docs/mesures/v0/dora/`. Choix justifié en message de commit.
+| 1.4 | 07/12/2026 | Cibles DORA v1 renforcées : délai via fusion ≤ 12 h, taux ≤ 5 % + 0 correctif de build + 0 régression de build, rétablissement médiane ≤ 12 h + maximum ≤ 24 h ; fréquence inchangée | Choix retenu après relecture : compromis plus strict que la v0 sans retenir `12 h / 5 % / 8 h` comme version finale ; `8 h` préciser si médiane ou maximum ; retenu ici `12 h / 5 % / médiane 12 h + maximum 24 h`. Conteneurisation DORA complétée : clonage automatique, provenance, `OUT`, nom `dora-v1`.
