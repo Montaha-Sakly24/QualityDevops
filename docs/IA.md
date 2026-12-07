@@ -41,3 +41,11 @@ Ce fichier est tenu à jour tout au long du projet, conformément à la charte d
 | **Tâche**  | Préparer les livrables de la phase Define.                                                                                                                                                                                                                                                                                                                                              |
 | **Rejeté** | L'IA a créé un fichier `.md` par sous-section (`1.1-questionnaire.md` … `1.4-…`, `fiche-de-cadrage.md`, `rapport/01-define.md`). En relisant l'énoncé (§ 1.5 et arborescence § IX), nous avons constaté que seul `docs/contrat-qualite.md` est exigé dans le dépôt. Le contenu a été intégré au rapport LaTeX unique, puis les brouillons ont été supprimés avant la création du dépôt. |
 | **Gardé**  | Les exports anonymisés du questionnaire et le script de calcul dans `docs/questionnaire/`, pour que les mesures d'usage puissent être refaites.                                                                                                                                                                                                                                         |
+
+## Phase 2 - Measure
+
+- **Outil utilisé** : ChatGPT / Codex.
+- **Tâches** : préparer et exécuter les scripts de mesure orientée objet et web sur `v0-baseline`, puis rédiger une première version du compte rendu à partir des résultats.
+- **Choix de mesure** : le compilateur TypeScript distingue les classes, les interfaces et les composants React fonctionnels. Le LCOM reste sans valeur quand le partage de champs d’instance ne peut pas être évalué.
+- **Vérification critique** : la commande de build du frontend échoue sur la référence. Sa sortie est conservée. Vite sert à produire le bundle pour les audits sans corriger le code mesuré.
+- **Complément M14** : ajout de deux parcours Playwright à partir du compte étudiant. Les clics de connexion sont documentés séparément. La création de réunion est vérifiée par la réponse HTTP et l’affichage dans la liste.

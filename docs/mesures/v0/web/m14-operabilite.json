@@ -1,0 +1,30 @@
+{
+  "commit": "330fa9b408c43e723311d58c0949ffbdc361a451",
+  "outil": "Playwright 1.62.0",
+  "navigateur": "158.0.8127.0",
+  "perimetre": "Étudiant, parcours par Projects, données de démonstration, saisie au clavier simulée sans clic de focus.",
+  "S1": {
+    "clicsDepuisConnexion": 4,
+    "clicsDepuisTableauDeBord": 3,
+    "actions": [
+      "Login",
+      "Ouvrir le menu",
+      "Projects",
+      "Sample Project"
+    ],
+    "verification": "Sprint 1 affiché avec le statut In Progress."
+  },
+  "S3": {
+    "clicsDepuisConnexion": 6,
+    "clicsDepuisTableauDeBord": 5,
+    "actions": [
+      "Login",
+      "Ouvrir le menu",
+      "Projects",
+      "Manage Meetings",
+      "Ouvrir Plan meeting",
+      "Valider Plan meeting"
+    ],
+    "verification": "HTTP 201 à la création, puis réunion affichée dans la liste."
+  }
+}
