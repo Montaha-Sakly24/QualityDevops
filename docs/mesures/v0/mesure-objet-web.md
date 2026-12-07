@@ -8,6 +8,8 @@ Les mesures portent sur le tag `v0-baseline` (commit `330fa9b408c43e723311d58c09
 
 Le script parcourt l’arbre syntaxique des fichiers `.ts` et `.tsx` des deux dossiers `src/` avec TypeScript 5.9.3. Une classe correspond à une déclaration ou une expression de classe. Les schémas Mongoose, les interfaces et les composants React écrits comme fonctions restent hors du comptage. Les méthodes d’instance comprennent les méthodes déclarées et les propriétés d’instance initialisées par une fonction, comme les handlers des contrôleurs.
 
+L’API du compilateur TypeScript a été retenue pour analyser la syntaxe TS/TSX du projet, reconnaître les membres de classe et résoudre les relations `extends` entre fichiers avec les configurations de l’application. La version du compilateur est verrouillée par `scripts/measure/package-lock.json`.
+
 | Mesure | Backend | Frontend | Lecture |
 | --- | ---: | ---: | --- |
 | Nombre de classes | 20 | 11 | Les 31 classes correspondent au total de la fiche de cadrage. Côté frontend, elles représentent les services de l’application. |
@@ -17,7 +19,13 @@ Le script parcourt l’arbre syntaxique des fichiers `.ts` et `.tsx` des deux do
 
 La profondeur DIT compte les liens `extends` depuis la classe jusqu’à la racine. Pour le LCOM de Chidamber et Kemerer, on applique `max(0, P − Q)`, où `P` désigne les paires de méthodes sans champ d’instance déclaré en commun et `Q` celles qui en partagent au moins un. Le calcul repose sur les accès directs à ces champs. Le rapport utilise `null` si la classe a moins de deux méthodes d’instance ou si aucune d’elles n’accède à un champ déclaré dans la classe.
 
-[Rapport brut par classe](objet/metriques-objet.json) · [Chidamber et Kemerer, *A Metrics Suite for Object Oriented Design*](https://sites.pitt.edu/~ckemerer/CK%20research%20papers/MetricForOOD_ChidamberKemerer94.pdf)
+**LCOM moyen v0 = 0 sur 1 classe mesurable parmi 31.** Les méthodes de contrôleurs tels que `DashboardController` et `AuthController` sont regroupées sans état d’instance. Le partage de champs renseigne peu sur la cohésion de ces classes. Le tableau de bord doit conserver le nombre de classes mesurables à côté de la moyenne pour interpréter la comparaison v0/v1.
+
+**PF v0 non défini (0/0).** Le facteur de polymorphisme MOOD divise le nombre de redéfinitions par la somme, pour chaque classe, du nombre de nouvelles méthodes redéfinissables multiplié par son nombre de descendants. Le script compte les méthodes d’instance publiques ou protégées et les relations entre les classes du projet. `Error` appartient à l’environnement JavaScript et intervient dans le DIT de `HttpError`. Le projet ne présente aucune paire ancêtre-descendant interne. Le script mesure donc zéro redéfinition et zéro possibilité, puis exporte `null` pour le PF.
+
+Ces mesures montrent que l’héritage est peu utilisé et que le LCOM couvre une faible part des classes. La duplication relevée par SonarQube (8,2 % des lignes, voir §3.3.4) fournit une piste de maintenabilité à examiner en phase Analyze.
+
+[Rapport brut par classe](objet/metriques-objet.json) · [Chidamber et Kemerer, métriques orientées objet](https://sites.pitt.edu/~ckemerer/CK%20research%20papers/MetricForOOD_ChidamberKemerer94.pdf) · [Brito e Abreu et Melo, métriques MOOD](https://citeseerx.ist.psu.edu/document?doi=7c74387e81a0ddac1112f66c9c929dc2bb9e2c6f&repid=rep1&type=pdf)
 
 ## Métriques web
 

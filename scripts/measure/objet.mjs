@@ -7,14 +7,59 @@ const { root, sha } = baselinePath(process.argv[2])
 const output = resolve(process.argv[3] ?? "docs/mesures/v0/objet")
 const components = ["backend-main", "frontend-main"]
 const classes = []
+const hierarchy = new Map()
 
-function inheritanceDepth(type, checker, ancestors = new Set()) {
-  if (ancestors.has(type)) return null
-  const base = checker.getBaseTypes(type)?.[0]
-  if (!base) return 0
-  if (base.flags & (ts.TypeFlags.Any | ts.TypeFlags.Unknown)) return null
-  const depth = inheritanceDepth(base, checker, new Set([...ancestors, type]))
-  return depth === null ? null : 1 + depth
+function classId(node) {
+  return node.getSourceFile().fileName + ":" + node.pos
+}
+
+function ancestorsOf(type, checker) {
+  const ancestors = []
+  const seen = new Set([type])
+  let base = checker.getBaseTypes(type)?.[0]
+  while (base) {
+    if (seen.has(base) || base.flags & (ts.TypeFlags.Any | ts.TypeFlags.Unknown)) return null
+    ancestors.push(base)
+    seen.add(base)
+    base = checker.getBaseTypes(base)?.[0]
+  }
+  return ancestors
+}
+
+function lcomSummary(rows) {
+  const measured = rows.filter(row => row.lcom !== null)
+  return {
+    lcomApplicables: measured.length,
+    lcomMoyen: measured.length ? measured.reduce((sum, row) => sum + row.lcom, 0) / measured.length : null,
+  }
+}
+
+function polymorphismFactor() {
+  let redefinitions = 0
+  let possibilites = 0
+  let pairesAncetreDescendantInternes = 0
+  const descendants = new Map()
+  for (const cls of hierarchy.values()) {
+    for (const ancestor of cls.ancestors) {
+      if (hierarchy.has(ancestor)) descendants.set(ancestor, (descendants.get(ancestor) ?? 0) + 1)
+    }
+  }
+  for (const [id, cls] of hierarchy) {
+    const parentMethods = new Set(cls.ancestors.flatMap(ancestor => hierarchy.get(ancestor)?.methods ?? []))
+    const overridden = cls.methods.filter(method => parentMethods.has(method)).length
+    const descendantCount = descendants.get(id) ?? 0
+    redefinitions += overridden
+    possibilites += (cls.methods.length - overridden) * descendantCount
+    pairesAncetreDescendantInternes += descendantCount
+  }
+  const hierarchiesNonResolues = classes.filter(row => row.dit === null).length
+  return {
+    redefinitions,
+    possibilites,
+    pairesAncetreDescendantInternes,
+    hierarchiesNonResolues,
+    valeur: possibilites > 0 && !hierarchiesNonResolues ? redefinitions / possibilites : null,
+  }
 }
 
 function fieldsUsed(method, checker, ownFields) {
@@ -67,7 +112,18 @@ function classMetrics(node, file, checker) {
   }
 
   const hasExtends = node.heritageClauses?.some(clause => clause.token === ts.SyntaxKind.ExtendsKeyword)
-  const extendsResolved = checker.getBaseTypes(checker.getTypeAtLocation(node))?.length
+  const ancestors = ancestorsOf(checker.getTypeAtLocation(node), checker)
+  const methods = new Set()
+  for (const member of instanceMembers) {
+    if (!ts.isMethodDeclaration(member) && !(ts.isPropertyDeclaration(member) && methodBodies.includes(member.initializer))) continue
+    if (ts.getCombinedModifierFlags(member) & ts.ModifierFlags.Private || ts.isPrivateIdentifier(member.name)) continue
+    const name = checker.getSymbolAtLocation(member.name)?.getName()
+    if (name !== undefined) methods.add(name)
+  }
+  hierarchy.set(classId(node), {
+    methods: [...methods],
+    ancestors: ancestors?.flatMap(type => (type.getSymbol()?.declarations ?? []).filter(ts.isClassLike).map(classId)) ?? [],
+  })
   return {
     fichier: relative(root, file.fileName).replaceAll("\\", "/"),
     ligne: file.getLineAndCharacterOfPosition(node.getStart(file)).line + 1,
@@ -76,7 +132,7 @@ function classMetrics(node, file, checker) {
     champsInstance: fields.length,
     pairesSansChampCommun: disjointPairs,
     pairesAvecChampCommun: sharedPairs,
-    dit: hasExtends && !extendsResolved ? null : inheritanceDepth(checker.getTypeAtLocation(node), checker),
+    dit: hasExtends && !ancestors?.length ? null : (ancestors?.length ?? null),
     lcom: methodBodies.length >= 2 && usage.some(used => used.size > 0)
       ? Math.max(0, disjointPairs - sharedPairs)
       : null,
@@ -109,6 +165,8 @@ const report = {
   commit: sha,
   typescript: ts.version,
   totalClasses: classes.length,
+  ...lcomSummary(classes),
+  pf: polymorphismFactor(),
   resume: Object.fromEntries(components.map(component => {
     const rows = classes.filter(row => row.fichier.startsWith(component + "/"))
     return [component, {
@@ -116,7 +174,7 @@ const report = {
       methodesInstance: rows.reduce((sum, row) => sum + row.methodesInstance, 0),
       ditNonResolus: rows.filter(row => row.dit === null).length,
       ditMax: rows.reduce((max, row) => Math.max(max, row.dit ?? 0), 0),
-      lcomApplicables: rows.filter(row => row.lcom !== null).length,
+      ...lcomSummary(rows),
       lcomPositifs: rows.filter(row => row.lcom > 0).length,
     }]
   })),
@@ -125,4 +183,10 @@ const report = {
 
 mkdirSync(output, { recursive: true })
 writeFileSync(resolve(output, "metriques-objet.json"), JSON.stringify(report, null, 2) + "\n")
-console.log(JSON.stringify(report.resume, null, 2))
+console.log(JSON.stringify({
+  totalClasses: report.totalClasses,
+  lcomApplicables: report.lcomApplicables,
+  lcomMoyen: report.lcomMoyen,
+  pf: report.pf,
+  resume: report.resume,
+}, null, 2))
