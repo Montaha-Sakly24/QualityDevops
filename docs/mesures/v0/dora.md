@@ -17,11 +17,13 @@ Le projet n’a jamais été livré automatiquement : il n’existe ni pipeline 
 | Taux de livraisons problématiques | Part des livraisons de la ligne principale suivies, dans les 48 heures, d’un correctif qui touche un fichier ou un contrat livré | La notion d’incident en production : aucun incident n’est tracé |
 | Temps de rétablissement | Délai entre la livraison fautive et le correctif qui la répare | Le délai de détection, faute de supervision : la détection est supposée immédiate |
 
-Deux précisions de vocabulaire, parce qu’elles changent la lecture des chiffres.
+Trois précisions de vocabulaire, parce qu’elles changent la lecture des chiffres.
 
 **Aucune mise en service réelle.** L’énoncé prévoit qu’un projet étudiant compte souvent une seule mise en service, le jour de la soutenance (cahier des charges, p. 5). Nous ne retenons pas cette convention comme résultat principal : une soutenance est une démonstration locale (`npm start` lance `nodemon`, le CORS est écrit en dur sur `localhost:5173`), sans build de production, sans environnement déployé et sans utilisateur. L’audit Define conclut d’ailleurs à « aucune mise en service réelle ». La fréquence vaut donc 0. La variante conforme à la convention de l’énoncé, qui compte la soutenance pour un déploiement, donnerait 1 événement sur 199 jours, soit 0,035 par semaine (0,15 par mois) ; elle ne change pas l’interprétation.
 
 **Les deux taux n’ont pas le même dénominateur.** La fréquence se divise par les déploiements (0 ici) ; le taux de livraisons problématiques se divise par les livraisons sur la ligne principale (70), conformément à la définition de l’énoncé : « part des livraisons ayant nécessité un correctif immédiat ». Au sens strict de DORA, le *change failure rate* se divise par les déploiements ; avec zéro déploiement il serait indéfini. Le chiffre de 7,1 % est donc un proxy sur les livraisons, pas le CFR de DORA, et il est nommé ainsi dans tout le document.
+
+**Le nom de l’énoncé, et le nôtre.** L’énoncé appelle ce troisième indicateur « taux de déploiements problématiques » et le définit comme « la part des livraisons ayant nécessité un correctif immédiat » (p. 5). Comme aucun déploiement n’a eu lieu, nous l’appelons « taux de livraisons problématiques » : c’est la même définition, appliquée aux livraisons de la ligne principale.
 
 ## Résultats
 
@@ -154,5 +156,7 @@ python scripts/dora/dora_v0.py \
 `--branch HEAD` mesure les commits réellement épinglés par les `git checkout`, et non un `origin/main` qui pourrait avancer après le clone : c’est le contrôle de reproductibilité. Sans `--end`, la période s’arrête au dernier commit des deux dépôts (2026-03-30). L’horodatage `--generated-at` est fixé pour que deux exécutions produisent des fichiers identiques ; sans lui, seul le champ `genere_le` changerait.
 
 Sans le fichier de revue, le script donne le résultat brut. Avec lui, il applique les décisions et produit le résultat ajusté. Le champ `meta.revue_sha256` du JSON permet de vérifier que la revue utilisée est bien celle du dépôt. Les identifiants d’arbre de `v0-baseline` doivent être identiques à ceux des clones.
+
+La mesure n’est pas branchée sur `docker compose run analyse` d’`infra/mesure/compose.yaml` : ce service analyse le code extrait du tag par `git archive`, or `v0-baseline` est un premier commit qui a importé le code sans son historique (`git rev-list --count v0-baseline` renvoie 1). Les quatre indicateurs ont besoin de l’historique complet des deux dépôts d’origine. Le script dédié, avec ses deux clones épinglés, est donc la forme reproductible retenue, ce que l’énoncé autorise explicitement (« un `docker compose run analyse` **ou** un script dédié »).
 
 Le champ `corrections_hors_fenetre` compte les correctifs dont la livraison fautive est identifiée mais trop ancienne pour la fenêtre (2 ici : `aeb6412` et `2fa7b9b`). Les deux autres correctifs non imputables le sont pour une autre raison : `031f328` n’a jamais été livré sur `main`, `2917f80` est un ajout. C’est pourquoi `corrections_sans_livraison` vaut 4 et `corrections_hors_fenetre` vaut 2.

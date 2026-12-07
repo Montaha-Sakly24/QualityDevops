@@ -56,7 +56,7 @@ chaque proxy mesure et ce qu'il laisse de côté.
   \end{tabular}
 \end{table}
 
-Deux précisions de vocabulaire changent la lecture des chiffres.
+Trois précisions de vocabulaire changent la lecture des chiffres.
 \textbf{Aucune mise en service réelle.} L'énoncé prévoit qu'un projet
 étudiant compte souvent une seule mise en service, le jour de la soutenance
 (cahier des charges, p.~5). Nous ne retenons pas cette convention comme
@@ -76,6 +76,12 @@ correctif immédiat~». Au sens strict de DORA, le \emph{change failure rate}
 se divise par les déploiements ; avec zéro déploiement il serait indéfini.
 Le chiffre de \(7{,}1\,\%\) est donc un proxy sur les livraisons, pas le
 CFR de DORA, et il est nommé ainsi dans tout le document.
+\textbf{Le nom de l'énoncé, et le nôtre.} L'énoncé appelle ce troisième
+indicateur «~taux de déploiements problématiques~» et le définit comme
+«~la part des livraisons ayant nécessité un correctif immédiat~»
+(p.~5). Comme aucun déploiement n'a eu lieu, nous l'appelons «~taux de
+livraisons problématiques~» : c'est la même définition, appliquée aux
+livraisons de la ligne principale.
 
 Les quatre valeurs proviennent d'une seule exécution du script
 \texttt{scripts/dora/dora\_v0.py}, avec Python 3.15.0 et Git 2.56.0, sur
@@ -386,6 +392,16 @@ applique les décisions et produit le résultat ajusté. Le champ
 \texttt{meta.revue\_sha256} du JSON permet de vérifier que la revue
 utilisée est bien celle du dépôt. Les identifiants d'arbre de
 \texttt{v0-baseline} doivent être identiques à ceux des clones.
+
+La mesure n'est pas branchée sur \texttt{docker compose run analyse}
+d'\texttt{infra/mesure/compose.yaml} : ce service analyse le code extrait
+du tag par \texttt{git archive}, or \texttt{v0-baseline} est un premier
+commit qui a importé le code sans son historique
+(\texttt{git rev-list -{}-count v0-baseline} renvoie 1). Les quatre
+indicateurs ont besoin de l'historique complet des deux dépôts d'origine.
+Le script dédié, avec ses deux clones épinglés, est donc la forme
+reproductible retenue, ce que l'énoncé autorise explicitement : un
+\texttt{docker compose run analyse} \emph{ou} un script dédié.
 
 Le champ \texttt{corrections\_hors\_fenetre} compte les correctifs dont la
 livraison fautive est identifiée mais trop ancienne pour la fenêtre
