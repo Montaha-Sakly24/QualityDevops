@@ -12,6 +12,7 @@ Ce fichier est tenu à jour tout au long du projet, conformément à la charte d
 | Outil                               | Version         | Mode d'usage                                                                               |
 | ----------------------------------- | --------------- | ------------------------------------------------------------------------------------------ |
 | Claude (application Claude Desktop) | Claude Opus 5.5 | Assistant conversationnel. Toutes ses productions ont été relues et décidées par l'équipe. |
+| ChatGPT / Codex                     | non tracée      | Génération et exécution de scripts de mesure (sections 5 et 6). Productions relues, corrigées et validées par l'équipe. |
 
 ---
 
@@ -72,3 +73,13 @@ Ce fichier est tenu à jour tout au long du projet, conformément à la charte d
 | **Rejeté** | Une première version attribuait chaque correctif à toutes les livraisons antérieures partageant un fichier : elle donnait 13 livraisons problématiques et 18,6 %, un chiffre non reproductible. La règle a été ramenée à la livraison la plus récente, puis corrigée par une revue manuelle. L’IA proposait aussi de retenir la détection par mots-clés telle quelle ; les deux passes de formatage et les quatre correctifs sans livraison imputable ont été écartés après lecture des diffs. Enfin, les niveaux de la grille DORA n’ont pas été repris comme résultats : les proxys ne mesurent pas la production. |
 | **Gardé** | Le script, le fichier de revue `revue-correctifs.csv` et les exports JSON et CSV. Chaque correctif a été vérifié par `git blame` sur la version précédente, puis par la première livraison de la ligne principale contenant le commit fautif. |
 | **Vérifié par l’équipe** | Nous avons comparé les identifiants d’arbre de `v0-baseline` à ceux des deux dépôts d’origine : ils sont identiques, ce qui garantit que la mesure porte bien sur l’état zéro. Le script a été relancé avec et sans le fichier de revue pour retrouver le résultat brut et le résultat ajusté. |
+
+### 7. Relecture critique de la section DORA (Claude)
+
+|            | |
+| ---------- | --- |
+| **Outil utilisé** | Claude (relecture externe). |
+| **Tâche** | Relire la section Measure DORA avant intégration : cohérence avec le chapitre Define et avec l’énoncé, exactitude des chiffres, unités, reproductibilité de la commande. |
+| **Gardé** | Le script, le fichier de revue, la distinction résultat brut / résultat ajusté et l’avertissement que les quatre valeurs sont des proxys, pas des mesures de production. |
+| **Corrigé après vérification** | (1) La soutenance n’est plus comptée comme déploiement : elle contredit « aucune mise en service réelle » du chapitre Define et se déroule en local (`nodemon`, CORS `localhost`). La fréquence passe à 0 ; la variante « 1 déploiement » est reportée à 0,035/semaine, sans être le résultat. (2) L’arithmétique du 12,9 % était fausse : cinq livraisons plus deux correctifs tardifs donnent 7 sur 70, soit 10,0 % ; 12,9 % n’est qu’une enveloppe haute, non défendable. (3) `corrections_hors_fenetre` valait 0 alors que deux correctifs sont hors fenêtre : le script compte désormais les correctifs déclarés sans livraison dont la livraison fautive est identifiée et trop ancienne (2). (4) Les médianes du chapitre Define (11,2 h et 0,6 h, ouverture→fusion d’une PR via `gh api`) ne sont pas celles de Measure (35,7 h et 7,8 h, auteur→fusion) : la différence de définition est explicitée, et la mesure DORA retient auteur→arrivée sur `main`. (5) `--branch HEAD` et `--generated-at` sont ajoutés à la commande de rejeu pour que deux exécutions donnent des fichiers identiques. |
+| **Rejeté** | Conserver un déploiement au seul motif que l’énoncé évoque « souvent une seule mise en service, le jour de la soutenance » : l’énoncé parle de mises en service réelles, et la variante est documentée. Rejeté aussi de supprimer la borne à 12,9 % : elle est conservée, mais présentée comme une enveloppe explicitement non retenue. |
