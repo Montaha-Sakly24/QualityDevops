@@ -201,8 +201,8 @@ services:
           printf '%s\n' \
             '#!/bin/sh' \
             'case "$1" in' \
-            '  *Username*|*username*) printf "%s\n" "${GIT_USERNAME:-x-access-token}" ;;' \
-            '  *Password*|*password*) printf "%s\n" "${GIT_TOKEN:-${GITHUB_TOKEN:-}}" ;;' \
+            '  *Username*|*username*) printf "%s\n" "$${GIT_USERNAME:-x-access-token}" ;;' \
+            '  *Password*|*password*) printf "%s\n" "$${GIT_TOKEN:-$${GITHUB_TOKEN:-}}" ;;' \
             '  *) printf "\n" ;;' \
             'esac' > /work/git-askpass.sh
           chmod +x /work/git-askpass.sh
@@ -248,7 +248,51 @@ services:
         fi
         python /repo/scripts/dora/dora_v0.py "$$@"
 
+  # 9. Métriques orientées objet, web (Lighthouse, axe-core) et opérabilité M14.
+  # Le dépôt est cloné dans le conteneur et placé sur REF ; les deux applications y sont installées,
+  # puis lancées avec une base MongoDB temporaire (mongodb-memory-server). Ports 3000 et 4173 internes.
+  # Pour la re-mesure finale : REF=v1-final OUT=v1 (voir l'en-tête de ce fichier).
+  web:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM node:24.22.3-bookworm-slim
+        RUN apt-get update \
+            && apt-get install -y --no-install-recommends ca-certificates git libcurl4 \
+               libnss3 libnspr4 libexpat1 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 libcups2 \
+               libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 \
+               libasound2 libpango-1.0-0 libcairo2 fonts-liberation \
+            && rm -rf /var/lib/apt/lists/*
+    environment:
+      <<: *ref
+      # Dans le conteneur, localhost résout d'abord en ::1 : Vite écouterait en IPv6 seulement
+      # et le script ne joindrait pas le serveur. On force l'IPv4, comme sur un poste habituel.
+      NODE_OPTIONS: --dns-result-order=ipv4first
+    volumes:
+      - ../..:/repo:ro
+      - ../../docs/mesures:/out
+      - web-work:/work
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        set -e
+        git config --global --add safe.directory '*'
+        rm -rf /work/pfe /work/measure
+        git clone --quiet --no-checkout /repo /work/pfe
+        git -C /work/pfe checkout --quiet --detach "$$REF"
+        cp -r /repo/scripts/measure /work/measure
+        rm -rf /work/measure/node_modules
+        npm ci --prefix /work/measure --ignore-scripts --no-audit --no-fund
+        npm ci --prefix /work/pfe/backend-main --no-audit --no-fund
+        npm ci --prefix /work/pfe/frontend-main --no-audit --no-fund
+        out="/out/$$OUT"
+        mkdir -p "$$out/objet" "$$out/web"
+        node /work/measure/objet.mjs /work/pfe "$$out/objet"
+        node /work/measure/web.mjs /work/pfe "$$out/web"
+        node /work/measure/web.mjs /work/pfe "$$out/web" m14
+
 volumes:
   src:
   work:
   dora-work:
+  web-work:
