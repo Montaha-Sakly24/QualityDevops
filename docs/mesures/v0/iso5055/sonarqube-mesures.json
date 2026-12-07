@@ -1,0 +1,145 @@
+{
+  "key": "pfe-tracker",
+  "name": "PFE Tracker",
+  "qualifier": "TRK",
+  "measures": [
+    {
+      "metric": "complexity",
+      "value": "1797"
+    },
+    {
+      "metric": "duplicated_lines_density",
+      "value": "8.2",
+      "bestValue": false
+    },
+    {
+      "metric": "software_quality_security_rating",
+      "value": "1.0",
+      "bestValue": true
+    },
+    {
+      "metric": "functions",
+      "value": "848"
+    },
+    {
+      "metric": "classes",
+      "value": "31"
+    },
+    {
+      "metric": "software_quality_security_issues",
+      "value": "0",
+      "bestValue": true
+    },
+    {
+      "metric": "security_hotspots_reviewed",
+      "value": "0.0",
+      "bestValue": false
+    },
+    {
+      "metric": "statements",
+      "value": "2495"
+    },
+    {
+      "metric": "sqale_index",
+      "value": "1393",
+      "bestValue": false
+    },
+    {
+      "metric": "sqale_rating",
+      "value": "1.0",
+      "bestValue": true
+    },
+    {
+      "metric": "bugs",
+      "value": "9",
+      "bestValue": false
+    },
+    {
+      "metric": "software_quality_reliability_issues",
+      "value": "21",
+      "bestValue": false
+    },
+    {
+      "metric": "ncloc",
+      "value": "19787"
+    },
+    {
+      "metric": "software_quality_reliability_rating",
+      "value": "3.0",
+      "bestValue": false
+    },
+    {
+      "metric": "lines",
+      "value": "21708"
+    },
+    {
+      "metric": "coverage",
+      "value": "0.0",
+      "bestValue": false
+    },
+    {
+      "metric": "reliability_rating",
+      "value": "3.0",
+      "bestValue": false
+    },
+    {
+      "metric": "code_smells",
+      "value": "224",
+      "bestValue": false
+    },
+    {
+      "metric": "security_rating",
+      "value": "1.0",
+      "bestValue": true
+    },
+    {
+      "metric": "sqale_debt_ratio",
+      "value": "0.2",
+      "bestValue": false
+    },
+    {
+      "metric": "comment_lines_density",
+      "value": "0.8",
+      "bestValue": false
+    },
+    {
+      "metric": "security_hotspots",
+      "value": "3",
+      "bestValue": false
+    },
+    {
+      "metric": "security_review_rating",
+      "value": "5.0",
+      "bestValue": false
+    },
+    {
+      "metric": "cognitive_complexity",
+      "value": "811",
+      "bestValue": false
+    },
+    {
+      "metric": "duplicated_blocks",
+      "value": "105",
+      "bestValue": false
+    },
+    {
+      "metric": "software_quality_maintainability_issues",
+      "value": "222",
+      "bestValue": false
+    },
+    {
+      "metric": "files",
+      "value": "199"
+    },
+    {
+      "metric": "vulnerabilities",
+      "value": "0",
+      "bestValue": true
+    },
+    {
+      "metric": "software_quality_maintainability_rating",
+      "value": "1.0",
+      "bestValue": true
+    }
+  ]
+}

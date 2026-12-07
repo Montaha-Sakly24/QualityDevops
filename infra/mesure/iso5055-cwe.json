@@ -1,0 +1,8 @@
+{
+  "source": "MITRE CWE, vue CWE-1305 « CISQ Quality Measures (2020) », qui reprend les mesures de l'ISO/IEC 5055. Membres directs des catégories CWE-1306, 1307, 1308 et 1309, relevés le 07/12/2026.",
+  "limite": "Seuls les membres directs sont listés : un CWE plus spécifique (descendant d'un membre, par exemple CWE-787 sous CWE-119) n'est pas reconnu automatiquement.",
+  "RELIABILITY": [119, 170, 252, 390, 394, 404, 424, 459, 476, 480, 484, 562, 595, 662, 665, 672, 681, 682, 703, 704, 758, 835, 908, 1045, 1051, 1066, 1070, 1077, 1079, 1082, 1083, 1087, 1088, 1098],
+  "SECURITY": [22, 77, 79, 89, 90, 91, 99, 119, 129, 134, 252, 404, 424, 434, 477, 480, 502, 570, 571, 606, 611, 643, 652, 662, 665, 672, 681, 682, 732, 778, 783, 789, 798, 835],
+  "MAINTAINABILITY": [407, 478, 480, 484, 561, 570, 571, 783, 1041, 1045, 1047, 1048, 1051, 1052, 1054, 1055, 1062, 1064, 1074, 1075, 1079, 1080, 1084, 1085, 1086, 1087, 1090, 1095],
+  "PERFORMANCE_EFFICIENCY": [404, 424, 1042, 1043, 1046, 1049, 1050, 1057, 1060, 1067, 1072, 1073, 1089, 1091, 1094]
+}

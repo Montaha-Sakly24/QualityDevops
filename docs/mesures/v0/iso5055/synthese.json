@@ -1,0 +1,180 @@
+{
+  "reference": {
+    "tag": "v0-baseline",
+    "commit": "330fa9b408c43e723311d58c0949ffbdc361a451",
+    "date": "2026-12-07T11:58:39.627Z"
+  },
+  "outils": {
+    "sonarqube": "25.11.0.114957",
+    "gitleaks": "v8.28.0",
+    "npm": "npm audit (node 22.17.0)"
+  },
+  "taille": {
+    "ncloc": 19787,
+    "fichiers": 199,
+    "fonctions": 848,
+    "classes": 31
+  },
+  "contrat": {
+    "M1_vulnerabilites": 0,
+    "M1_note_securite": "A",
+    "M2_npm_audit_high_critical": {
+      "backend-main": 11,
+      "frontend-main": 25
+    },
+    "M3_secrets": {
+      "fichiers": 0,
+      "historique": 0
+    },
+    "M5_hotspots": {
+      "total": 3,
+      "revus": 0,
+      "pourcentage_revus": 0
+    },
+    "M8_bugs": 9,
+    "M8_bugs_hors_faux_positifs": 8,
+    "M8_note_fiabilite": "C",
+    "M9_couverture": 0
+  },
+  "modes_sonarqube": {
+    "standard": {
+      "bugs": 9,
+      "vulnerabilites": 0,
+      "code_smells": 224,
+      "note_fiabilite": "C",
+      "note_securite": "A",
+      "note_maintenabilite": "A"
+    },
+    "mqr": {
+      "fiabilite": 21,
+      "securite": 0,
+      "maintenabilite": 222,
+      "note_fiabilite": "C",
+      "note_securite": "A",
+      "note_maintenabilite": "A"
+    },
+    "remarque": "Le contrat utilise le mode standard. Le mode MQR compte une violation par qualité impactée : une même règle peut toucher fiabilité et maintenabilité."
+  },
+  "faux_positifs": {
+    "documentes": [
+      {
+        "regle": "css:S4662",
+        "fichier": "frontend-main/src/index.css",
+        "raison": "@custom-variant est une directive de Tailwind CSS 4. La règle SonarQube ne connaît que les at-rules du CSS standard et la signale à tort comme inconnue.",
+        "constate": "v0-baseline, 07/12/2026"
+      }
+    ],
+    "bugs_concernes": 1
+  },
+  "iso5055": {
+    "niveau_automatique": {
+      "definition": "Règles SonarQube qui citent elles-mêmes une CWE de la liste ISO 5055",
+      "par_caracteristique": {
+        "RELIABILITY": {
+          "regles": 1,
+          "occurrences": 9
+        },
+        "SECURITY": {
+          "regles": 0,
+          "occurrences": 0
+        },
+        "MAINTAINABILITY": {
+          "regles": 0,
+          "occurrences": 0
+        },
+        "PERFORMANCE_EFFICIENCY": {
+          "regles": 0,
+          "occurrences": 0
+        }
+      },
+      "densite_par_kloc": {
+        "RELIABILITY": 0.45,
+        "SECURITY": 0,
+        "MAINTAINABILITY": 0,
+        "PERFORMANCE_EFFICIENCY": 0
+      }
+    },
+    "niveau_correspondance": {
+      "definition": "Niveau automatique + correspondances justifiées de correspondance-cwe.json",
+      "par_caracteristique": {
+        "RELIABILITY": 9,
+        "SECURITY": 0,
+        "MAINTAINABILITY": 108,
+        "PERFORMANCE_EFFICIENCY": 0
+      },
+      "densite_par_kloc": {
+        "RELIABILITY": 0.45,
+        "SECURITY": 0,
+        "MAINTAINABILITY": 5.46,
+        "PERFORMANCE_EFFICIENCY": 0
+      },
+      "detail": [
+        {
+          "source": "typescript:S107",
+          "cwe": 1064,
+          "caracteristique": "MAINTAINABILITY",
+          "occurrences": 1
+        },
+        {
+          "source": "typescript:S125",
+          "cwe": 1085,
+          "caracteristique": "MAINTAINABILITY",
+          "occurrences": 2
+        },
+        {
+          "source": "duplicated_blocks",
+          "cwe": 1041,
+          "caracteristique": "MAINTAINABILITY",
+          "occurrences": 105
+        }
+      ]
+    },
+    "note": "Les notes A à E de SonarQube ne sont pas des mesures ISO 5055 : seules les violations rattachées à une CWE de la liste le sont.",
+    "violations_par_qualite": {
+      "MAINTAINABILITY": {
+        "total": 222,
+        "MEDIUM": 42,
+        "LOW": 171,
+        "HIGH": 6,
+        "INFO": 3
+      },
+      "RELIABILITY": {
+        "total": 21,
+        "MEDIUM": 14,
+        "LOW": 7
+      }
+    },
+    "densite_par_kloc": {
+      "MAINTAINABILITY": 11.22,
+      "RELIABILITY": 1.06
+    },
+    "performance": "SonarQube ne classe aucune règle en efficacité de performance : non mesurée par cet outil"
+  },
+  "maintenabilite": {
+    "dette_minutes": 1393,
+    "ratio_dette_pct": 0.2,
+    "note": "A",
+    "duplication_pct": 8.2,
+    "complexite_cyclomatique": 1797,
+    "complexite_cognitive": 811,
+    "code_smells": 224
+  },
+  "npm_audit": {
+    "backend-main": {
+      "info": 0,
+      "low": 1,
+      "moderate": 3,
+      "high": 9,
+      "critical": 2,
+      "total": 15
+    },
+    "frontend-main": {
+      "info": 0,
+      "low": 2,
+      "moderate": 14,
+      "high": 23,
+      "critical": 2,
+      "total": 41
+    }
+  }
+}

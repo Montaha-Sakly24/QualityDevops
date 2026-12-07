@@ -1,0 +1,8 @@
+[
+  {
+    "regle": "css:S4662",
+    "fichier": "frontend-main/src/index.css",
+    "raison": "@custom-variant est une directive de Tailwind CSS 4. La règle SonarQube ne connaît que les at-rules du CSS standard et la signale à tort comme inconnue.",
+    "constate": "v0-baseline, 07/12/2026"
+  }
+]

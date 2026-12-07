@@ -1,0 +1,150 @@
+# Service d'analyse reproductible (phase Measure, rejoué en phase Control).
+#
+# Seul prérequis : Docker avec Compose. Depuis la racine du dépôt :
+#   docker compose -f infra/mesure/compose.yaml run --rm analyse
+# Par défaut, la mesure porte sur le tag v0-baseline et les rapports sont écrits
+# dans docs/mesures/v0/. Pour la re-mesure finale, le tag passe par deux variables :
+#   bash (Linux, macOS) : REF=v1-final OUT=v1 docker compose -f infra/mesure/compose.yaml run --rm analyse
+#   PowerShell          : $env:REF="v1-final"; $env:OUT="v1"; docker compose -f infra/mesure/compose.yaml run --rm analyse
+# Un argument après « analyse » ne suffirait pas : les services dont il dépend démarrent avant lui.
+#
+# Les rapports npm audit dépendent de la base de vulnérabilités du jour de la mesure : relancés plus
+# tard sur le même code, ils peuvent changer. Les rapports archivés dans docs/mesures/ font foi.
+# Pour tout arrêter et effacer les données de SonarQube :
+#   docker compose -f infra/mesure/compose.yaml down -v
+#
+# Le code mesuré est extrait du tag par « git archive » : la copie de travail
+# (et ses fichiers non commités) n'entre jamais dans la mesure.
+
+name: pfe-mesure
+
+x-ref: &ref
+  REF: ${REF:-v0-baseline}
+  OUT: ${OUT:-v0}
+
+services:
+  # 1. Extrait le code du tag mesuré dans un volume.
+  source:
+    image: alpine/git:v2.49.1
+    environment: *ref
+    volumes:
+      - ../..:/repo:ro
+      - src:/src
+      - work:/work
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        set -e
+        git config --global --add safe.directory '*'
+        rm -rf /src/* /src/.[!.]* /work/* 2>/dev/null || true
+        git -C /repo archive "$$REF" | tar -x -C /src
+        git -C /repo rev-parse "$$REF^{commit}" > /work/commit
+        echo "Code extrait de $$REF ($$(cat /work/commit))"
+
+  # 2. Serveur SonarQube éphémère (aucune donnée conservée entre deux mesures).
+  sonarqube:
+    image: sonarqube:25.11.0.114957-community
+    environment:
+      # Évite d'exiger vm.max_map_count sur l'hôte : la mesure tourne sur un poste vierge.
+      SONAR_SEARCH_JAVAADDITIONALOPTS: "-Dnode.store.allow_mmap=false"
+    ports:
+      - "127.0.0.1:9000:9000"
+
+  # 3. Prépare SonarQube : mot de passe admin aléatoire, jeton d'analyse, lecture anonyme.
+  prepare:
+    image: node:22.17.0-alpine
+    environment:
+      SONAR_URL: http://sonarqube:9000
+    volumes:
+      - ./:/mesure:ro
+      - work:/work
+    command: ["node", "/mesure/sonar.mjs", "prepare"]
+    depends_on:
+      source:
+        condition: service_completed_successfully
+      sonarqube:
+        condition: service_started
+
+  # 4. Analyse statique ISO 5055 (fiabilité, sécurité, maintenabilité).
+  scanner:
+    image: sonarsource/sonar-scanner-cli:11.4
+    user: root
+    volumes:
+      - src:/usr/src:ro
+      - work:/work
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        set -e
+        sonar-scanner \
+          -Dsonar.host.url=http://sonarqube:9000 \
+          -Dsonar.token="$$(cat /work/token)" \
+          -Dsonar.projectKey=pfe-tracker \
+          -Dsonar.projectName="PFE Tracker" \
+          -Dsonar.projectVersion="$$(cat /work/commit | cut -c1-7)" \
+          -Dsonar.sources=backend-main/src,frontend-main/src \
+          -Dsonar.exclusions="**/node_modules/**,**/dist/**,**/*.d.ts" \
+          -Dsonar.sourceEncoding=UTF-8 \
+          -Dsonar.working.directory=/work/scannerwork \
+          -Dsonar.scm.disabled=true
+    depends_on:
+      prepare:
+        condition: service_completed_successfully
+
+  # 5. Dépendances vulnérables (M2), lues dans les package-lock.json du tag.
+  audit:
+    image: node:22.17.0-alpine
+    volumes:
+      - src:/src:ro
+      - work:/work
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        for p in backend-main frontend-main; do
+          (cd /src/$$p && npm audit --package-lock-only --json > /work/npm-audit-$$p.json) || true
+        done
+    depends_on:
+      source:
+        condition: service_completed_successfully
+
+  # 6. Secrets (M3) : dans les fichiers du tag et dans l'historique qui y mène.
+  gitleaks:
+    image: zricethezav/gitleaks:v8.28.0
+    environment: *ref
+    volumes:
+      - ../..:/repo:ro
+      - src:/src:ro
+      - work:/work
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        set -e
+        git config --global --add safe.directory '*'
+        gitleaks dir /src --redact --exit-code 0 --report-format json --report-path /work/gitleaks-fichiers.json
+        gitleaks git /repo --log-opts="$$REF" --redact --exit-code 0 --report-format json --report-path /work/gitleaks-historique.json
+    depends_on:
+      source:
+        condition: service_completed_successfully
+
+  # 7. Point d'entrée : attend la fin de l'analyse et exporte les rapports dans docs/mesures/$OUT/.
+  analyse:
+    image: node:22.17.0-alpine
+    environment:
+      <<: *ref
+      SONAR_URL: http://sonarqube:9000
+    volumes:
+      - ./:/mesure:ro
+      - work:/work
+      - ../../docs/mesures:/out
+    command: ["node", "/mesure/sonar.mjs", "export"]
+    depends_on:
+      scanner:
+        condition: service_completed_successfully
+      audit:
+        condition: service_completed_successfully
+      gitleaks:
+        condition: service_completed_successfully
+
+volumes:
+  src:
+  work:

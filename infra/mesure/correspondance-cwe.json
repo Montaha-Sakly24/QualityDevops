@@ -1,0 +1,33 @@
+{
+  "objet": "Correspondance, établie à la main et vérifiée dans iso5055-cwe.json, entre des constats SonarQube qui ne citent pas de CWE et une CWE de l'ISO 5055. Le script refuse toute CWE absente de la caractéristique indiquée. La même correspondance sert en v0 et en v1.",
+  "regles": [
+    {
+      "regle": "typescript:S107",
+      "cwe": 1064,
+      "caracteristique": "MAINTAINABILITY",
+      "justification": "CWE-1064 : signature d'une fonction avec un nombre excessif de paramètres. S107 signale une fonction de plus de 7 paramètres."
+    },
+    {
+      "regle": "typescript:S125",
+      "cwe": 1085,
+      "caracteristique": "MAINTAINABILITY",
+      "justification": "CWE-1085 : volume excessif de code commenté dans une fonction. S125 signale chaque bloc de code commenté, sans seuil de volume : la correspondance est donc large."
+    }
+  ],
+  "metriques": [
+    {
+      "metrique": "duplicated_blocks",
+      "cwe": 1041,
+      "caracteristique": "MAINTAINABILITY",
+      "justification": "CWE-1041 : code redondant (le même code répété à plusieurs endroits). Chaque bloc dupliqué détecté par SonarQube compte pour une violation."
+    }
+  ],
+  "hors_iso5055": [
+    { "regle": "typescript:S6759", "raison": "Props React en lecture seule : convention de style TypeScript, sans CWE correspondante." },
+    { "regle": "typescript:S1128", "raison": "Import inutilisé : code non pertinent (CWE-1164), absent de la liste ISO 5055. Seul le code mort (CWE-561) y figure." },
+    { "regle": "typescript:S1854", "raison": "Affectation inutile : CWE-563, absente de la liste ISO 5055." },
+    { "regle": "typescript:S3776", "raison": "Complexité cognitive : la CWE la plus proche (CWE-1121, complexité cyclomatique excessive) n'est pas dans la liste ISO 5055." },
+    { "regle": "typescript:S2245", "raison": "Générateur pseudo-aléatoire (hotspot) : CWE-338, absente de la liste ISO 5055." },
+    { "regle": "typescript:S5689", "raison": "Divulgation de la version du framework (hotspot) : CWE-200, absente de la liste ISO 5055." }
+  ]
+}
