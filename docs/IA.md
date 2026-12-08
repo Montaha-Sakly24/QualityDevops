@@ -92,10 +92,10 @@ Claude a aidé à écrire `scripts/analyse/pareto.py`, à ajouter l'export par f
 | **Rejeté**                          | Le critère de gravité seul, qui remplace deux fichiers à forte dette de fiabilité par des fichiers à 9 et 12 minutes. Rejeté aussi le classement par volume de duplication sans la churn : il aurait promu les modules Swagger, froids depuis décembre 2025. Le script garde `--critere gravite` pour reproduire la sensibilité.                                                                                                                                                                                                   |
 | **Point critique**                  | Le dépôt `QualityDevops` ne contient pas l'historique du produit : la churn doit être lue dans les clones privés de `2ING-PROJECT/backend` et `frontend`, puis figée dans le CSV.                                                                                                                                                                                                                                                                                                                                                  |
 
-### 11. Plan d’action (Ismail Mohamed)
+### 11. Plan d’action
 
 - **Outil** — ChatGPT / Codex.
-- **Tâche** — Préparer et intégrer le §4.4 dans Overleaf, vérifier les références officielles et la compilation, puis préparer sa version Markdown dans [le dépôt](analyse/plan-action.md).
+- **Tâche** — Aider l’équipe à structurer le plan d’action, à l’intégrer au §4.4 dans Overleaf, à vérifier les références officielles et la compilation, puis à préparer sa version Markdown dans [le dépôt](analyse/plan-action.md).
 - **Gardé** — Les constats mesurés en v0, leur lien avec les causes observées et les cibles du contrat qualité.
 - **Modifié après lecture de l’énoncé** — La première proposition couvrait les défauts prioritaires. Le tableau final a été complété avec les six colonnes et les sept chantiers d’Improve exigés. La version du dépôt précise la différence entre un premier déploiement réussi et la cible de fréquence du contrat.
-- **À valider en équipe** — La répartition nominative des actions d’Improve.
+- **Après relecture de Montaha** — La répartition initiale est validée. Le plan précise les chantiers Tâches et Rapports HTML et fixe la cible de duplication à 7,0 %. Le paragraphe de références techniques a été retiré du §4.4.
