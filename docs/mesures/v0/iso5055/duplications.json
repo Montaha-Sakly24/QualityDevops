@@ -1,0 +1,616 @@
+[
+  [
+    {
+      "fichier": "backend-main/src/swagger/modules/auth.swagger.ts",
+      "debut": 10,
+      "lignes": 35
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/auth.swagger.ts",
+      "debut": 45,
+      "lignes": 35
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/services/dashboard.service.ts",
+      "debut": 51,
+      "lignes": 30
+    },
+    {
+      "fichier": "backend-main/src/services/dashboard.service.ts",
+      "debut": 112,
+      "lignes": 30
+    },
+    {
+      "fichier": "backend-main/src/services/dashboard.service.ts",
+      "debut": 261,
+      "lignes": 30
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/services/dashboard.service.ts",
+      "debut": 51,
+      "lignes": 47
+    },
+    {
+      "fichier": "backend-main/src/services/dashboard.service.ts",
+      "debut": 112,
+      "lignes": 47
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/swagger/modules/dashboard.swagger.ts",
+      "debut": 5,
+      "lignes": 45
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/dashboard.swagger.ts",
+      "debut": 142,
+      "lignes": 46
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/swagger/modules/dashboard.swagger.ts",
+      "debut": 5,
+      "lignes": 29
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/dashboard.swagger.ts",
+      "debut": 28,
+      "lignes": 29
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/dashboard.swagger.ts",
+      "debut": 85,
+      "lignes": 29
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/dashboard.swagger.ts",
+      "debut": 142,
+      "lignes": 29
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/swagger/modules/dashboard.swagger.ts",
+      "debut": 11,
+      "lignes": 103
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/dashboard.swagger.ts",
+      "debut": 66,
+      "lignes": 105
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/swagger/modules/dashboard.swagger.ts",
+      "debut": 11,
+      "lignes": 39
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/dashboard.swagger.ts",
+      "debut": 66,
+      "lignes": 41
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/dashboard.swagger.ts",
+      "debut": 123,
+      "lignes": 41
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/dashboard.swagger.ts",
+      "debut": 148,
+      "lignes": 40
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/swagger/modules/dashboard.swagger.ts",
+      "debut": 41,
+      "lignes": 31
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/dashboard.swagger.ts",
+      "debut": 98,
+      "lignes": 31
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/sprint.swagger.ts",
+      "debut": 25,
+      "lignes": 31
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/swagger/modules/dashboard.swagger.ts",
+      "debut": 41,
+      "lignes": 30
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/dashboard.swagger.ts",
+      "debut": 98,
+      "lignes": 30
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/sprint.swagger.ts",
+      "debut": 25,
+      "lignes": 30
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/taskHistory.swagger.ts",
+      "debut": 36,
+      "lignes": 31
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/sprint.swagger.ts",
+      "debut": 61,
+      "lignes": 32
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/swagger/modules/dashboard.swagger.ts",
+      "debut": 47,
+      "lignes": 30
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/dashboard.swagger.ts",
+      "debut": 104,
+      "lignes": 30
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/projects.swagger.ts",
+      "debut": 99,
+      "lignes": 31
+    }
+  ],
+  [
+    {
+      "fichier": "frontend-main/src/types/enums.ts",
+      "debut": 1,
+      "lignes": 38
+    },
+    {
+      "fichier": "backend-main/src/models/enums.ts",
+      "debut": 1,
+      "lignes": 38
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/services/htmlReport.service.ts",
+      "debut": 109,
+      "lignes": 18
+    },
+    {
+      "fichier": "backend-main/src/services/htmlReport.service.ts",
+      "debut": 191,
+      "lignes": 18
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/swagger/modules/htmlreports.swagger.ts",
+      "debut": 23,
+      "lignes": 50
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/htmlreports.swagger.ts",
+      "debut": 81,
+      "lignes": 51
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/swagger/modules/meeting.swagger.ts",
+      "debut": 5,
+      "lignes": 29
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/sprint.swagger.ts",
+      "debut": 4,
+      "lignes": 30
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/swagger/modules/meeting.swagger.ts",
+      "debut": 55,
+      "lignes": 32
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/report.swagger.ts",
+      "debut": 63,
+      "lignes": 34
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/swagger/modules/meeting.swagger.ts",
+      "debut": 58,
+      "lignes": 29
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/taskHistory.swagger.ts",
+      "debut": 42,
+      "lignes": 30
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/report.swagger.ts",
+      "debut": 67,
+      "lignes": 30
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/sprint.swagger.ts",
+      "debut": 68,
+      "lignes": 30
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/swagger/modules/meeting.swagger.ts",
+      "debut": 58,
+      "lignes": 33
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/taskHistory.swagger.ts",
+      "debut": 42,
+      "lignes": 35
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/sprint.swagger.ts",
+      "debut": 68,
+      "lignes": 34
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/swagger/modules/meeting.swagger.ts",
+      "debut": 64,
+      "lignes": 27
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/meeting.swagger.ts",
+      "debut": 92,
+      "lignes": 27
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/taskHistory.swagger.ts",
+      "debut": 49,
+      "lignes": 28
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/sprint.swagger.ts",
+      "debut": 75,
+      "lignes": 27
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/swagger/modules/meeting.swagger.ts",
+      "debut": 67,
+      "lignes": 24
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/meeting.swagger.ts",
+      "debut": 95,
+      "lignes": 24
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/meeting.swagger.ts",
+      "debut": 164,
+      "lignes": 26
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/taskHistory.swagger.ts",
+      "debut": 52,
+      "lignes": 25
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/sprint.swagger.ts",
+      "debut": 78,
+      "lignes": 24
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/swagger/modules/meeting.swagger.ts",
+      "debut": 116,
+      "lignes": 27
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/report.swagger.ts",
+      "debut": 96,
+      "lignes": 28
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/swagger/modules/meeting.swagger.ts",
+      "debut": 124,
+      "lignes": 34
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/sprint.swagger.ts",
+      "debut": 106,
+      "lignes": 32
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/swagger/modules/meeting.swagger.ts",
+      "debut": 164,
+      "lignes": 27
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/taskHistory.swagger.ts",
+      "debut": 52,
+      "lignes": 27
+    }
+  ],
+  [
+    {
+      "fichier": "frontend-main/src/components/projects/project-form.tsx",
+      "debut": 185,
+      "lignes": 15
+    },
+    {
+      "fichier": "frontend-main/src/components/sprints/sprint-form.tsx",
+      "debut": 150,
+      "lignes": 15
+    }
+  ],
+  [
+    {
+      "fichier": "frontend-main/src/components/projects/project-form.tsx",
+      "debut": 200,
+      "lignes": 22
+    },
+    {
+      "fichier": "frontend-main/src/components/sprints/sprint-form.tsx",
+      "debut": 169,
+      "lignes": 22
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/controllers/project.controller.ts",
+      "debut": 286,
+      "lignes": 17
+    },
+    {
+      "fichier": "backend-main/src/controllers/project.controller.ts",
+      "debut": 316,
+      "lignes": 17
+    }
+  ],
+  [
+    {
+      "fichier": "frontend-main/src/schemas/project.schema.ts",
+      "debut": 6,
+      "lignes": 12
+    },
+    {
+      "fichier": "backend-main/src/schemas/project.schema.ts",
+      "debut": 9,
+      "lignes": 12
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/swagger/modules/projects.swagger.ts",
+      "debut": 106,
+      "lignes": 28
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/projects.swagger.ts",
+      "debut": 192,
+      "lignes": 28
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/projects.swagger.ts",
+      "debut": 231,
+      "lignes": 28
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/swagger/modules/projects.swagger.ts",
+      "debut": 192,
+      "lignes": 36
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/projects.swagger.ts",
+      "debut": 231,
+      "lignes": 37
+    }
+  ],
+  [
+    {
+      "fichier": "frontend-main/src/components/sprints/sprint-form.tsx",
+      "debut": 157,
+      "lignes": 19
+    },
+    {
+      "fichier": "frontend-main/src/components/sprints/sprint-form.tsx",
+      "debut": 183,
+      "lignes": 19
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/controllers/sprint.controller.ts",
+      "debut": 152,
+      "lignes": 17
+    },
+    {
+      "fichier": "backend-main/src/controllers/sprint.controller.ts",
+      "debut": 221,
+      "lignes": 17
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/swagger/modules/sprint.swagger.ts",
+      "debut": 59,
+      "lignes": 43
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/taskHistory.swagger.ts",
+      "debut": 34,
+      "lignes": 43
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/swagger/modules/sprint.swagger.ts",
+      "debut": 86,
+      "lignes": 27
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/tasks.swagger.ts",
+      "debut": 80,
+      "lignes": 28
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/swagger/modules/sprint.swagger.ts",
+      "debut": 114,
+      "lignes": 27
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/tasks.swagger.ts",
+      "debut": 108,
+      "lignes": 29
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/services/task.service.ts",
+      "debut": 17,
+      "lignes": 45
+    },
+    {
+      "fichier": "backend-main/src/services/validation.service.ts",
+      "debut": 11,
+      "lignes": 44
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/services/task.service.ts",
+      "debut": 27,
+      "lignes": 32
+    },
+    {
+      "fichier": "backend-main/src/services/task.service.ts",
+      "debut": 67,
+      "lignes": 32
+    },
+    {
+      "fichier": "backend-main/src/services/validation.service.ts",
+      "debut": 21,
+      "lignes": 31
+    },
+    {
+      "fichier": "backend-main/src/services/userStory.service.ts",
+      "debut": 41,
+      "lignes": 29
+    }
+  ],
+  [
+    {
+      "fichier": "frontend-main/src/schemas/tasks.schema.ts",
+      "debut": 5,
+      "lignes": 32
+    },
+    {
+      "fichier": "backend-main/src/schemas/tasks.schema.ts",
+      "debut": 4,
+      "lignes": 21
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/swagger/modules/tasks.swagger.ts",
+      "debut": 36,
+      "lignes": 32
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/tasks.swagger.ts",
+      "debut": 64,
+      "lignes": 32
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/swagger/modules/tasks.swagger.ts",
+      "debut": 43,
+      "lignes": 25
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/tasks.swagger.ts",
+      "debut": 71,
+      "lignes": 25
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/tasks.swagger.ts",
+      "debut": 135,
+      "lignes": 26
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/swagger/modules/tasks.swagger.ts",
+      "debut": 43,
+      "lignes": 27
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/tasks.swagger.ts",
+      "debut": 135,
+      "lignes": 28
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/swagger/modules/tasks.swagger.ts",
+      "debut": 101,
+      "lignes": 32
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/tasks.swagger.ts",
+      "debut": 166,
+      "lignes": 34
+    }
+  ],
+  [
+    {
+      "fichier": "frontend-main/src/schemas/userStory.schema.ts",
+      "debut": 3,
+      "lignes": 15
+    },
+    {
+      "fichier": "backend-main/src/schemas/userStory.schema.ts",
+      "debut": 3,
+      "lignes": 15
+    }
+  ],
+  [
+    {
+      "fichier": "backend-main/src/swagger/modules/validation.swagger.ts",
+      "debut": 35,
+      "lignes": 81
+    },
+    {
+      "fichier": "backend-main/src/swagger/modules/validation.swagger.ts",
+      "debut": 70,
+      "lignes": 81
+    }
+  ]
+]
