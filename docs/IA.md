@@ -9,9 +9,9 @@ Ce fichier est tenu à jour tout au long du projet, conformément à la charte d
 
 ## Outil utilisé
 
-| Outil                               | Version         | Mode d'usage                                                                               |
-| ----------------------------------- | --------------- | ------------------------------------------------------------------------------------------ |
-| Claude (application Claude Desktop) | Claude Opus 5.5 | Assistant conversationnel. Toutes ses productions ont été relues et décidées par l'équipe. |
+| Outil                               | Version         | Mode d'usage                                                                                                            |
+| ----------------------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Claude (application Claude Desktop) | Claude Opus 5.5 | Assistant conversationnel. Toutes ses productions ont été relues et décidées par l'équipe.                              |
 | ChatGPT / Codex                     | non tracée      | Génération et exécution de scripts de mesure (sections 5 et 6). Productions relues, corrigées et validées par l'équipe. |
 
 ---
@@ -55,7 +55,7 @@ Ce fichier est tenu à jour tout au long du projet, conformément à la charte d
 | **Gardé**  | Le service d'analyse, que nous avons relancé deux fois sur une base vierge pour vérifier qu'il redonne les mêmes chiffres.                                                                                                                                                                                                                   |
 | **Rejeté** | L'IA proposait de classer la complexité cognitive et les imports inutilisés en Maintenabilité ISO 5055. En comparant avec la liste officielle des CWE (vue CWE-1305 du MITRE), nous avons constaté que leurs CWE n'y figurent pas : nous les avons laissés hors ISO 5055, avec la raison écrite dans `infra/mesure/correspondance-cwe.json`. |
 
-### 5. Mesures orientées objet et web
+### 5. Mesures orientées objet et web (Ismail Mohamed)
 
 - **Outil utilisé** : ChatGPT / Codex.
 - **Tâches** : préparer et exécuter les scripts de mesure orientée objet et web sur `v0-baseline`, puis rédiger une première version du compte rendu à partir des résultats.
@@ -64,7 +64,7 @@ Ce fichier est tenu à jour tout au long du projet, conformément à la charte d
 - **Complément M14** : ajout de deux parcours Playwright à partir du compte étudiant. Les clics de connexion sont documentés séparément. La création de réunion est vérifiée par la réponse HTTP et l’affichage dans la liste.
 - **Complément orienté objet après relecture** : ajout du PF et de la moyenne LCOM au script et réexécution sur `v0-baseline`. Le PF sans dénominateur est conservé comme valeur non définie. La moyenne LCOM est accompagnée du nombre de classes mesurables.
 
-### 6. Indicateurs DORA 
+### 6. Indicateurs DORA (Wiem Assadi)
 
 ChatGPT / Codex a aidé à écrire `scripts/dora/dora_v0.py`, produire les exports `docs/mesures/v0/dora/`, ajouter `dora` à `infra/mesure/compose.yaml` et rédiger la section DORA. Les résultats ont été vérifiés par `git blame`, lecture des diffs, rejeu identique octet pour octet, empreinte SHA-256 et contrôle des arbres `v0-baseline`.
 
@@ -72,14 +72,22 @@ ChatGPT / Codex a aidé à écrire `scripts/dora/dora_v0.py`, produire les expor
 
 Claude a relu la section ; retenues les corrections soutenance ≠ déploiement, arithmétique `7/70 = 10,0 %`, `corrections_hors_fenetre=2`, délais Define vs DORA et reproductibilité. Rejeté de compter la soutenance sans mise en service réelle.
 
+### 8. Mesures dans la CI (Montaha SAKLY)
+
+Claude a aidé à conteneuriser les mesures objet et web et à écrire le workflow `mesures.yml` (PR #7). Nous avons vérifié que la CI redonne les chiffres de `v0-baseline`.
+
 ## Phase 3 - Analyze
 
-### 8. Points chauds de dette technique
+### 9. Pareto et Ishikawa
 
-|            |                                                                                                                                                                                                                                                                                                                                 |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Tâche**  | Écrire `scripts/analyse/hotspots.py`, croiser la dette SonarQube par fichier avec la churn Git des dépôts d'origine, produire `docs/analyse/hotspots-v0.csv` et rédiger la section 4.3. |
-| **Gardé**  | Le croisement au premier quintile, ex aequo inclus. La fragilité combine deux dimensions : la dette de remédiation (minutes), retenue plutôt que la gravité 1-3-9, et la duplication (`duplicated_lines` de `iso5055/fichiers.csv`, ajoutée après la relecture de la PR #9). Un fichier est fragile s'il entre dans le top 20 % de l'une ou l'autre. La dette fait apparaître `meeting.controller.ts` et `auth.service.ts`, porteurs chacun d'un `S2486` d'une heure, que la gravité masque. Les compteurs sont figés dans le CSV. |
-| **Modifié ou vérifié par l'équipe** | Nous avons relu les 11 fichiers, validé les deux critères de fragilité et fixé la règle des six mois par rapport au dernier commit d'origine (30/03/2026), et non à la date de rédaction. Après ajout de la duplication, la liste reste à 11 points chauds : les cinq fichiers les plus dupliqués (quatre modules Swagger et `dashboard.service.ts`, 124 à 183 lignes) sont peu modifiés (1 à 3 commits) et rejoignent la liste « peut attendre ». |
-| **Rejeté** | Le critère de gravité seul, qui remplace deux fichiers à forte dette de fiabilité par des fichiers à 9 et 12 minutes. Rejeté aussi le classement par volume de duplication sans la churn : il aurait promu les modules Swagger, froids depuis décembre 2025. Le script garde `--critere gravite` pour reproduire la sensibilité. |
-| **Point critique** | Le dépôt `QualityDevops` ne contient pas l'historique du produit : la churn doit être lue dans les clones privés de `2ING-PROJECT/backend` et `frontend`, puis figée dans le CSV. |
+Claude a aidé à écrire `scripts/analyse/pareto.py`, à ajouter l'export par fichier et des groupes dupliqués dans `infra/mesure/sonar.mjs`, et à construire les diagrammes (PR #9). Nous avons revu le classement des règles en motifs et recompté les chiffres cités.
+
+### 10. Points chauds de dette technique
+
+|                                     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Tâche**                           | Écrire `scripts/analyse/hotspots.py`, croiser la dette SonarQube par fichier avec la churn Git des dépôts d'origine, produire `docs/analyse/hotspots-v0.csv` et rédiger la section 4.3.                                                                                                                                                                                                                                                                                                                                            |
+| **Gardé**                           | Le croisement au premier quintile, ex aequo inclus. La fragilité combine deux dimensions : la dette de remédiation (minutes), retenue plutôt que la gravité 1-3-9, et la duplication (`duplicated_lines` de `iso5055/fichiers.csv`, ajoutée après la relecture de la PR #8). Un fichier est fragile s'il entre dans le top 20 % de l'une ou l'autre. La dette fait apparaître `meeting.controller.ts` et `auth.service.ts`, porteurs chacun d'un `S2486` d'une heure, que la gravité masque. Les compteurs sont figés dans le CSV. |
+| **Modifié ou vérifié par l'équipe** | Nous avons relu les 11 fichiers, validé les deux critères de fragilité et fixé la règle des six mois par rapport au dernier commit d'origine (30/03/2026), et non à la date de rédaction. Après ajout de la duplication, la liste reste à 11 points chauds : les cinq fichiers les plus dupliqués (quatre modules Swagger et `dashboard.service.ts`, 124 à 183 lignes) sont peu modifiés (1 à 3 commits) et rejoignent la liste « peut attendre ».                                                                                 |
+| **Rejeté**                          | Le critère de gravité seul, qui remplace deux fichiers à forte dette de fiabilité par des fichiers à 9 et 12 minutes. Rejeté aussi le classement par volume de duplication sans la churn : il aurait promu les modules Swagger, froids depuis décembre 2025. Le script garde `--critere gravite` pour reproduire la sensibilité.                                                                                                                                                                                                   |
+| **Point critique**                  | Le dépôt `QualityDevops` ne contient pas l'historique du produit : la churn doit être lue dans les clones privés de `2ING-PROJECT/backend` et `frontend`, puis figée dans le CSV.                                                                                                                                                                                                                                                                                                                                                  |
