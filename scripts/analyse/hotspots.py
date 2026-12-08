@@ -7,11 +7,14 @@ Croise deux informations :
      relevee dans les depots d'origine avec la commande du cahier des charges :
          git log --format=format: --name-only | sort | uniq -c | sort -rn
 
-Un point chaud est un fichier a la fois fragile et tres modifie. Par defaut, la
-fragilite est la dette de remediation SonarQube (minutes) ; l'option --critere gravite
-utilise la gravite 1-3-9 du Pareto. Le script produit aussi deux listes de lecture :
+Un point chaud est un fichier a la fois fragile et tres modifie. La fragilite combine
+deux dimensions : la dette de remediation SonarQube (minutes ; --critere gravite utilise
+la gravite 1-3-9 du Pareto) et la duplication (lignes dupliquees, lues dans
+iso5055/fichiers.csv). Un fichier est fragile s'il appartient au top 20 % de l'une des
+deux dimensions. Le script produit aussi les listes de lecture :
   - les fichiers fragiles mais peu modifies, qui peuvent attendre ;
-  - les fichiers tres modifies mais peu fragiles, a surveiller sans refactorer.
+  - les fichiers tres modifies mais peu fragiles, a surveiller sans refactorer ;
+  - les fichiers fortement dupliques mais peu modifies, qui peuvent attendre.
 
 Attention : le depot QualityDevops est un depot neuf. Son historique ne contient pas
 la vie du produit (il commence au tag v0-baseline). La churn doit donc etre lue dans
@@ -125,6 +128,26 @@ def charger_qualite(dossier_v0):
     return par_fichier
 
 
+def charger_duplication(dossier_v0):
+    """Lit les mesures par fichier de SonarQube (duplication et taille)."""
+    chemin = dossier_v0 / "iso5055/fichiers.csv"
+    if not chemin.exists():
+        raise SystemExit(
+            f"Fichier introuvable : {chemin}\n"
+            "Il est produit par infra/mesure/sonar.mjs et versionne depuis la PR #9."
+        )
+
+    par_fichier = {}
+    with chemin.open(newline="", encoding="utf-8") as f:
+        for ligne in csv.DictReader(f):
+            par_fichier[ligne["fichier"]] = {
+                "duplicated_lines": int(ligne["duplicated_lines"] or 0),
+                "duplicated_blocks": int(ligne["duplicated_blocks"] or 0),
+                "ncloc": int(ligne["ncloc"] or 0),
+            }
+    return par_fichier
+
+
 def churn_depot(depot, prefixe):
     """Compte les commits qui touchent chaque fichier de src/ (commande du cahier des charges)."""
     resultat = subprocess.run(
@@ -195,6 +218,16 @@ def classer_churn(lignes, seuil):
     return dispo, top, rangs_denses(dispo, lambda l: l["modifications_git"]), n, valeur
 
 
+def classer_duplication(lignes, seuil):
+    """Classe les fichiers par lignes dupliquees et retient le seuil, ex aequo inclus."""
+    dispo = [l for l in lignes if l["duplicated_lines"] > 0]
+    dispo.sort(key=lambda l: (-l["duplicated_lines"], -l["duplicated_blocks"], l["fichier"]))
+    n = max(1, round(len(dispo) * seuil))
+    valeur = dispo[n - 1]["duplicated_lines"]
+    top = {l["fichier"] for l in dispo if l["duplicated_lines"] >= valeur}
+    return dispo, top, rangs_denses(dispo, lambda l: l["duplicated_lines"]), n, valeur
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--v0", type=Path, default=V0_DEFAUT, help="dossier des mesures v0")
@@ -227,18 +260,23 @@ def main():
             )
 
     qualite = charger_qualite(args.v0)
+    duplication = charger_duplication(args.v0)
     churn = churn_depot(args.backend_repo, "backend-main")
     churn.update(churn_depot(args.frontend_repo, "frontend-main"))
 
-    fichiers = set(qualite) | set(churn)
+    fichiers = set(qualite) | set(duplication) | set(churn)
     lignes = []
     for fichier in fichiers:
         q = qualite.get(fichier, {})
+        d = duplication.get(fichier, {})
         lignes.append({
             "fichier": fichier,
             "issues": q.get("issues", 0),
             "gravite": q.get("gravite", 0),
             "dette_min": q.get("dette_min", 0),
+            "duplicated_lines": d.get("duplicated_lines", 0),
+            "duplicated_blocks": d.get("duplicated_blocks", 0),
+            "ncloc": d.get("ncloc", 0),
             "modifications_git": churn.get(fichier, 0),
             "regles": q.get("regles", Counter()),
             "motifs": q.get("motifs", Counter()),
@@ -248,6 +286,7 @@ def main():
     champ = "dette_min" if args.critere == "dette" else "gravite"
     dispo_q, top_q, rangs_q, n_q, seuil_q = classer_qualite(lignes, champ, args.seuil)
     dispo_c, top_c, rangs_c, n_c, seuil_c = classer_churn(lignes, args.seuil)
+    dispo_d, top_d, rangs_d, n_d, seuil_d = classer_duplication(lignes, args.seuil)
 
     # Sensibilite : le meme croisement avec l'autre critere de fragilite.
     autre_champ = "gravite" if champ == "dette_min" else "dette_min"
@@ -259,14 +298,28 @@ def main():
     seuil_six_mois = reference - timedelta(days=183)
 
     total_dette = sum(l["dette_min"] for l in lignes)
+    total_dup = sum(l["duplicated_lines"] for l in lignes)
     for l in lignes:
         fichier = l["fichier"]
         l["rang_qualite"] = rangs_q.get(fichier)
+        l["rang_duplication"] = rangs_d.get(fichier)
         l["rang_churn"] = rangs_c.get(fichier)
-        l["top_qualite"] = fichier in top_q
+        l["top_dette"] = fichier in top_q
+        l["top_duplication"] = fichier in top_d
+        l["top_qualite"] = l["top_dette"] or l["top_duplication"]
         l["top_churn"] = fichier in top_c
         l["point_chaud"] = l["top_qualite"] and l["top_churn"]
+        l["point_chaud_duplication"] = l["top_duplication"] and l["top_churn"]
+        if l["top_dette"] and l["top_duplication"]:
+            l["source_fragilite"] = "dette+duplication"
+        elif l["top_dette"]:
+            l["source_fragilite"] = "dette"
+        elif l["top_duplication"]:
+            l["source_fragilite"] = "duplication"
+        else:
+            l["source_fragilite"] = ""
         l["part_dette"] = round(100 * l["dette_min"] / total_dette, 1) if total_dette else 0
+        l["part_dup"] = round(100 * l["duplicated_lines"] / total_dup, 1) if total_dup else 0
         if fichier.startswith("backend-main/"):
             l["derniere_modification"] = derniere_modification(args.backend_repo, fichier)
         elif fichier.startswith("frontend-main/"):
@@ -287,9 +340,11 @@ def main():
     sortie.parent.mkdir(parents=True, exist_ok=True)
     with sortie.open("w", newline="", encoding="utf-8") as f:
         champs = ["fichier", "point_chaud", "critere", "issues", "gravite", "dette_min",
-                  "part_dette", "modifications_git", "rang_qualite", "rang_churn",
-                  "top_qualite", "top_churn", "six_mois", "derniere_modification",
-                  "severites", "motifs", "regles"]
+                  "part_dette", "duplicated_lines", "duplicated_blocks", "ncloc", "part_dup",
+                  "modifications_git", "rang_qualite", "rang_duplication", "rang_churn",
+                  "top_dette", "top_duplication", "top_qualite", "top_churn",
+                  "point_chaud_duplication", "source_fragilite", "six_mois",
+                  "derniere_modification", "severites", "motifs", "regles"]
         ecrivain = csv.DictWriter(f, fieldnames=champs)
         ecrivain.writeheader()
         for l in lignes:
@@ -301,11 +356,20 @@ def main():
                 "gravite": l["gravite"],
                 "dette_min": l["dette_min"],
                 "part_dette": l["part_dette"],
+                "duplicated_lines": l["duplicated_lines"],
+                "duplicated_blocks": l["duplicated_blocks"],
+                "ncloc": l["ncloc"],
+                "part_dup": l["part_dup"],
                 "modifications_git": l["modifications_git"],
                 "rang_qualite": l["rang_qualite"] or "",
+                "rang_duplication": l["rang_duplication"] or "",
                 "rang_churn": l["rang_churn"] or "",
+                "top_dette": "oui" if l["top_dette"] else "non",
+                "top_duplication": "oui" if l["top_duplication"] else "non",
                 "top_qualite": "oui" if l["top_qualite"] else "non",
                 "top_churn": "oui" if l["top_churn"] else "non",
+                "point_chaud_duplication": "oui" if l["point_chaud_duplication"] else "non",
+                "source_fragilite": l["source_fragilite"],
                 "six_mois": "oui" if l["six_mois"] else "non",
                 "derniere_modification": l["derniere_modification"],
                 "severites": "; ".join(f"{k}={v}" for k, v in l["severites"].most_common()),
@@ -314,25 +378,32 @@ def main():
             })
 
     libelle = "dette" if args.critere == "dette" else "gravite"
-    print(f"Critere de fragilite : {libelle}.")
+    print(f"Critere de fragilite : {libelle} OU duplication.")
     print(f"Seuils : top {args.seuil:.0%} {libelle} = {n_q}/{len(dispo_q)} fichiers, "
           f"seuil {seuil_q} {'min' if args.critere == 'dette' else 'points'}, "
           f"{len(top_q)} retenus ex aequo inclus.")
+    print(f"         top {args.seuil:.0%} duplication = {n_d}/{len(dispo_d)} fichiers, "
+          f"seuil {seuil_d} lignes, {len(top_d)} retenus ex aequo inclus.")
     print(f"         top {args.seuil:.0%} churn = {n_c}/{len(dispo_c)} fichiers, "
           f"seuil {seuil_c} modifications, {len(top_c)} retenus ex aequo inclus.")
     print(f"Date de reference (dernier commit d'origine) : {reference} ; "
           f"seuil six mois : {seuil_six_mois} ; "
           f"{sum(1 for l in lignes if l['six_mois'])} fichier(s) au-dela.")
+    print(f"Duplication : {sum(1 for l in lignes if l['duplicated_lines'] > 0)} fichiers, "
+          f"{total_dup} lignes, {sum(l['duplicated_blocks'] for l in lignes)} blocs ; "
+          f"le top {args.seuil:.0%} ({len(top_d)} fichiers) porte "
+          f"{sum(l['duplicated_lines'] for l in lignes if l['top_duplication'])} lignes.")
     print()
 
     points_chauds = [l for l in lignes if l["point_chaud"]]
-    print(f"=== {len(points_chauds)} POINTS CHAUDS (fragiles ET tres modifies) ===")
+    print(f"=== {len(points_chauds)} POINTS CHAUDS ({libelle} OU duplication, ET churn) ===")
     for l in points_chauds:
         motifs = ", ".join(f"{m} ({n})" for m, n in l["motifs"].most_common(3))
-        print(f"{l['fichier']}")
+        print(f"{l['fichier']} [{l['source_fragilite']}]")
         print(f"  {l['issues']} constats, gravite {l['gravite']}, dette {l['dette_min']} min "
-              f"({l['part_dette']} %), {l['modifications_git']} modifications, "
-              f"rang {libelle} #{l['rang_qualite']}, churn #{l['rang_churn']}, "
+              f"({l['part_dette']} %), duplication {l['duplicated_lines']} lignes, "
+              f"{l['modifications_git']} modifications, "
+              f"rang {libelle} #{l['rang_qualite'] or '-'}, churn #{l['rang_churn']}, "
               f"derniere {l['derniere_modification']}")
         print(f"  motifs : {motifs}")
     print()
@@ -340,24 +411,36 @@ def main():
     fragiles_froids = [l for l in lignes if l["top_qualite"] and not l["top_churn"]]
     print(f"=== FRAGILES MAIS HORS TOP CHURN ({len(fragiles_froids)}) : peuvent attendre ===")
     for l in fragiles_froids:
-        print(f"{l['fichier']} : dette {l['dette_min']} min, {l['issues']} constats, "
+        print(f"{l['fichier']} [{l['source_fragilite']}] : dette {l['dette_min']} min, "
+              f"duplication {l['duplicated_lines']} lignes, {l['issues']} constats, "
               f"{l['modifications_git']} modifications, derniere {l['derniere_modification']}")
     print()
 
+    print(f"=== TOP {args.seuil:.0%} DUPLICATION ({len(top_d)} fichiers) ===")
+    for l in dispo_d:
+        if l["fichier"] in top_d:
+            statut = "point chaud" if l["point_chaud"] else "peut attendre"
+            print(f"{l['fichier']} : {l['duplicated_lines']} lignes, "
+                  f"{l['duplicated_blocks']} blocs, {l['modifications_git']} modifications, "
+                  f"dette {l['dette_min']} min, {statut}")
+    print()
+
     tres_modifies = [l for l in lignes if l["top_churn"] and not l["top_qualite"]]
-    print(f"=== TRES MODIFIES MAIS HORS TOP {libelle.upper()} ({len(tres_modifies)}) : a surveiller ===")
+    print(f"=== TRES MODIFIES MAIS HORS TOP FRAGILITE ({len(tres_modifies)}) : a surveiller ===")
     for l in tres_modifies[:12]:
         print(f"{l['fichier']} : {l['modifications_git']} modifications, "
-              f"dette {l['dette_min']} min, gravite {l['gravite']}, {l['issues']} constats")
+              f"dette {l['dette_min']} min, duplication {l['duplicated_lines']} lignes, "
+              f"gravite {l['gravite']}, {l['issues']} constats")
     print()
 
     hot = {l["fichier"] for l in points_chauds}
     top_q_strict = {l["fichier"] for l in dispo_q[:n_q]}
+    top_d_strict = {l["fichier"] for l in dispo_d[:n_d]}
     top_c_strict = {l["fichier"] for l in dispo_c[:n_c]}
-    hot_strict = top_q_strict & top_c_strict
-    print(f"Rangs stricts ({n_q} et {n_c} fichiers) : {len(hot_strict)} points chauds, "
+    hot_strict = (top_q_strict | top_d_strict) & top_c_strict
+    print(f"Rangs stricts ({n_q}, {n_d} et {n_c} fichiers) : {len(hot_strict)} points chauds, "
           f"{'identiques' if hot_strict == hot else 'differents'} aux ex aequo.")
-    hot_autre = top_autre & top_c
+    hot_autre = (top_autre | top_d) & top_c
     if hot == hot_autre:
         print(f"Sensibilite : les {len(hot)} points chauds sont identiques avec le critere "
               f"'{'gravite' if args.critere == 'dette' else 'dette'}'.")
