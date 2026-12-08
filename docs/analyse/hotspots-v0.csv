@@ -1,0 +1,245 @@
+fichier,point_chaud,critere,issues,gravite,dette_min,part_dette,duplicated_lines,duplicated_blocks,ncloc,part_dup,modifications_git,rang_qualite,rang_duplication,rang_churn,top_dette,top_duplication,top_qualite,top_churn,point_chaud_duplication,source_fragilite,six_mois,derniere_modification,severites,motifs,regles
+frontend-main/src/pages/tasks/TasksPage.tsx,oui,dette,18,40,81,5.7,0,0,631,0.0,11,2,,4,oui,non,oui,oui,non,dette,non,2026-03-29,MINOR=10; MAJOR=7; CRITICAL=1,Accessibilité(8); Code mort et imports superflus(3); Fonctions trop complexes(2); Typage TypeScript laxiste(2); Syntaxe JavaScript datée(2); Erreurs attrapées puis ignorées(1),S1082(4); S6848(4); S1128(2); S4325(2); S3776(1); S6582(1); S2737(1); S1854(1); S7735(1); S3358(1)
+frontend-main/src/components/tasks/task-form.tsx,oui,dette,4,8,75,5.2,0,0,198,0.0,7,3,,7,oui,non,oui,oui,non,dette,non,2026-03-23,MINOR=2; MAJOR=2,Typage TypeScript laxiste(1); Syntaxe JavaScript datée(1); Erreurs attrapées puis ignorées(1); Fonctions trop complexes(1),S6759(1); S6582(1); S2486(1); S3358(1)
+backend-main/src/controllers/meeting.controller.ts,oui,dette,2,2,61,4.3,0,0,146,0.0,8,4,,6,oui,non,oui,oui,non,dette,non,2025-11-20,MINOR=2,Code mort et imports superflus(1); Erreurs attrapées puis ignorées(1),S1128(1); S2486(1)
+backend-main/src/controllers/dashboard.controller.ts,oui,dette,8,8,362,25.3,0,0,349,0.0,4,1,,10,oui,non,oui,oui,non,dette,non,2025-12-04,MINOR=8,Erreurs attrapées puis ignorées(6); Code mort et imports superflus(2),S2486(6); S1128(2)
+backend-main/src/services/htmlReport.service.ts,oui,dette,9,11,56,3.9,36,2,601,2.0,6,6,17,8,oui,non,oui,oui,non,dette,non,2026-03-20,MINOR=8; MAJOR=1,Syntaxe JavaScript datée(7); Code mort et imports superflus(1); Fonctions trop complexes(1),S7728(6); S1128(1); S107(1); S7737(1)
+frontend-main/src/services/auth.service.ts,oui,dette,1,1,60,4.2,0,0,60,0.0,4,5,,10,oui,non,oui,oui,non,dette,non,2026-03-23,MINOR=1,Erreurs attrapées puis ignorées(1),S2486(1)
+frontend-main/src/components/htmlreports/global-report-view.tsx,oui,dette,12,16,60,4.2,0,0,361,0.0,4,5,,10,oui,non,oui,oui,non,dette,non,2026-03-29,MINOR=10; MAJOR=2,Typage TypeScript laxiste(8); Code mort et imports superflus(2); Rendu React inefficace(2),S6759(8); S6767(2); S6479(2)
+backend-main/src/services/meeting.service.ts,oui,dette,6,14,25,1.7,0,0,141,0.0,8,9,,6,oui,non,oui,oui,non,dette,non,2025-11-20,MINOR=5; CRITICAL=1,Code mort et imports superflus(4); Fonctions trop complexes(1); Syntaxe JavaScript datée(1),S1128(4); S3776(1); S7728(1)
+frontend-main/src/components/htmlreports/sprint-report-view.tsx,oui,dette,8,10,40,2.8,0,0,246,0.0,4,7,,10,oui,non,oui,oui,non,dette,non,2026-03-29,MINOR=7; MAJOR=1,Typage TypeScript laxiste(5); Code mort et imports superflus(2); Rendu React inefficace(1),S6759(5); S6767(2); S6479(1)
+backend-main/src/controllers/project.controller.ts,oui,dette,4,16,18,1.3,34,2,304,1.9,5,13,18,9,oui,non,oui,oui,non,dette,non,2026-03-16,MAJOR=2; MINOR=1; CRITICAL=1,Syntaxe JavaScript datée(2); Code mort et imports superflus(1); Fonctions trop complexes(1),S6582(2); S1128(1); S3776(1)
+frontend-main/src/components/tasks/task-card.tsx,oui,dette,3,7,15,1.0,0,0,321,0.0,6,14,,8,oui,non,oui,oui,non,dette,non,2026-03-23,MAJOR=2; MINOR=1,Typage TypeScript laxiste(1); Rendu React inefficace(1); Fonctions trop complexes(1),S6759(1); S6478(1); S3358(1)
+backend-main/src/app.ts,non,dette,4,4,9,0.6,0,0,105,0.0,23,18,,1,non,non,non,oui,non,,non,2026-03-26,MINOR=3; LOW=1,Syntaxe JavaScript datée(3); Points sensibles de sécurité non revus(1),S7735(2); S7772(1); S5689(1)
+frontend-main/src/components/htmlreports/user-story-list.tsx,non,dette,10,12,38,2.7,0,0,216,0.0,2,8,,12,oui,non,oui,non,non,dette,non,2026-03-23,MINOR=9; MAJOR=1,Typage TypeScript laxiste(5); Code mort et imports superflus(3); Accessibilité(2),S6759(4); S3863(2); S6767(1); S4325(1); S1082(1); S6848(1)
+frontend-main/src/components/ui/tabs.tsx,non,dette,5,7,25,1.7,0,0,87,0.0,2,9,,12,oui,non,oui,non,non,dette,non,2026-03-23,MINOR=4; MAJOR=1,Typage TypeScript laxiste(4); Rendu React inefficace(1),S6759(4); S6481(1)
+frontend-main/src/pages/meetings/MeetingsPage.tsx,non,dette,10,14,23,1.6,0,0,322,0.0,3,10,,11,oui,non,oui,non,non,dette,non,2026-03-29,MINOR=8; MAJOR=2,Code mort et imports superflus(7); Typage TypeScript laxiste(2); Syntaxe JavaScript datée(1),S1128(4); S3863(2); S4325(2); S4624(1); S125(1)
+frontend-main/src/components/reportsVersions/report-form.tsx,non,dette,5,9,22,1.5,0,0,134,0.0,1,11,,13,oui,non,oui,non,non,dette,non,2026-03-27,MINOR=3; MAJOR=2,Accessibilité(3); Typage TypeScript laxiste(1); Syntaxe JavaScript datée(1),S6759(1); S6853(1); S7735(1); S6848(1); S1082(1)
+frontend-main/src/components/htmlreports/TimelineDisplay.tsx,non,dette,4,6,20,1.4,0,0,103,0.0,2,12,,12,oui,non,oui,non,non,dette,non,2026-03-23,MINOR=3; MAJOR=1,Typage TypeScript laxiste(3); Rendu React inefficace(1),S6759(3); S6479(1)
+frontend-main/src/components/sprints/sprint-card.tsx,non,dette,2,4,10,0.7,0,0,161,0.0,7,17,,7,non,non,non,oui,non,,non,2026-03-27,MINOR=1; MAJOR=1,Typage TypeScript laxiste(1); Rendu React inefficace(1),S6759(1); S6478(1)
+frontend-main/src/components/layout/app-layout.tsx,non,dette,4,8,20,1.4,0,0,183,0.0,1,12,,13,oui,non,oui,non,non,dette,non,2026-03-27,MINOR=2; MAJOR=2,Accessibilité(2); Typage TypeScript laxiste(1); Fonctions trop complexes(1),S6759(1); S3358(1); S6848(1); S1082(1)
+frontend-main/src/components/sprints/sprint-form.tsx,non,dette,4,6,14,1.0,52,4,259,2.9,4,15,12,10,non,non,non,oui,non,,non,2026-03-23,MINOR=3; MAJOR=1,Syntaxe JavaScript datée(2); Typage TypeScript laxiste(1); Fonctions trop complexes(1),S6759(1); S7735(1); S7773(1); S3358(1)
+frontend-main/src/services/api.ts,non,dette,3,7,12,0.8,0,0,46,0.0,4,16,,10,non,non,non,oui,non,,non,2026-03-29,MAJOR=2; MINOR=1,Syntaxe JavaScript datée(3),S7746(2); S7764(1)
+frontend-main/src/pages/sprints/SprintsPage.tsx,non,dette,2,4,6,0.4,0,0,311,0.0,9,21,,5,non,non,non,oui,non,,non,2026-03-29,MINOR=1; MAJOR=1,Code mort et imports superflus(1); Syntaxe JavaScript datée(1),S1128(1); S6582(1)
+frontend-main/src/components/meetings/meeting-form.tsx,non,dette,3,7,15,1.0,0,0,262,0.0,1,14,,13,oui,non,oui,non,non,dette,non,2026-03-22,MAJOR=2; MINOR=1,Typage TypeScript laxiste(1); Rendu React inefficace(1); Fonctions trop complexes(1),S6759(1); S6479(1); S3358(1)
+frontend-main/src/components/userStories/userStory-form.tsx,non,dette,4,6,14,1.0,0,0,163,0.0,2,15,,12,non,non,non,non,non,,non,2026-03-23,MINOR=3; MAJOR=1,Syntaxe JavaScript datée(2); Typage TypeScript laxiste(1); Fonctions trop complexes(1),S6759(1); S7735(1); S7773(1); S3358(1)
+frontend-main/src/pages/htmlReports/HtmlReportsPage.tsx,non,dette,7,7,9,0.6,0,0,176,0.0,5,18,,9,non,non,non,oui,non,,non,2026-03-29,MINOR=7,Typage TypeScript laxiste(5); Syntaxe JavaScript datée(2),S4325(5); S7735(2)
+frontend-main/src/App.tsx,non,dette,1,1,1,0.1,0,0,90,0.0,16,24,,3,non,non,non,oui,non,,non,2026-03-28,MINOR=1,Code mort et imports superflus(1),S1128(1)
+frontend-main/src/components/ui/form.tsx,non,dette,3,7,12,0.8,0,0,143,0.0,2,16,,12,non,non,non,non,non,,non,2026-03-23,MAJOR=2; MINOR=1,Rendu React inefficace(2); Syntaxe JavaScript datée(1),S6481(2); S7735(1)
+frontend-main/src/components/projects/project-form.tsx,non,dette,2,4,10,0.7,37,2,259,2.1,3,17,16,11,non,non,non,non,non,,non,2026-03-23,MINOR=1; MAJOR=1,Typage TypeScript laxiste(1); Fonctions trop complexes(1),S6759(1); S3358(1)
+backend-main/src/swagger/swagger.manager.ts,non,dette,3,5,12,0.8,0,0,72,0.0,1,16,,13,non,non,non,non,non,,non,2025-11-16,MINOR=2; MAJOR=1,Syntaxe JavaScript datée(2); Typage TypeScript laxiste(1),S7728(2); S2933(1)
+frontend-main/src/components/htmlreports/sprint-selector.tsx,non,dette,2,4,10,0.7,0,0,38,0.0,2,17,,12,non,non,non,non,non,,non,2026-03-23,MINOR=1; MAJOR=1,Typage TypeScript laxiste(1); Accessibilité(1),S6759(1); S6853(1)
+frontend-main/src/components/htmlreports/task-history.tsx,non,dette,2,4,10,0.7,0,0,75,0.0,2,17,,12,non,non,non,non,non,,non,2026-03-23,MINOR=1; MAJOR=1,Typage TypeScript laxiste(1); Rendu React inefficace(1),S6759(1); S6479(1)
+backend-main/src/middlewares/multer.middleware.ts,non,dette,4,6,10,0.7,0,0,39,0.0,2,17,,12,non,non,non,non,non,,non,2025-12-03,MINOR=2; INFO=1; MEDIUM=1,Syntaxe JavaScript datée(2); Code mort et imports superflus(1); Points sensibles de sécurité non revus(1),S7772(2); S1135(1); S2245(1)
+frontend-main/src/components/htmlreports/meetings-section.tsx,non,dette,2,2,10,0.7,0,0,52,0.0,2,17,,12,non,non,non,non,non,,non,2026-03-23,MINOR=2,Typage TypeScript laxiste(2),S6759(2)
+frontend-main/src/components/htmlreports/report-versions.tsx,non,dette,2,4,10,0.7,0,0,93,0.0,2,17,,12,non,non,non,non,non,,non,2026-03-23,MINOR=1; MAJOR=1,Typage TypeScript laxiste(1); Rendu React inefficace(1),S6759(1); S6479(1)
+backend-main/src/controllers/report.controller.ts,non,dette,2,2,1,0.1,0,0,68,0.0,9,24,,5,non,non,non,oui,non,,non,2026-03-27,MINOR=1; INFO=1,Code mort et imports superflus(2),S1128(1); S1135(1)
+backend-main/src/controllers/sprint.controller.ts,non,dette,2,10,8,0.6,34,2,214,1.9,3,19,18,11,non,non,non,non,non,,non,2025-12-03,MINOR=1; CRITICAL=1,Code mort et imports superflus(1); Fonctions trop complexes(1),S1128(1); S3776(1)
+frontend-main/src/components/projects/project-card.tsx,non,dette,1,1,5,0.3,0,0,132,0.0,6,22,,8,non,non,non,oui,non,,non,2026-03-27,MINOR=1,Typage TypeScript laxiste(1),S6759(1)
+backend-main/src/routers/report.routes.ts,non,dette,1,1,1,0.1,0,0,37,0.0,8,24,,6,non,non,non,oui,non,,non,2026-03-27,MINOR=1,Code mort et imports superflus(1),S1128(1)
+frontend-main/src/components/sprints/sprint-actions.tsx,non,dette,1,1,5,0.3,0,0,23,0.0,5,22,,9,non,non,non,oui,non,,non,2026-03-23,MINOR=1,Typage TypeScript laxiste(1),S6759(1)
+frontend-main/src/components/tasks/task-details-dialog.tsx,non,dette,1,1,5,0.3,0,0,189,0.0,5,22,,9,non,non,non,oui,non,,non,2026-03-23,MINOR=1,Typage TypeScript laxiste(1),S6759(1)
+backend-main/src/services/task.service.ts,non,dette,1,1,1,0.1,77,3,194,4.3,7,24,9,7,non,non,non,oui,non,,non,2026-03-21,MINOR=1,Code mort et imports superflus(1),S1128(1)
+backend-main/src/util/seed.ts,non,dette,2,4,6,0.4,0,0,121,0.0,3,21,,11,non,non,non,non,non,,non,2025-11-23,MINOR=1; MAJOR=1,Code mort et imports superflus(1); Syntaxe JavaScript datée(1),S1128(1); S7785(1)
+frontend-main/src/components/sprints/sprint-details-dialog.tsx,non,dette,2,2,6,0.4,0,0,107,0.0,3,21,,11,non,non,non,non,non,,non,2026-03-29,MINOR=2,Code mort et imports superflus(1); Typage TypeScript laxiste(1),S1128(1); S6759(1)
+frontend-main/src/components/userStories/userStory-card.tsx,non,dette,1,1,5,0.3,0,0,128,0.0,4,22,,10,non,non,non,oui,non,,non,2026-03-29,MINOR=1,Typage TypeScript laxiste(1),S6759(1)
+frontend-main/src/pages/userStories/UserStoriesPage.tsx,non,dette,2,2,2,0.1,0,0,224,0.0,5,23,,9,non,non,non,oui,non,,non,2026-03-29,MINOR=2,Typage TypeScript laxiste(2),S4325(2)
+backend-main/src/services/report.service.ts,non,dette,2,2,1,0.1,0,0,101,0.0,6,24,,8,non,non,non,oui,non,,non,2026-03-27,MINOR=1; INFO=1,Code mort et imports superflus(2),S1128(1); S1135(1)
+frontend-main/src/components/dashboard/timeline-item.tsx,non,dette,3,5,7,0.5,0,0,75,0.0,1,20,,13,non,non,non,non,non,,non,2026-03-27,MINOR=2; MAJOR=1,Code mort et imports superflus(2); Typage TypeScript laxiste(1),S1128(1); S6759(1); S1854(1)
+frontend-main/src/components/dashboard/project-card.tsx,non,dette,4,6,7,0.5,0,0,242,0.0,1,20,,13,non,non,non,non,non,,non,2026-03-27,MINOR=3; MEDIUM=1,Code mort et imports superflus(2); Typage TypeScript laxiste(1); Points sensibles de sécurité non revus(1),S1128(2); S6759(1); S2245(1)
+frontend-main/src/components/tasks/workflow-timeline.tsx,non,dette,1,1,5,0.3,0,0,130,0.0,3,22,,11,non,non,non,non,non,,non,2026-03-23,MINOR=1,Typage TypeScript laxiste(1),S6759(1)
+backend-main/src/swagger/swagger.ts,non,dette,1,1,5,0.3,0,0,33,0.0,3,22,,11,non,non,non,non,non,,non,2025-12-05,MINOR=1,Syntaxe JavaScript datée(1),S7763(1)
+frontend-main/src/components/projects/project-details-dialog.tsx,non,dette,1,1,5,0.3,0,0,141,0.0,3,22,,11,non,non,non,non,non,,non,2026-03-23,MINOR=1,Typage TypeScript laxiste(1),S6759(1)
+frontend-main/src/components/sprints/sprint-empty-state.tsx,non,dette,1,1,5,0.3,0,0,23,0.0,3,22,,11,non,non,non,non,non,,non,2026-03-27,MINOR=1,Typage TypeScript laxiste(1),S6759(1)
+backend-main/src/controllers/auth.controller.ts,non,dette,1,1,5,0.3,0,0,131,0.0,3,22,,11,non,non,non,non,non,,non,2026-03-15,MINOR=1,Syntaxe JavaScript datée(1),S7772(1)
+frontend-main/src/components/sprints/sprint-header.tsx,non,dette,1,1,5,0.3,0,0,52,0.0,3,22,,11,non,non,non,non,non,,non,2026-03-29,MINOR=1,Typage TypeScript laxiste(1),S6759(1)
+backend-main/src/server.ts,non,dette,1,3,5,0.3,0,0,18,0.0,3,22,,11,non,non,non,non,non,,non,2025-11-28,MAJOR=1,Syntaxe JavaScript datée(1),S7785(1)
+frontend-main/src/components/tasks/task-header.tsx,non,dette,1,1,5,0.3,0,0,65,0.0,3,22,,11,non,non,non,non,non,,non,2026-03-23,MINOR=1,Typage TypeScript laxiste(1),S6759(1)
+frontend-main/src/components/ui/progress.tsx,non,dette,1,1,5,0.3,0,0,23,0.0,3,22,,11,non,non,non,non,non,,non,2026-03-27,MINOR=1,Typage TypeScript laxiste(1),S6759(1)
+frontend-main/src/components/userStories/userStory-actions.tsx,non,dette,1,1,5,0.3,0,0,29,0.0,3,22,,11,non,non,non,non,non,,non,2026-03-29,MINOR=1,Typage TypeScript laxiste(1),S6759(1)
+frontend-main/src/components/dashboard/activity-item.tsx,non,dette,2,4,6,0.4,0,0,65,0.0,1,21,,13,non,non,non,non,non,,non,2026-03-27,MINOR=1; MAJOR=1,Typage TypeScript laxiste(1); Code mort et imports superflus(1),S6759(1); S1854(1)
+frontend-main/src/components/dashboard/project-summary.tsx,non,dette,2,2,6,0.4,0,0,80,0.0,1,21,,13,non,non,non,non,non,,non,2026-03-27,MINOR=2,Code mort et imports superflus(1); Typage TypeScript laxiste(1),S1128(1); S6759(1)
+frontend-main/src/components/tasks/task-actions.tsx,non,dette,1,1,5,0.3,0,0,22,0.0,2,22,,12,non,non,non,non,non,,non,2026-03-23,MINOR=1,Typage TypeScript laxiste(1),S6759(1)
+frontend-main/src/components/tasks/task-empty-state.tsx,non,dette,1,1,5,0.3,0,0,24,0.0,2,22,,12,non,non,non,non,non,,non,2026-03-23,MINOR=1,Typage TypeScript laxiste(1),S6759(1)
+frontend-main/src/components/userStories/sprint-header.tsx,non,dette,1,1,5,0.3,0,0,44,0.0,2,22,,12,non,non,non,non,non,,non,2026-03-23,MINOR=1,Typage TypeScript laxiste(1),S6759(1)
+frontend-main/src/components/projects/project-badge-state.tsx,non,dette,1,1,5,0.3,0,0,23,0.0,2,22,,12,non,non,non,non,non,,non,2026-03-23,MINOR=1,Typage TypeScript laxiste(1),S6759(1)
+frontend-main/src/components/tasks/status-change-dialog.tsx,non,dette,1,1,5,0.3,0,0,67,0.0,2,22,,12,non,non,non,non,non,,non,2026-03-23,MINOR=1,Typage TypeScript laxiste(1),S6759(1)
+frontend-main/src/components/htmlreports/sprints-summary.tsx,non,dette,1,1,5,0.3,0,0,101,0.0,2,22,,12,non,non,non,non,non,,non,2026-03-23,MINOR=1,Typage TypeScript laxiste(1),S6759(1)
+frontend-main/src/types/userStory.types.ts,non,dette,1,3,5,0.3,0,0,32,0.0,2,22,,12,non,non,non,non,non,,non,2026-03-23,MAJOR=1,Code mort et imports superflus(1),S125(1)
+frontend-main/src/components/userStories/userStory-details-dialog.tsx,non,dette,1,1,5,0.3,0,0,52,0.0,2,22,,12,non,non,non,non,non,,non,2026-03-23,MINOR=1,Typage TypeScript laxiste(1),S6759(1)
+frontend-main/src/components/htmlreports/status-distribution.tsx,non,dette,1,1,5,0.3,0,0,102,0.0,2,22,,12,non,non,non,non,non,,non,2026-03-23,MINOR=1,Typage TypeScript laxiste(1),S6759(1)
+frontend-main/src/components/projects/project-stat-card.tsx,non,dette,1,1,5,0.3,0,0,12,0.0,2,22,,12,non,non,non,non,non,,non,2026-03-23,MINOR=1,Typage TypeScript laxiste(1),S6759(1)
+frontend-main/src/components/userStories/userStory-empty-state.tsx,non,dette,1,1,5,0.3,0,0,20,0.0,2,22,,12,non,non,non,non,non,,non,2026-03-23,MINOR=1,Typage TypeScript laxiste(1),S6759(1)
+backend-main/src/schemas/meeting.schema.ts,non,dette,2,2,2,0.1,0,0,16,0.0,3,23,,11,non,non,non,non,non,,non,2025-11-20,MINOR=2,Code mort et imports superflus(2),S3863(2)
+frontend-main/src/components/reportsVersions/report-actions.tsx,non,dette,1,1,5,0.3,0,0,25,0.0,1,22,,13,non,non,non,non,non,,non,2026-03-26,MINOR=1,Typage TypeScript laxiste(1),S6759(1)
+frontend-main/src/components/dashboard/progress-card.tsx,non,dette,1,1,5,0.3,0,0,26,0.0,1,22,,13,non,non,non,non,non,,non,2026-03-27,MINOR=1,Typage TypeScript laxiste(1),S6759(1)
+frontend-main/src/components/reportsVersions/report-empty-state.tsx,non,dette,1,1,5,0.3,0,0,23,0.0,1,22,,13,non,non,non,non,non,,non,2026-03-27,MINOR=1,Typage TypeScript laxiste(1),S6759(1)
+frontend-main/src/components/meetings/meeting-card.tsx,non,dette,1,1,5,0.3,0,0,116,0.0,1,22,,13,non,non,non,non,non,,non,2026-03-22,MINOR=1,Typage TypeScript laxiste(1),S6759(1)
+backend-main/src/services/user.service.ts,non,dette,1,1,5,0.3,0,0,2,0.0,1,22,,13,non,non,non,non,non,,non,2025-11-17,MINOR=1,Code mort et imports superflus(1),S2094(1)
+frontend-main/src/components/meetings/meeting-actions.tsx,non,dette,1,1,5,0.3,0,0,51,0.0,1,22,,13,non,non,non,non,non,,non,2026-03-22,MINOR=1,Typage TypeScript laxiste(1),S6759(1)
+frontend-main/src/components/tasks/validation-dialog.tsx,non,dette,1,1,5,0.3,0,0,81,0.0,1,22,,13,non,non,non,non,non,,non,2026-03-23,MINOR=1,Typage TypeScript laxiste(1),S6759(1)
+frontend-main/src/components/reportsVersions/report-details-dialog.tsx,non,dette,1,1,5,0.3,0,0,105,0.0,1,22,,13,non,non,non,non,non,,non,2026-03-28,MINOR=1,Typage TypeScript laxiste(1),S6759(1)
+frontend-main/src/components/reportsVersions/report-card.tsx,non,dette,1,1,5,0.3,0,0,99,0.0,1,22,,13,non,non,non,non,non,,non,2026-03-27,MINOR=1,Typage TypeScript laxiste(1),S6759(1)
+frontend-main/src/components/dashboard/stats-cards.tsx,non,dette,1,1,5,0.3,0,0,48,0.0,1,22,,13,non,non,non,non,non,,non,2026-03-27,MINOR=1,Typage TypeScript laxiste(1),S6759(1)
+frontend-main/src/components/reportsVersions/report-edit-dialog.tsx,non,dette,1,1,5,0.3,0,0,103,0.0,1,22,,13,non,non,non,non,non,,non,2026-03-27,MINOR=1,Typage TypeScript laxiste(1),S6759(1)
+frontend-main/src/components/meetings/meeting-details-dialog.tsx,non,dette,1,1,5,0.3,0,0,77,0.0,1,22,,13,non,non,non,non,non,,non,2026-03-22,MINOR=1,Typage TypeScript laxiste(1),S6759(1)
+backend-main/src/middlewares/auth.middleware.ts,non,dette,1,3,5,0.3,0,0,40,0.0,1,22,,13,non,non,non,non,non,,non,2025-11-17,MAJOR=1,Syntaxe JavaScript datée(1),S6582(1)
+frontend-main/src/components/ui/table.tsx,non,dette,1,3,2,0.1,0,0,104,0.0,2,23,,12,non,non,non,non,non,,non,2026-03-23,MAJOR=1,Accessibilité(1),S5256(1)
+frontend-main/src/schemas/meeting.schema.ts,non,dette,2,2,2,0.1,0,0,23,0.0,2,23,,12,non,non,non,non,non,,non,2026-03-22,MINOR=2,Code mort et imports superflus(2),S3863(2)
+backend-main/src/services/taskHistory.service.ts,non,dette,1,1,1,0.1,0,0,57,0.0,2,24,,12,non,non,non,non,non,,non,2025-12-03,MINOR=1,Code mort et imports superflus(1),S1128(1)
+backend-main/src/util/errorsContants.ts,non,dette,0,0,0,0.0,0,0,207,0.0,17,,,2,non,non,non,oui,non,,non,2026-03-16,,,
+frontend-main/src/pages/projects/ProjectsPage.tsx,non,dette,0,0,0,0.0,0,0,295,0.0,9,,,5,non,non,non,oui,non,,non,2026-03-28,,,
+backend-main/src/controllers/validation.controller.ts,non,dette,0,0,0,0.0,0,0,130,0.0,6,,,8,non,non,non,oui,non,,non,2025-12-05,,,
+frontend-main/src/schemas/tasks.schema.ts,non,dette,0,0,0,0.0,32,1,47,1.8,6,,19,8,non,non,non,oui,non,,non,2026-03-29,,,
+backend-main/src/schemas/tasks.schema.ts,non,dette,0,0,0,0.0,21,1,55,1.2,5,,21,9,non,non,non,oui,non,,non,2026-03-21,,,
+frontend-main/src/services/task.service.ts,non,dette,0,0,0,0.0,0,0,43,0.0,5,,,9,non,non,non,oui,non,,non,2026-03-29,,,
+backend-main/src/middlewares/schemas.ts,non,dette,0,0,0,0.0,0,0,0,0.0,5,,,9,non,non,non,oui,non,,non,2025-11-17,,,
+frontend-main/src/schemas/sprint.schema.ts,non,dette,0,0,0,0.0,0,0,36,0.0,5,,,9,non,non,non,oui,non,,non,2026-03-29,,,
+frontend-main/src/pages/projects/ProjectsList.tsx,non,dette,0,0,0,0.0,0,0,0,0.0,5,,,9,non,non,non,oui,non,,non,2026-03-16,,,
+backend-main/src/controllers/htmlReport.controller.ts,non,dette,0,0,0,0.0,0,0,67,0.0,5,,,9,non,non,non,oui,non,,non,2026-03-20,,,
+backend-main/src/controllers/tasks.controller.ts,non,dette,0,0,0,0.0,0,0,104,0.0,5,,,9,non,non,non,oui,non,,non,2026-03-21,,,
+frontend-main/src/services/sprint.service.ts,non,dette,0,0,0,0.0,0,0,40,0.0,4,,,10,non,non,non,oui,non,,non,2026-03-29,,,
+backend-main/src/routers/tasks.routes.ts,non,dette,0,0,0,0.0,0,0,41,0.0,4,,,10,non,non,non,oui,non,,non,2025-12-03,,,
+frontend-main/src/services/report.service.ts,non,dette,0,0,0,0.0,0,0,34,0.0,4,,,10,non,non,non,oui,non,,non,2026-03-29,,,
+backend-main/src/services/validation.service.ts,non,dette,0,0,0,0.0,44,2,113,2.5,4,,14,10,non,non,non,oui,non,,non,2025-12-05,,,
+frontend-main/src/schemas/auth.schema.ts,non,dette,0,0,0,0.0,0,0,25,0.0,4,,,10,non,non,non,oui,non,,non,2026-03-29,,,
+backend-main/src/services/sprint.service.ts,non,dette,0,0,0,0.0,0,0,43,0.0,4,,,10,non,non,non,oui,non,,non,2025-12-03,,,
+backend-main/src/services/userStory.service.ts,non,dette,0,0,0,0.0,29,1,104,1.6,4,,20,10,non,non,non,oui,non,,non,2025-12-03,,,
+backend-main/src/controllers/auth.ts,non,dette,0,0,0,0.0,0,0,0,0.0,4,,,10,non,non,non,oui,non,,non,2025-11-17,,,
+frontend-main/src/pages/reportsVersions/ReportsPage.tsx,non,dette,0,0,0,0.0,0,0,189,0.0,4,,,10,non,non,non,oui,non,,non,2026-03-30,,,
+frontend-main/src/pages/sprints/sprint.tsx,non,dette,0,0,0,0.0,0,0,0,0.0,4,,,10,non,non,non,oui,non,,non,,,,
+backend-main/src/app.js,non,dette,0,0,0,0.0,0,0,0,0.0,4,,,10,non,non,non,oui,non,,non,2025-10-31,,,
+frontend-main/src/types/task.types.ts,non,dette,0,0,0,0.0,0,0,40,0.0,4,,,10,non,non,non,oui,non,,non,2026-03-23,,,
+frontend-main/src/types/report.types.ts,non,dette,0,0,0,0.0,0,0,41,0.0,4,,,10,non,non,non,oui,non,,non,2026-03-29,,,
+backend-main/src/middlewares/validation.js,non,dette,0,0,0,0.0,0,0,0,0.0,4,,,10,non,non,non,oui,non,,non,2025-10-31,,,
+backend-main/src/routers/meeting.routes.ts,non,dette,0,0,0,0.0,0,0,31,0.0,4,,,10,non,non,non,oui,non,,non,2025-11-20,,,
+backend-main/src/models/enums.ts,non,dette,0,0,0,0.0,38,1,53,2.1,4,,15,10,non,non,non,oui,non,,non,2025-12-04,,,
+frontend-main/src/types/user.ts,non,dette,0,0,0,0.0,0,0,11,0.0,3,,,11,non,non,non,non,non,,non,2026-03-29,,,
+frontend-main/src/types/htmlreport.types.ts,non,dette,0,0,0,0.0,0,0,218,0.0,3,,,11,non,non,non,non,non,,non,2026-03-29,,,
+backend-main/src/controllers/auth.js,non,dette,0,0,0,0.0,0,0,0,0.0,3,,,11,non,non,non,non,non,,non,2025-10-31,,,
+backend-main/src/swagger/modules/htmlreports.swagger.ts,non,dette,0,0,0,0.0,101,2,337,5.7,3,,8,11,non,non,non,non,non,,non,2026-03-15,,,
+frontend-main/src/types/sprint.types.ts,non,dette,0,0,0,0.0,0,0,37,0.0,3,,,11,non,non,non,non,non,,non,2026-03-23,,,
+backend-main/src/controllers/userStory.controller.ts,non,dette,0,0,0,0.0,0,0,95,0.0,3,,,11,non,non,non,non,non,,non,2025-11-29,,,
+backend-main/src/routers/userStory.routes.ts,non,dette,0,0,0,0.0,0,0,30,0.0,3,,,11,non,non,non,non,non,,non,2025-12-03,,,
+backend-main/src/swagger/modules/userStories.swagger.ts,non,dette,0,0,0,0.0,0,0,89,0.0,3,,,11,non,non,non,non,non,,non,2025-12-03,,,
+frontend-main/src/services/userStory.service.ts,non,dette,0,0,0,0.0,0,0,31,0.0,3,,,11,non,non,non,non,non,,non,2026-03-29,,,
+backend-main/src/swagger/modules/projects.swagger.ts,non,dette,0,0,0,0.0,108,6,430,6.0,3,,7,11,non,non,non,non,non,,non,2025-12-03,,,
+backend-main/src/models/meeting.ts,non,dette,0,0,0,0.0,0,0,40,0.0,3,,,11,non,non,non,non,non,,non,2025-11-20,,,
+frontend-main/src/pages/signup.tsx,non,dette,0,0,0,0.0,0,0,188,0.0,3,,,11,non,non,non,non,non,,non,2026-03-23,,,
+backend-main/src/config/cloudinary.config.ts,non,dette,0,0,0,0.0,0,0,0,0.0,3,,,11,non,non,non,non,non,,non,2025-12-03,,,
+frontend-main/src/services/project.service.ts,non,dette,0,0,0,0.0,0,0,49,0.0,3,,,11,non,non,non,non,non,,non,2026-03-29,,,
+backend-main/src/config/env.ts,non,dette,0,0,0,0.0,0,0,15,0.0,3,,,11,non,non,non,non,non,,non,2025-12-03,,,
+backend-main/src/types/report.types.ts,non,dette,0,0,0,0.0,0,0,0,0.0,3,,,11,non,non,non,non,non,,non,2026-03-20,,,
+backend-main/src/services/dashboard.service.ts,non,dette,0,0,0,0.0,124,5,678,6.9,3,,5,11,non,oui,oui,non,non,duplication,non,2025-12-04,,,
+frontend-main/src/services/projects.services.ts,non,dette,0,0,0,0.0,0,0,0,0.0,3,,,11,non,non,non,non,non,,non,2026-03-16,,,
+frontend-main/src/pages/projects/ProjectCreate.tsx,non,dette,0,0,0,0.0,0,0,0,0.0,3,,,11,non,non,non,non,non,,non,2026-03-16,,,
+backend-main/src/routers/auth.routes.ts,non,dette,0,0,0,0.0,0,0,31,0.0,3,,,11,non,non,non,non,non,,non,2026-03-15,,,
+backend-main/src/models/user.ts,non,dette,0,0,0,0.0,0,0,28,0.0,3,,,11,non,non,non,non,non,,non,2025-11-16,,,
+backend-main/src/schemas/report.schema.ts,non,dette,0,0,0,0.0,0,0,5,0.0,3,,,11,non,non,non,non,non,,non,2025-12-03,,,
+frontend-main/src/types/enums.ts,non,dette,0,0,0,0.0,38,1,51,2.1,3,,15,11,non,non,non,non,non,,non,2026-03-29,,,
+backend-main/src/swagger/modules/tasks.swagger.ts,non,dette,0,0,0,0.0,161,11,271,9.0,3,,2,11,non,oui,oui,non,non,duplication,non,2025-12-03,,,
+backend-main/src/swagger/modules/auth.swagger.ts,non,dette,0,0,0,0.0,70,2,248,3.9,3,,10,11,non,non,non,non,non,,non,2025-12-02,,,
+backend-main/src/routers/auth.ts,non,dette,0,0,0,0.0,0,0,0,0.0,3,,,11,non,non,non,non,non,,non,2025-11-17,,,
+backend-main/src/controllers/validation.ts,non,dette,0,0,0,0.0,0,0,0,0.0,3,,,11,non,non,non,non,non,,non,2025-11-17,,,
+frontend-main/src/schemas/dashboard.schema.ts,non,dette,0,0,0,0.0,0,0,9,0.0,3,,,11,non,non,non,non,non,,non,2026-03-29,,,
+backend-main/src/routers/validation.routes.ts,non,dette,0,0,0,0.0,0,0,20,0.0,3,,,11,non,non,non,non,non,,non,2025-11-29,,,
+backend-main/src/routers/htmlReport.routes.ts,non,dette,0,0,0,0.0,0,0,16,0.0,3,,,11,non,non,non,non,non,,non,2025-12-05,,,
+backend-main/src/routers/validation.ts,non,dette,0,0,0,0.0,0,0,0,0.0,3,,,11,non,non,non,non,non,,non,2025-11-17,,,
+frontend-main/src/lib/error.ts,non,dette,0,0,0,0.0,0,0,24,0.0,3,,,11,non,non,non,non,non,,non,2026-03-23,,,
+frontend-main/src/services/htmlReport.service.ts,non,dette,0,0,0,0.0,0,0,15,0.0,3,,,11,non,non,non,non,non,,non,2026-03-29,,,
+frontend-main/src/services/workflow.service.ts,non,dette,0,0,0,0.0,0,0,22,0.0,3,,,11,non,non,non,non,non,,non,2026-03-29,,,
+frontend-main/src/types/workflow.types.ts,non,dette,0,0,0,0.0,0,0,25,0.0,3,,,11,non,non,non,non,non,,non,2026-03-23,,,
+frontend-main/src/components/ui/badge.tsx,non,dette,0,0,0,0.0,0,0,43,0.0,3,,,11,non,non,non,non,non,,non,2026-03-23,,,
+frontend-main/src/pages/login.tsx,non,dette,0,0,0,0.0,0,0,110,0.0,3,,,11,non,non,non,non,non,,non,2026-03-23,,,
+frontend-main/src/services/validation.service.ts,non,dette,0,0,0,0.0,0,0,18,0.0,2,,,12,non,non,non,non,non,,non,2026-03-29,,,
+backend-main/src/services/userStory.ts,non,dette,0,0,0,0.0,0,0,0,0.0,2,,,12,non,non,non,non,non,,non,2025-11-17,,,
+frontend-main/src/components/ui/alert.tsx,non,dette,0,0,0,0.0,0,0,60,0.0,2,,,12,non,non,non,non,non,,non,2026-03-23,,,
+backend-main/src/types/dashboard.types.ts,non,dette,0,0,0,0.0,0,0,223,0.0,2,,,12,non,non,non,non,non,,non,2025-12-04,,,
+frontend-main/src/components/ui/card.tsx,non,dette,0,0,0,0.0,0,0,83,0.0,2,,,12,non,non,non,non,non,,non,2026-03-23,,,
+backend-main/src/schemas/sprint.schema.ts,non,dette,0,0,0,0.0,0,0,18,0.0,2,,,12,non,non,non,non,non,,non,2025-12-03,,,
+frontend-main/src/components/ui/input.tsx,non,dette,0,0,0,0.0,0,0,18,0.0,2,,,12,non,non,non,non,non,,non,2026-03-23,,,
+frontend-main/src/components/ui/dialog.tsx,non,dette,0,0,0,0.0,0,0,144,0.0,2,,,12,non,non,non,non,non,,non,2026-03-23,,,
+frontend-main/src/components/ui/textarea.tsx,non,dette,0,0,0,0.0,0,0,15,0.0,2,,,12,non,non,non,non,non,,non,2026-03-23,,,
+frontend-main/src/components/ui/alert-dialog.tsx,non,dette,0,0,0,0.0,0,0,180,0.0,2,,,12,non,non,non,non,non,,non,2026-03-23,,,
+frontend-main/src/pages/index.tsx,non,dette,0,0,0,0.0,0,0,20,0.0,2,,,12,non,non,non,non,non,,non,2026-03-23,,,
+backend-main/src/routers/sprint.routes.ts,non,dette,0,0,0,0.0,0,0,30,0.0,2,,,12,non,non,non,non,non,,non,2025-12-03,,,
+backend-main/src/swagger/swagger.types.ts,non,dette,0,0,0,0.0,0,0,80,0.0,2,,,12,non,non,non,non,non,,non,2025-12-03,,,
+backend-main/src/models/reportVersion.ts,non,dette,0,0,0,0.0,0,0,16,0.0,2,,,12,non,non,non,non,non,,non,2026-03-27,,,
+backend-main/src/routers/auth.js,non,dette,0,0,0,0.0,0,0,0,0.0,2,,,12,non,non,non,non,non,,non,2025-10-31,,,
+backend-main/src/swagger/modules/taskHistory.swagger.ts,non,dette,0,0,0,0.0,45,6,110,2.5,2,,13,12,non,non,non,non,non,,non,2025-12-03,,,
+frontend-main/src/pages/dashboard/dashboardPage.tsx,non,dette,0,0,0,0.0,0,0,179,0.0,2,,,12,non,non,non,non,non,,non,2026-03-27,,,
+backend-main/src/util/httpError.js,non,dette,0,0,0,0.0,0,0,0,0.0,2,,,12,non,non,non,non,non,,non,2025-10-31,,,
+frontend-main/src/pages/projects/ProjectDetails.tsx,non,dette,0,0,0,0.0,0,0,0,0.0,2,,,12,non,non,non,non,non,,non,2026-03-16,,,
+backend-main/src/routers/dashboard.routes.ts,non,dette,0,0,0,0.0,0,0,26,0.0,2,,,12,non,non,non,non,non,,non,2025-12-04,,,
+backend-main/src/models/validation.ts,non,dette,0,0,0,0.0,0,0,25,0.0,2,,,12,non,non,non,non,non,,non,2025-11-08,,,
+frontend-main/src/components/ui/avatar.tsx,non,dette,0,0,0,0.0,0,0,99,0.0,2,,,12,non,non,non,non,non,,non,2026-03-23,,,
+frontend-main/src/services/dashboard.service.ts,non,dette,0,0,0,0.0,0,0,29,0.0,2,,,12,non,non,non,non,non,,non,2026-03-29,,,
+backend-main/src/util/uploadToCloudinary.ts,non,dette,0,0,0,0.0,0,0,0,0.0,2,,,12,non,non,non,non,non,,non,2025-12-03,,,
+backend-main/src/swagger/modules/validation.swagger.ts,non,dette,0,0,0,0.0,116,2,266,6.5,2,,6,12,non,non,non,non,non,,non,2025-11-19,,,
+frontend-main/src/index.css,non,dette,0,0,0,0.0,0,0,119,0.0,2,,,12,non,non,non,non,non,,non,2026-03-23,,,
+backend-main/src/schemas/userStory.schema.ts,non,dette,0,0,0,0.0,15,1,15,0.8,2,,22,12,non,non,non,non,non,,non,2025-11-27,,,
+frontend-main/src/components/ui/button.tsx,non,dette,0,0,0,0.0,0,0,59,0.0,2,,,12,non,non,non,non,non,,non,2026-03-23,,,
+backend-main/src/schemas/auth.schema.ts,non,dette,0,0,0,0.0,0,0,20,0.0,2,,,12,non,non,non,non,non,,non,2025-11-29,,,
+backend-main/src/util/errorsContants.js,non,dette,0,0,0,0.0,0,0,0,0.0,2,,,12,non,non,non,non,non,,non,2025-10-31,,,
+backend-main/src/models/project.ts,non,dette,0,0,0,0.0,0,0,20,0.0,2,,,12,non,non,non,non,non,,non,2025-11-17,,,
+frontend-main/src/components/auth-guard.tsx,non,dette,0,0,0,0.0,0,0,20,0.0,2,,,12,non,non,non,non,non,,non,2026-03-23,,,
+backend-main/src/controllers/TaskHistory.controller.ts,non,dette,0,0,0,0.0,0,0,39,0.0,2,,,12,non,non,non,non,non,,non,2025-12-03,,,
+frontend-main/src/types/dashboard.types.ts,non,dette,0,0,0,0.0,0,0,87,0.0,2,,,12,non,non,non,non,non,,non,2026-03-29,,,
+frontend-main/src/components/sprints/sprint-list.tsx,non,dette,0,0,0,0.0,0,0,0,0.0,2,,,12,non,non,non,non,non,,non,,,,
+backend-main/src/schemas/project.schema.ts,non,dette,0,0,0,0.0,12,1,33,0.7,2,,23,12,non,non,non,non,non,,non,2025-11-29,,,
+backend-main/src/services/task.ts,non,dette,0,0,0,0.0,0,0,0,0.0,2,,,12,non,non,non,non,non,,non,2025-11-17,,,
+backend-main/src/swagger/modules/report.swagger.ts,non,dette,0,0,0,0.0,61,3,199,3.4,2,,11,12,non,non,non,non,non,,non,2025-12-03,,,
+frontend-main/src/components/ui/label.tsx,non,dette,0,0,0,0.0,0,0,19,0.0,2,,,12,non,non,non,non,non,,non,2026-03-23,,,
+frontend-main/src/schemas/project.schema.ts,non,dette,0,0,0,0.0,12,1,26,0.7,2,,23,12,non,non,non,non,non,,non,2026-03-29,,,
+backend-main/src/schemas/dashboard.schema.ts,non,dette,0,0,0,0.0,0,0,9,0.0,2,,,12,non,non,non,non,non,,non,2025-12-04,,,
+backend-main/src/services/sprint.ts,non,dette,0,0,0,0.0,0,0,0,0.0,2,,,12,non,non,non,non,non,,non,2025-11-17,,,
+backend-main/src/middlewares/zodSchemas.js,non,dette,0,0,0,0.0,0,0,0,0.0,2,,,12,non,non,non,non,non,,non,2025-10-31,,,
+frontend-main/src/types/project.types.ts,non,dette,0,0,0,0.0,0,0,55,0.0,2,,,12,non,non,non,non,non,,non,2026-03-23,,,
+backend-main/src/routers/TaskHistory.routes.ts,non,dette,0,0,0,0.0,0,0,24,0.0,2,,,12,non,non,non,non,non,,non,2025-12-03,,,
+frontend-main/src/components/ui/select.tsx,non,dette,0,0,0,0.0,0,0,176,0.0,2,,,12,non,non,non,non,non,,non,2026-03-23,,,
+frontend-main/src/pages/projects/ProjectEdit.tsx,non,dette,0,0,0,0.0,0,0,0,0.0,2,,,12,non,non,non,non,non,,non,2026-03-16,,,
+frontend-main/src/components/userStories/userStory-header.tsx,non,dette,0,0,0,0.0,0,0,0,0.0,2,,,12,non,non,non,non,non,,non,,,,
+backend-main/src/controllers/htmlReportController.ts,non,dette,0,0,0,0.0,0,0,0,0.0,2,,,12,non,non,non,non,non,,non,2025-12-04,,,
+frontend-main/src/main.tsx,non,dette,0,0,0,0.0,0,0,13,0.0,2,,,12,non,non,non,non,non,,non,2026-03-23,,,
+backend-main/src/swagger/modules/sprint.swagger.ts,non,dette,0,0,0,0.0,134,12,231,7.5,2,,4,12,non,oui,oui,non,non,duplication,non,2025-12-04,,,
+backend-main/src/swagger/modules/meeting.swagger.ts,non,dette,0,0,0,0.0,158,12,285,8.8,1,,3,13,non,oui,oui,non,non,duplication,non,2025-12-06,,,
+frontend-main/src/services/meeting.service.ts,non,dette,0,0,0,0.0,0,0,38,0.0,1,,,13,non,non,non,non,non,,non,2026-03-22,,,
+backend-main/src/models/refreshToken.js,non,dette,0,0,0,0.0,0,0,0,0.0,1,,,13,non,non,non,non,non,,non,2025-10-31,,,
+frontend-main/src/components/reports/report-details-dialog.tsx,non,dette,0,0,0,0.0,0,0,0,0.0,1,,,13,non,non,non,non,non,,non,,,,
+backend-main/src/services/validation.ts,non,dette,0,0,0,0.0,0,0,0,0.0,1,,,13,non,non,non,non,non,,non,2025-11-17,,,
+frontend-main/src/schemas/userStory.schema.ts,non,dette,0,0,0,0.0,15,1,15,0.8,1,,22,13,non,non,non,non,non,,non,2026-02-28,,,
+frontend-main/src/schemas/report.schema.ts,non,dette,0,0,0,0.0,0,0,5,0.0,1,,,13,non,non,non,non,non,,non,2026-02-28,,,
+frontend-main/src/components/reports/report-actions.tsx,non,dette,0,0,0,0.0,0,0,0,0.0,1,,,13,non,non,non,non,non,,non,,,,
+backend-main/src/models/userStory.ts,non,dette,0,0,0,0.0,0,0,11,0.0,1,,,13,non,non,non,non,non,,non,2025-11-02,,,
+backend-main/src/middlewares/validation.middleware.ts,non,dette,0,0,0,0.0,0,0,17,0.0,1,,,13,non,non,non,non,non,,non,2025-11-17,,,
+backend-main/src/models/task.ts,non,dette,0,0,0,0.0,0,0,18,0.0,1,,,13,non,non,non,non,non,,non,2025-11-02,,,
+backend-main/src/models/user.js,non,dette,0,0,0,0.0,0,0,0,0.0,1,,,13,non,non,non,non,non,,non,2025-10-31,,,
+backend-main/src/routers/projectRoutes.ts,non,dette,0,0,0,0.0,0,0,0,0.0,1,,,13,non,non,non,non,non,,non,2025-11-17,,,
+frontend-main/src/components/reports/report-form.tsx,non,dette,0,0,0,0.0,0,0,0,0.0,1,,,13,non,non,non,non,non,,non,,,,
+frontend-main/src/App.css,non,dette,0,0,0,0.0,0,0,37,0.0,1,,,13,non,non,non,non,non,,non,2026-02-28,,,
+frontend-main/src/pages/report/ReportsPage.tsx,non,dette,0,0,0,0.0,0,0,0,0.0,1,,,13,non,non,non,non,non,,non,,,,
+backend-main/src/middlewares/auth.ts,non,dette,0,0,0,0.0,0,0,0,0.0,1,,,13,non,non,non,non,non,,non,2025-11-17,,,
+frontend-main/src/components/reports/report-empty-state.tsx,non,dette,0,0,0,0.0,0,0,0,0.0,1,,,13,non,non,non,non,non,,non,,,,
+backend-main/src/controllers/projectControllers.ts,non,dette,0,0,0,0.0,0,0,0,0.0,1,,,13,non,non,non,non,non,,non,2025-11-17,,,
+backend-main/src/services/htmlReportService.ts,non,dette,0,0,0,0.0,0,0,0,0.0,1,,,13,non,non,non,non,non,,non,2025-12-03,,,
+frontend-main/src/types/meeting.types.ts,non,dette,0,0,0,0.0,0,0,36,0.0,1,,,13,non,non,non,non,non,,non,2026-03-22,,,
+backend-main/src/schemas/validation.schema.ts,non,dette,0,0,0,0.0,0,0,9,0.0,1,,,13,non,non,non,non,non,,non,2025-11-17,,,
+frontend-main/src/lib/utils.ts,non,dette,0,0,0,0.0,0,0,5,0.0,1,,,13,non,non,non,non,non,,non,2026-02-28,,,
+frontend-main/src/components/reports/report-edit-dialog.tsx,non,dette,0,0,0,0.0,0,0,0,0.0,1,,,13,non,non,non,non,non,,non,,,,
+frontend-main/src/types/validation.types.ts,non,dette,0,0,0,0.0,0,0,22,0.0,1,,,13,non,non,non,non,non,,non,2026-03-23,,,
+frontend-main/src/components/ui/skeleton.tsx,non,dette,0,0,0,0.0,0,0,11,0.0,1,,,13,non,non,non,non,non,,non,2026-03-15,,,
+backend-main/src/models/taskHistory.ts,non,dette,0,0,0,0.0,0,0,21,0.0,1,,,13,non,non,non,non,non,,non,2025-11-02,,,
+backend-main/src/services/user.ts,non,dette,0,0,0,0.0,0,0,0,0.0,1,,,13,non,non,non,non,non,,non,2025-11-17,,,
+backend-main/src/server.js,non,dette,0,0,0,0.0,0,0,0,0.0,1,,,13,non,non,non,non,non,,non,2025-10-31,,,
+backend-main/src/middlewares/validation.ts,non,dette,0,0,0,0.0,0,0,0,0.0,1,,,13,non,non,non,non,non,,non,2025-11-17,,,
+backend-main/src/util/httpError.ts,non,dette,0,0,0,0.0,0,0,14,0.0,1,,,13,non,non,non,non,non,,non,2025-10-31,,,
+backend-main/src/swagger/modules/dashboard.swagger.ts,non,dette,0,0,0,0.0,183,18,510,10.2,1,,1,13,non,oui,oui,non,non,duplication,non,2025-12-04,,,
+backend-main/src/models/sprint.ts,non,dette,0,0,0,0.0,0,0,22,0.0,1,,,13,non,non,non,non,non,,non,2025-11-02,,,
+frontend-main/src/schemas/validation.schema.ts,non,dette,0,0,0,0.0,0,0,9,0.0,1,,,13,non,non,non,non,non,,non,2026-02-28,,,
+backend-main/src/models/refreshToken.ts,non,dette,0,0,0,0.0,0,0,23,0.0,1,,,13,non,non,non,non,non,,non,2025-10-31,,,
+frontend-main/src/components/reports/report-card.tsx,non,dette,0,0,0,0.0,0,0,0,0.0,1,,,13,non,non,non,non,non,,non,,,,
+backend-main/src/middlewares/roleGuard.ts,non,dette,0,0,0,0.0,0,0,0,0.0,1,,,13,non,non,non,non,non,,non,2025-11-17,,,
+backend-main/src/middlewares/roleGuard.middleware.ts,non,dette,0,0,0,0.0,0,0,15,0.0,1,,,13,non,non,non,non,non,,non,2025-11-17,,,
+backend-main/src/util/helpers/dashboard.helper.ts,non,dette,0,0,0,0.0,0,0,12,0.0,1,,,13,non,non,non,non,non,,non,2025-12-04,,,
+backend-main/src/routers/project.routes.ts,non,dette,0,0,0,0.0,0,0,36,0.0,1,,,13,non,non,non,non,non,,non,2025-11-17,,,
+frontend-main/src/lib/download.ts,non,dette,3,5,6,0.4,0,0,22,0.0,0,21,,,non,non,non,non,non,,non,2026-03-27,MINOR=2; MAJOR=1,Syntaxe JavaScript datée(3),S7764(2); S7762(1)
