@@ -96,6 +96,26 @@ async function exportReports() {
   const { component } = await api(`/api/measures/component?component=${PROJECT}&metricKeys=${wanted.join(',')}`, { auth });
   const m = Object.fromEntries(component.measures.map((x) => [x.metric, x.value]));
 
+  // Mesures par fichier et paires de blocs dupliqués : elles servent aux points chauds de la
+  // phase Analyze (fichiers mal notés croisés avec les fichiers souvent modifiés).
+  const fileMetrics = ['ncloc', 'duplicated_blocks', 'duplicated_lines', 'complexity', 'cognitive_complexity',
+    'bugs', 'code_smells', 'vulnerabilities'].filter((k) => available.has(k));
+  const files = await paginate(`/api/measures/component_tree?component=${PROJECT}&qualifiers=FIL&metricKeys=${fileMetrics.join(',')}`, 'components', auth);
+  // Un même groupe est renvoyé une fois par fichier concerné : on ne garde que les groupes distincts.
+  const duplications = [], seenGroups = new Set();
+  for (const f of files) {
+    const blocks = Number(f.measures.find((x) => x.metric === 'duplicated_blocks')?.value ?? 0);
+    if (!blocks) continue;
+    const d = await api(`/api/duplications/show?key=${encodeURIComponent(f.key)}`, { auth });
+    for (const g of d.duplications) {
+      const group = g.blocks.map((b) => ({ fichier: d.files[b._ref].key.split(':').pop(), debut: b.from, lignes: b.size }));
+      const key = group.map((b) => `${b.fichier}:${b.debut}:${b.lignes}`).sort().join('|');
+      if (seenGroups.has(key)) continue;
+      seenGroups.add(key);
+      duplications.push(group);
+    }
+  }
+
   const issues = await paginate(`/api/issues/search?componentKeys=${PROJECT}&issueStatuses=OPEN,CONFIRMED`, 'issues', auth);
   const hotspots = await paginate(`/api/hotspots/search?projectKey=${PROJECT}`, 'hotspots', auth);
 
@@ -230,6 +250,12 @@ async function exportReports() {
     .map((r) => [r.rule, [...r.qualities].join('|'), r.severity, r.count, r.files.size,
       r.cwe.map((n) => 'CWE-' + n).join('|'), [...r.iso, ...(r.isoCorr ?? [])].join('|'), `"${r.message.replaceAll('"', "'")}"`].join(','));
   w('regles.csv', ['regle,qualite_sonarqube,severite,occurrences,fichiers,cwe,iso5055,exemple_message', ...rows].join('\n') + '\n');
+  const fileRows = files.map((f) => {
+    const v = Object.fromEntries(f.measures.map((x) => [x.metric, x.value]));
+    return [f.key.split(':').pop(), ...fileMetrics.map((k) => v[k] ?? 0)].join(',');
+  }).sort();
+  w('fichiers.csv', [['fichier', ...fileMetrics].join(','), ...fileRows].join('\n') + '\n');
+  w('duplications.json', duplications);
 
   console.log(JSON.stringify(synthese.contrat, null, 2));
   console.log(`Rapports écrits dans docs/mesures/${process.env.OUT}/iso5055/`);
