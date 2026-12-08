@@ -42,6 +42,19 @@ function run(command, args, cwd, env = process.env) {
   return spawnSync(command, args, { cwd, env, encoding: "utf8" })
 }
 
+// Version asynchrone : pendant l'initialisation, la boucle d'événements doit rester libre pour
+// lire la sortie de mongod, sinon mongod se bloque en écriture (constaté sous Linux).
+function runAsync(command, args, cwd, env) {
+  return new Promise((done, fail) => {
+    const child = spawn(command, args, { cwd, env })
+    let stdout = "", stderr = ""
+    child.stdout.on("data", chunk => { stdout += chunk })
+    child.stderr.on("data", chunk => { stderr += chunk })
+    child.on("error", fail)
+    child.on("close", status => done({ status, stdout, stderr }))
+  })
+}
+
 function loggedCommand(command, args, cwd, file, env) {
   const result = run(command, args, cwd, env)
   const log = result.stdout + result.stderr
@@ -231,7 +244,7 @@ try {
   const env = { ...process.env, NODE_ENV: "development", PORT: "3000",
     MONGODB_URI: mongo.getUri("pfe_baseline"), JWT_SECRET: randomBytes(32).toString("hex"),
     TS_NODE_COMPILER_OPTIONS: JSON.stringify({ module: "CommonJS" }) }
-  const seed = run(process.execPath, ["-r", "ts-node/register", "src/util/seed.ts"], backend, env)
+  const seed = await runAsync(process.execPath, ["-r", "ts-node/register", "src/util/seed.ts"], backend, env)
   if (seed.status !== 0 || !seed.stdout.includes("Database seeded successfully")) {
     throw new Error(`Initialisation de MongoDB impossible.\n${seed.stdout}${seed.stderr}`)
   }

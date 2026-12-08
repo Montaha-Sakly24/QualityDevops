@@ -1,0 +1,106 @@
+# Exécute les mesures de la phase Measure dans GitHub Actions, avec les mêmes services
+# Docker Compose qu'en local (infra/mesure/compose.yaml).
+#
+# Déclenchement :
+#   - à la main (onglet Actions, « Run workflow »), en choisissant le tag mesuré ;
+#   - automatiquement quand le tag v1-final est poussé (re-mesure de la phase Control).
+# Les rapports sont joints au run comme artefacts ; ils ne sont pas recommités.
+#
+# DORA lit l'historique des deux dépôts d'origine, qui sont privés : le secret DORA_TOKEN
+# (jeton GitHub en lecture seule sur ces deux dépôts) doit être défini dans
+# Settings > Secrets and variables > Actions.
+
+name: Mesures
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Tag mesuré
+        default: v0-baseline
+        required: true
+      out:
+        description: Dossier de sortie dans docs/mesures/
+        default: v0
+        required: true
+  push:
+    tags:
+      - v1-final
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mesures-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  REF: ${{ github.event_name == 'push' && github.ref_name || inputs.ref }}
+  OUT: ${{ github.event_name == 'push' && 'v1' || inputs.out }}
+  COMPOSE: docker compose -f infra/mesure/compose.yaml
+
+jobs:
+  iso5055:
+    name: ISO 5055 (SonarQube, npm audit, Gitleaks)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Récupérer le dépôt avec tags et historique
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Lancer le service analyse
+        run: $COMPOSE run --rm analyse
+      - name: Arrêter SonarQube
+        if: always()
+        run: $COMPOSE down -v
+      - name: Joindre les rapports ISO 5055
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iso5055-${{ env.OUT }}
+          path: docs/mesures/${{ env.OUT }}/iso5055/
+          if-no-files-found: error
+
+  objet-web:
+    name: Orienté objet, web et M14 (TypeScript, Lighthouse, axe-core, Playwright)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Récupérer le dépôt avec tags et historique
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Lancer le service web
+        run: $COMPOSE run --rm --build web
+      - name: Joindre les rapports objet et web
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: objet-web-${{ env.OUT }}
+          path: |
+            docs/mesures/${{ env.OUT }}/objet/
+            docs/mesures/${{ env.OUT }}/web/
+          if-no-files-found: error
+
+  # Les DORA v0 portent sur l'historique d'origine ; en v1 ils seront lus dans ce pipeline,
+  # d'où l'exécution à la main seulement.
+  dora:
+    name: Indicateurs DORA
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Lancer le service dora
+        env:
+          GIT_TOKEN: ${{ secrets.DORA_TOKEN }}
+        run: $COMPOSE run --rm --build dora
+      - name: Joindre les rapports DORA
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dora-${{ env.OUT }}
+          path: docs/mesures/${{ env.OUT }}/dora/
+          if-no-files-found: error
