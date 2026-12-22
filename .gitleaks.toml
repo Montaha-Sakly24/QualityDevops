@@ -8,9 +8,14 @@ useDefault = true
 # UUID (« "key": "5e7f2854-..." »), que la règle generic-api-key prend pour une clé d'API.
 # L'exception exige les deux conditions à la fois : ces deux fichiers ET une valeur au format UUID.
 # Tout autre secret, y compris dans ces fichiers, reste signalé.
-[[allowlists]]
+#
+# L'exception est rattachée à la règle, et non écrite en [[allowlists]] global : avec Gitleaks 8.28.0,
+# « targetRules » y est ignoré quand useDefault est actif, et sans lui les deux fichiers sont sautés en entier.
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
 description = "Identifiants de constats dans les rapports SonarQube archivés"
-targetRules = ["generic-api-key"]
 condition = "AND"
 paths = ['''docs/mesures/[^/]+/iso5055/sonarqube-(issues|hotspots)\.json$''']
 regexes = ['''^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$''']
