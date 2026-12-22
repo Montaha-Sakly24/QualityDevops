@@ -106,3 +106,19 @@ Claude a aidé à écrire `scripts/analyse/pareto.py`, à ajouter l'export par f
   - les métriques et les motifs sans action ont une décision écrite ;
   - M2 et M17 suivent une règle de transition (contrat, version 1.5).
 - **Point critique** — M7 et M12 n’ont pas pu être mesurées en v0 : le plan le dit explicitement, sans valeur estimée.
+
+## Phase 4 - Improve
+
+### 12. Tests automatisés du backend (Wiem Assadi)
+
+- **Outil** : Claude Opus 5.6 (application Claude Desktop, onglet Code), utilisé comme guide technique, étape par étape.
+- **Cadre fixé par Wiem** : suivre l'action « tests automatisés » du tableau 4.4 et les seuils du contrat, ne pas ajouter de fonctionnalité, travailler sur une branche dédiée, expliquer chaque modification et attendre une validation avant chaque étape.
+- **Tâche confiée** : proposer un plan, puis écrire une première version de la configuration Jest, des 7 tests unitaires, des 3 tests d'intégration et de la mesure de couverture dans la CI.
+- **Décidé par Wiem** : l'ordre des actions d'Improve, le plan des tests, puis le passage aux tests d'intégration.
+- **Gardé** : des tests ciblés sur les points chauds (tableau de bord, réunions) et une vraie base MongoDB temporaire. Le code de `src/` n'est pas modifié.
+- **Rejeté** : la version 10 de `mongodb-memory-server`, proposée d'abord par l'IA. `npm audit` y a montré 3 paquets _critical_, ce qui aurait fait échouer M2. La version 12.1.0 la remplace : 0 paquet _high_ ou _critical_.
+- **Corrigé, mesure de couverture** : la première configuration affichait 41,6 %, car elle oubliait les fichiers jamais testés (291 lignes comptées au lieu de 1 606). La valeur réelle était de 7,5 % avec les tests unitaires seuls, puis de 42,3 % avec les tests d'intégration.
+- **Corrigé, tests d'intégration** : l'IA les avait livrés sans avoir pu les exécuter. Ils ont échoué dans la CI ; Wiem a relevé l'échec et demandé la correction. Les 10 tests passent depuis.
+- **Contrôles** : tests rejoués sous Linux avec la version de Node de la CI ; code cassé volontairement dans une copie du projet, où les 7 tests unitaires ont bien échoué.
+- **Relecture par l'équipe** : dans la PR #18, avant toute fusion.
+- **Leçon retenue** : une proposition de l'IA n'est acceptée qu'après exécution et vérification.
