@@ -1,3 +1,4 @@
+import os from "os"
 import jwt from "jsonwebtoken"
 import mongoose, { Types } from "mongoose"
 import { MongoMemoryServer } from "mongodb-memory-server-core"
@@ -9,7 +10,9 @@ let server: MongoMemoryServer | undefined
 // Démarre une base MongoDB temporaire, de la même version que le service de mesure (web.mjs).
 export async function startDatabase() {
   server = await MongoMemoryServer.create({ binary: { version: "7.0.28" } })
-  await mongoose.connect(server.getUri())
+  // Le pilote MongoDB charge « os » par un import() dynamique, que Jest refuse : la connexion
+  // échouait avec « Missing required sub-document 'driver' ». On lui fournit donc le module.
+  await mongoose.connect(server.getUri(), { runtimeAdapters: { os } })
 }
 
 export async function clearDatabase() {
