@@ -1,6 +1,6 @@
 {
   "transition": {
-    "M2_bloquant": false,
+    "M2_bloquant": true,
     "M17_bloquant": false,
     "raison": "Contrat 1.5, § 1 bis : M2 et M17 sont affichés sans bloquer jusqu'à la fusion de leur correction. Passer à true dès que la mesure atteint 0 sur develop, au plus tard avant v1-final."
   },
