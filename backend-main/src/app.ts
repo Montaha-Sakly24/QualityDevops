@@ -30,6 +30,7 @@ import { dashboardSwagger } from "./swagger/modules/dashboard.swagger"
 import { meetingSwagger } from "./swagger/modules/meeting.swagger"
 
 const app = express()
+app.disable("x-powered-by")
 
 swaggerManager.registerModule("Projects", projectsSwagger)
 swaggerManager.registerModule("Validations", validationSwagger)

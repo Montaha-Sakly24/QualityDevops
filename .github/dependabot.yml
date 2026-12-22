@@ -1,0 +1,30 @@
+# Mises à jour automatiques des dépendances (M2, plan d'action).
+# GitHub lit ce fichier sur la branche par défaut (main) ; les PR visent develop,
+# passent par la CI et sont relues comme les autres.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories:
+      - /backend-main
+      - /frontend-main
+    target-branch: develop
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: chore
+      include: scope
+    # Une seule PR pour les mises à jour mineures ; une PR par version majeure, à tester à part.
+    groups:
+      mineures:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: ci
+      include: scope
