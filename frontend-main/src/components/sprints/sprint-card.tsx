@@ -96,7 +96,7 @@ export function SprintCard({
                 </SelectValue>
               </SelectTrigger>
               <SelectContent>
-                {Object.entries(SprintStatus).map(([key, value]) => (
+                {Object.values(SprintStatus).map((value) => (
                   <SelectItem key={value} value={value} className={statusStyles[value].item}>
                     {statusStyles[value].label}
                   </SelectItem>
