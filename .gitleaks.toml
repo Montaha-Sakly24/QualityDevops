@@ -1,0 +1,16 @@
+# Configuration de Gitleaks (M3), lue automatiquement par le service de mesure et par la CI.
+# Les règles par défaut restent toutes actives.
+
+[extend]
+useDefault = true
+
+# Faux positif documenté : les rapports SonarQube archivés donnent à chaque constat un identifiant
+# UUID (« "key": "5e7f2854-..." »), que la règle generic-api-key prend pour une clé d'API.
+# L'exception exige les deux conditions à la fois : ces deux fichiers ET une valeur au format UUID.
+# Tout autre secret, y compris dans ces fichiers, reste signalé.
+[[allowlists]]
+description = "Identifiants de constats dans les rapports SonarQube archivés"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''docs/mesures/[^/]+/iso5055/sonarqube-(issues|hotspots)\.json$''']
+regexes = ['''^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$''']
