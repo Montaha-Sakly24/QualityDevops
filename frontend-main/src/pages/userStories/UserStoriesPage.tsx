@@ -145,7 +145,6 @@ export default function UserStoriesPage() {
         {/* LIST */}
         {userStories?.length === 0 ? (
           <UserStoryEmptyState
-            isStudent={isStudent} 
             onCreate={() => setIsCreateDialogOpen(true)}
           />
         ) : (

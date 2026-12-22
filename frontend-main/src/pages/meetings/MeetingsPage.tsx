@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useNavigate, useSearchParams } from "react-router-dom"
-import { AlertCircle, ArrowLeft, Loader2, LogOut } from "lucide-react"
+import { AlertCircle, Loader2 } from "lucide-react"
 
 import authService from "@/services/auth.service"
 import meetingService from "@/services/meeting.service"
@@ -14,7 +14,6 @@ import { UserRole } from "@/types/enums"
 import type { Meeting } from "@/types/meeting.types"
 import type { TscheduleMeetingSchema, TupdateMeetingSchema } from "@/schemas/meeting.schema"
 
-import { Button } from "@/components/ui/button"
 import {
   Dialog,
   DialogContent,
@@ -39,7 +38,6 @@ import { MeetingForm } from "@/components/meetings/meeting-form"
 import { MeetingDetailsDialog } from "@/components/meetings/meeting-details-dialog"
 import { RefModel } from "@/types/enums"
 import { AppLayout } from "@/components/layout/app-layout"
-import { extractErrorMessage } from "@/lib/error"
 
 export default function MeetingsPage() {
   const navigate = useNavigate()
