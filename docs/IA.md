@@ -94,8 +94,15 @@ Claude a aidé à écrire `scripts/analyse/pareto.py`, à ajouter l'export par f
 
 ### 11. Plan d’action
 
-- **Outil** — ChatGPT / Codex.
+- **Outil** — ChatGPT / Codex pour la première version, Claude pour les corrections.
 - **Tâche** — Aider l’équipe à structurer le plan d’action, à l’intégrer au §4.4 dans Overleaf, à vérifier les références officielles et la compilation, puis à préparer sa version Markdown dans [le dépôt](analyse/plan-action.md).
 - **Gardé** — Les constats mesurés en v0, leur lien avec les causes observées et les cibles du contrat qualité.
 - **Modifié après lecture de l’énoncé** — La première proposition couvrait les défauts prioritaires. Le tableau final a été complété avec les six colonnes et les sept chantiers d’Improve exigés. La version du dépôt précise la différence entre un premier déploiement réussi et la cible de fréquence du contrat.
-- **Après relecture de Montaha** — La répartition initiale est validée. Le plan précise les chantiers Tâches et Rapports HTML et fixe la cible de duplication à 7,0 %. Le paragraphe de références techniques a été retiré du §4.4.
+- **Après la première relecture de Montaha** — La répartition initiale est validée. Le plan précise les chantiers Tâches et Rapports HTML et fixe la cible de duplication à 7,0 %. Le paragraphe de références techniques a été retiré du §4.4.
+- **Corrigé ensuite (décembre 2026)** — Nous avons comparé le plan à l’énoncé (§ 3.4) et relevé les écarts. Claude a aidé à les corriger, dans le §4.4 et dans le dépôt ; l’équipe a décidé des changements :
+  - chaque métrique témoin vient de la phase Measure, chaque cause est reliée à l’Ishikawa et chaque cible porte sur sa métrique ;
+  - les responsables sont rééquilibrés (4/4/5) ;
+  - « livraison » et « mise en service » sont définies ;
+  - les métriques et les motifs sans action ont une décision écrite ;
+  - M2 et M17 suivent une règle de transition (contrat, version 1.5).
+- **Point critique** — M7 et M12 n’ont pas pu être mesurées en v0 : le plan le dit explicitement, sans valeur estimée.

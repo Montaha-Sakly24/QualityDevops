@@ -7,7 +7,7 @@
 
 | | |
 |---|---|
-| **Version du contrat** | 1.4, cibles DORA v1 renforcées, mesure conteneurisée, doublons retirés |
+| **Version du contrat** | 1.5, règle de transition pour M2 et M17 |
 | **Normes** | ISO/IEC 25010:2023 (qualité du produit) · modèle de qualité à l'utilisation de l'ISO/IEC 25010:2011, équivalent ISO/IEC 25019:2023 · ISO/IEC 5055 (qualité du code source) |
 | **Références de mesure** | Tag `v0-baseline` (état zéro), tag `v1-final` (état final) |
 | **Détail** | Rapport, chapitre Define ; justification des seuils en section 1 bis ci-dessous |
@@ -29,7 +29,7 @@ Pour chaque mesure, la colonne « Bloquant » indique si un dépassement du seui
 | ID | Sous-caractéristique | Mesure | Outil | Seuil | Bloquant | Cible v1 |
 |---|---|---|---|---|---|---|
 | M1 | Confidentialité | Vulnérabilités dans le code / note de sécurité | SonarQube | 0 vulnérabilité (note A) sur tout le code | ✅ | 0 vulnérabilité (note A) |
-| M2 | Confidentialité | Dépendances vulnérables de niveau *high* ou *critical* | `npm audit --audit-level=high` | 0 | ✅ | 0 |
+| M2 | Confidentialité | Dépendances vulnérables de niveau *high* ou *critical* | `npm audit --audit-level=high` | 0 | ✅ après correction (transition, § 1 bis) | 0 |
 | M3 | Confidentialité | Secrets présents dans le dépôt et dans l'historique | Gitleaks | 0 | ✅ | 0 |
 | M4 | Confidentialité | Routes protégées qui renvoient 401 ou 403 sans jeton valide ou sans le bon rôle | Jest + Supertest | 100 % | ✅ (via les tests) | 100 % |
 | M5 | Intégrité | *Security hotspots* revus | SonarQube | 100 % des hotspots revus sur le nouveau code | ✅ | 100 % sur tout le code |
@@ -54,7 +54,7 @@ Pour chaque mesure, la colonne « Bloquant » indique si un dépassement du seui
 | M14 | Opérabilité | Nombre de clics pour atteindre le sprint en cours (S1) et pour planifier une réunion (S3) | Playwright | — | ❌ | ≤ 3 |
 | M15 | Protection contre les erreurs de l'utilisateur | Formulaires principaux qui bloquent une saisie invalide et affichent un message | Vitest + Testing Library | 100 % des formulaires testés | ✅ (via les tests) | 100 % |
 | M16 | Inclusivité | Score d'accessibilité Lighthouse (moyenne sur 6 écrans : `/login`, `/projects`, `/sprints`, `/user-stories`, `/tasks`, `/meetings`) | Lighthouse CI | ≥ 80 | ✅ | ≥ 90 |
-| M17 | Inclusivité | Violations d'accessibilité de niveau *critical* | axe-core | 0 | ✅ | 0 *critical*, 0 *serious* |
+| M17 | Inclusivité | Violations d'accessibilité de niveau *critical* | axe-core | 0 | ✅ après correction (transition, § 1 bis) | 0 *critical*, 0 *serious* |
 | M18 | Inclusivité | Boutons et liens qui ont un nom accessible | axe-core | — | ❌ | 100 % |
 
 ## 1 bis. Justification des seuils
@@ -72,6 +72,8 @@ Le Quality Gate applique ces seuils, et non les valeurs proposées par défaut p
 | — | M12, M14, M18 | Mesures ponctuelles hors pipeline : une cible v1, pas de blocage. |
 
 **Nouveau code ou tout le code.** Le « nouveau code » est compté à partir du tag `v0-baseline`. M1 porte sur tout le code, car la v0 compte déjà 0 vulnérabilité : le seuil peut être tenu dès le premier pipeline. M5 et M8 portent sur le nouveau code : la v0 compte 3 *hotspots* non revus et 9 bugs, et un seuil sur tout le code bloquerait chaque PR, même une PR qui n'ajoute que des tests, tant que ces défauts ne sont pas corrigés. Leur correction sur tout le code reste la cible v1.
+
+**Transition pour M2 et M17.** Ces deux mesures portent sur toute l'application, et la v0 dépasse déjà leur seuil : 36 paquets *high* ou *critical* pour M2, 11 occurrences *critical* pour M17. Un blocage immédiat arrêterait toutes les PR, même celles qui n'en corrigent qu'une partie. Chaque mesure est donc d'abord exécutée et affichée dans la CI sans bloquer. Elle devient bloquante dès que sa correction est fusionnée, c'est-à-dire dès qu'elle atteint 0 sur `develop`, et au plus tard avant le tag `v1-final`. Les seuils (0) et les cibles v1 ne changent pas. M3 n'est pas concerné : la v0 compte 0 secret, il bloque dès le premier pipeline.
 
 **Mode de SonarQube.** M1 et M8 sont lus dans le mode standard de SonarQube (types *Bug* et *Vulnerability*, notes de A à E). En mode standard, la note A exige 0 bug de toute sévérité ; un bug mineur donne B, un bug majeur C. Le mode MQR, qui compte une violation par qualité logicielle touchée, est cité en complément seulement ; v0 et v1 utilisent le même mode.
 
@@ -125,6 +127,8 @@ Deux précautions de lecture. D'abord, la fréquence v0 n'est pas une référenc
 | Web | M16 Lighthouse accessibilité, M17 axe-core | ≥ 80, 0 *critical* |
 | Déploiement staging | M13 healthcheck, M7 ZAP | 200, 0 *High* |
 
+M2 et M17 sont affichés sans bloquer jusqu'à la fusion de leur correction, puis bloquants (règle de transition, § 1 bis).
+
 Trois contrôles de sécurité sont bloquants (`npm audit`, Gitleaks, OWASP ZAP), un de plus que les deux contrôles DevSecOps exigés.
 
 ## 5. Definition of Done
@@ -151,3 +155,4 @@ Ce tableau résume les versions. La justification de chaque changement de seuil 
 | 1.2 | 07/12/2026 | Section 3 bis : cibles v1 des quatre indicateurs DORA | Mesure v0 : 0 mise en service, 12,6 h de délai médian, 7,1 % de livraisons problématiques, 23,2 h de rétablissement. La soutenance n'est pas comptée comme déploiement (démonstration locale) ; la cible de fréquence mesure la mise en place du staging |
 | 1.3 | 07/12/2026 | Cibles v1 DORA validées : fréquence ≥ 2 déploiements staging/semaine, délai via fusion ≤ 24 h, taux ≤ 7 % + 0 correctif de build, rétablissement médian ≤ 24 h + max ≤ 48 h | Relecture demandée de la proposition v1 `12 h / 5 % / 8 h` : seuils plus ambitieux, mais non soutenus par la v0 ni nécessaires pour fixer une cible v1 ; proposition retenue plus simple. Ajout `docker compose run dora`, retrait des doublons repo `mesure-dora.tex` et `dora.md`, raccourcissement `docs/IA.md`. Références corrigées vers `docs/mesures/v0/dora/`. Choix justifié en message de commit.
 | 1.4 | 07/12/2026 | Cibles DORA v1 renforcées : délai via fusion ≤ 12 h, taux ≤ 5 % + 0 correctif de build + 0 régression de build, rétablissement médiane ≤ 12 h + maximum ≤ 24 h ; fréquence inchangée | Choix retenu après relecture : compromis plus strict que la v0 sans retenir `12 h / 5 % / 8 h` comme version finale ; `8 h` préciser si médiane ou maximum ; retenu ici `12 h / 5 % / médiane 12 h + maximum 24 h`. Conteneurisation DORA complétée : clonage automatique, provenance, `OUT`, nom `dora-v1`.
+| 1.5 | 22/12/2026 | M2 et M17 : affichés sans bloquer jusqu'à la fusion de leur correction, puis bloquants ; seuils et cibles v1 inchangés | v0 = 36 paquets et 11 occurrences : un blocage immédiat arrêterait toutes les PR |
