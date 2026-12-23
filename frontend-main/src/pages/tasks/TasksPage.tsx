@@ -6,6 +6,7 @@ import {
   Loader2,
   Target,
   Calendar,
+  Check,
   Clock,
   Plus,
 } from "lucide-react"
@@ -34,7 +35,6 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 
 import taskService from "@/services/task.service"
 import userStoryService from "@/services/userStory.service"
-import projectService from "@/services/project.service"
 import validationService from "@/services/validation.service"
 
 import { TaskForm } from "@/components/tasks/task-form"
@@ -54,13 +54,12 @@ export default function TasksPage() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const usIdFromUrl = searchParams.get("userStoryId")
-  const [activeFilter, setActiveFilter] = useState<string>("ALL")
+  const [activeFilter, setActiveFilter] = useState<TaskStatus | "ALL">("ALL")
   const [isUSDetailsOpen, setIsUSDetailsOpen] = useState(false)
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false)
   const [editingTask, setEditingTask] = useState<Task | null>(null)
   const [deletingTask, setDeletingTask] = useState<Task | null>(null)
   const [updatingStatusId, setUpdatingStatusId] = useState<string | null>(null)
-  const [customError, setCustomError] = useState<string | null>(null)
   const [viewingTask, setViewingTask] = useState<Task | null>(null)
   const [openInWorkflowMode, setOpenInWorkflowMode] = useState(false)
 
@@ -84,7 +83,6 @@ export default function TasksPage() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["tasks", usIdFromUrl] })
       setIsCreateDialogOpen(false)
-      setCustomError(null)
       toast.success("Task created successfully")
     },
   })
@@ -95,13 +93,7 @@ export default function TasksPage() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["tasks", usIdFromUrl] })
       setEditingTask(null)
-      setCustomError(null)
       toast.success("Task updated successfully")
-    },
-    onError: () => {
-      toast.error("Update failed", {
-        description: "An error occurred while saving changes.",
-      })
     },
   })
 
@@ -121,38 +113,11 @@ export default function TasksPage() {
     },
   })
 
-  const handleTaskSubmit = async (
-    values: {
-      title: string
-      description?: string
-      userStoryId: string
-      estimatedHours: number | string
-      supervisorEmail: string
-    },
-    taskId?: string,
-  ) => {
-    try {
-      const user = await projectService.getUserByEmail(values.supervisorEmail)
-
-      if (!user || !user._id) {
-        throw new Error("User not found")
-      }
-
-      const payload: CreateTaskDto = {
-        title: values.title,
-        description: values.description || "",
-        userStoryId: values.userStoryId,
-        estimatedHours: Number(values.estimatedHours),
-        assignedId: user._id,
-      }
-
-      if (taskId) {
-        await updateTask.mutateAsync({ id: taskId, data: payload })
-      } else {
-        await createTask.mutateAsync(payload)
-      }
-    } catch (err) {
-      throw err
+  const handleTaskSubmit = async (data: CreateTaskDto, taskId?: string) => {
+    if (taskId) {
+      await updateTask.mutateAsync({ id: taskId, data })
+    } else {
+      await createTask.mutateAsync(data)
     }
   }
 
@@ -230,13 +195,12 @@ export default function TasksPage() {
     </AppLayout>
   );
 }
-  const totalTasks = tasks?.length || 0
-  const todoTasks =
-    tasks?.filter((t) => t.status === TaskStatus.TO_DO).length || 0
-  const doneTasks =
-    tasks?.filter((t) => t.status === TaskStatus.DONE).length || 0
-  const inProgressTasks =
-    tasks?.filter((t) => t.status === TaskStatus.IN_PROGRESS).length || 0
+  const filters = [
+    { value: "ALL", label: "Total", icon: Target, active: "bg-slate-900 border-slate-900", idle: "text-slate-700 border-slate-200 hover:border-slate-400" },
+    { value: TaskStatus.TO_DO, label: "To Do", icon: Clock, active: "bg-blue-700 border-blue-700", idle: "text-blue-700 border-blue-100 hover:border-blue-300" },
+    { value: TaskStatus.IN_PROGRESS, label: "In Progress", icon: Loader2, active: "bg-amber-800 border-amber-800", idle: "text-amber-800 border-amber-100 hover:border-amber-300" },
+    { value: TaskStatus.DONE, label: "Done", icon: Check, active: "bg-green-800 border-green-800", idle: "text-green-800 border-green-100 hover:border-green-300" },
+  ] as const
 
   const filteredByStatus =
     tasks?.filter((task) => {
@@ -279,114 +243,30 @@ export default function TasksPage() {
 
       <div className="mb-8 bg-slate-50/50 p-4 rounded-3xl border border-slate-100">
         <div className="flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 overflow-x-auto no-scrollbar">
-            {/* Carte Total */}
-            <div
-              onClick={() => setActiveFilter("ALL")}
-              className={`flex items-center gap-3 px-4 py-2.5 rounded-2xl min-w-[110px] cursor-pointer transition-all border ${
-                activeFilter === "ALL"
-                  ? "bg-slate-900 text-white border-slate-900 shadow-md"
-                  : "bg-white border-slate-200 text-slate-900 hover:border-slate-400"
-              }`}
-            >
-              <div
-                className={`p-1.5 rounded-lg ${activeFilter === "ALL" ? "bg-slate-700" : "bg-slate-50"}`}
-              >
-                <Target
-                  className={`h-4 w-4 ${activeFilter === "ALL" ? "text-white" : "text-slate-600"}`}
-                />
-              </div>
-              <div>
-                <p
-                  className={`text-[9px] font-bold uppercase leading-none mb-1 ${activeFilter === "ALL" ? "text-slate-300" : "text-slate-500"}`}
+          <div role="group" aria-label="Filter tasks by status" className="flex items-center gap-3 overflow-x-auto no-scrollbar">
+            {filters.map(({ value, label, icon: Icon, active, idle }) => {
+              const selected = activeFilter === value
+              const count = value === "ALL" ? tasks?.length : tasks?.filter(task => task.status === value).length
+              return (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => setActiveFilter(value)}
+                  className={`flex items-center gap-3 px-4 py-2.5 rounded-2xl min-w-[110px] shrink-0 cursor-pointer transition-colors border text-left focus-visible:outline-2 focus-visible:-outline-offset-4 ${
+                    selected ? active + " text-white shadow-md" : idle + " bg-white"
+                  }`}
                 >
-                  Total
-                </p>
-                <p className="text-base font-black leading-none">
-                  {totalTasks}
-                </p>
-              </div>
-            </div>
-
-            {/* Carte To Do  */}
-            <div
-              onClick={() => setActiveFilter("TODO")}
-              className={`flex items-center gap-3 px-4 py-2.5 rounded-2xl min-w-[110px] cursor-pointer transition-all border ${
-                activeFilter === "TODO"
-                  ? "bg-blue-600 text-white border-blue-600 shadow-md"
-                  : "bg-white border-blue-100 text-blue-900 hover:border-blue-300"
-              }`}
-            >
-              <div
-                className={`p-1.5 rounded-lg ${activeFilter === "TODO" ? "bg-blue-500" : "bg-blue-50"}`}
-              >
-                <Clock
-                  className={`h-4 w-4 ${activeFilter === "TODO" ? "text-white" : "text-blue-600"}`}
-                />
-              </div>
-              <div>
-                <p
-                  className={`text-[9px] font-bold uppercase leading-none mb-1 ${activeFilter === "TO_DO" ? "text-blue-100" : "text-blue-600"}`}
-                >
-                  To Do
-                </p>
-                <p className="text-base font-black leading-none">{todoTasks}</p>
-              </div>
-            </div>
-
-            {/* Carte In Progress */}
-            <div
-              onClick={() => setActiveFilter("INPROGRESS")}
-              className={`flex items-center gap-3 px-4 py-2.5 rounded-2xl min-w-[110px] cursor-pointer transition-all border ${
-                activeFilter === "INPROGRESS"
-                  ? "bg-amber-500 text-white border-amber-500 shadow-md"
-                  : "bg-white border-amber-100 text-amber-900 hover:border-amber-300"
-              }`}
-            >
-              <div
-                className={`p-1.5 rounded-lg ${activeFilter === "INPROGRESS" ? "bg-amber-400" : "bg-amber-50"}`}
-              >
-                <Loader2
-                  className={`h-4 w-4 ${activeFilter === "INPROGRESS" ? "text-white" : "text-amber-600"}`}
-                />
-              </div>
-              <div>
-                <p
-                  className={`text-[9px] font-bold uppercase leading-none mb-1 ${activeFilter === "INPROGRESS" ? "text-amber-50" : "text-amber-600"}`}
-                >
-                  In Progress
-                </p>
-                <p className="text-base font-black leading-none">
-                  {inProgressTasks}
-                </p>
-              </div>
-            </div>
-
-            {/* Carte Done */}
-            <div
-              onClick={() => setActiveFilter("DONE")}
-              className={`flex items-center gap-3 px-4 py-2.5 rounded-2xl min-w-[110px] cursor-pointer transition-all border ${
-                activeFilter === "DONE"
-                  ? "bg-green-600 text-white border-green-600 shadow-md"
-                  : "bg-white border-green-100 text-green-900 hover:border-green-300"
-              }`}
-            >
-              <div
-                className={`p-1.5 rounded-lg ${activeFilter === "DONE" ? "bg-green-500" : "bg-green-50"}`}
-              >
-                <Plus
-                  className={`h-4 w-4 rotate-45 ${activeFilter === "DONE" ? "text-white" : "text-green-600"}`}
-                />
-              </div>
-              <div>
-                <p
-                  className={`text-[9px] font-bold uppercase leading-none mb-1 ${activeFilter === "DONE" ? "text-green-100" : "text-green-600"}`}
-                >
-                  Done
-                </p>
-                <p className="text-base font-black leading-none">{doneTasks}</p>
-              </div>
-            </div>
+                  <span className={`p-1.5 rounded-lg ${selected ? "bg-white/10" : "bg-slate-50"}`}>
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span className="block text-xs font-bold uppercase leading-none mb-1">{label}</span>
+                    <span className="block text-base font-black leading-none">{count ?? 0}</span>
+                  </span>
+                </button>
+              )
+            })}
           </div>
 
           {/* Bouton Add New Task */}
@@ -402,13 +282,6 @@ export default function TasksPage() {
         </div>
       </div>
 
-      {customError && (
-        <Alert variant="destructive" className="mb-6">
-          <AlertCircle className="h-4 w-4" />
-          <AlertDescription>{customError}</AlertDescription>
-        </Alert>
-      )}
-
       {isLoadingTasks ? (
         <div className="space-y-4">
           <Skeleton className="h-24 w-full" />
@@ -418,16 +291,16 @@ export default function TasksPage() {
         <div className="grid gap-4 mt-6">
           {tasks?.length === 0 ? (
             <div className="text-center py-12 bg-slate-50 rounded-xl border-2 border-dashed">
-              <p className="text-gray-500 font-medium">
+              <p className="text-gray-600 font-medium">
                 No tasks found for this story.
               </p>
-              <p className="text-sm text-gray-400">
-                Click "Add New Task" to get started.
+              <p className="text-sm text-gray-600">
+                Select "New Task" to get started.
               </p>
             </div>
           ) : filteredTasks?.length === 0 ? (
             <div className="text-center py-12 bg-slate-50/50 rounded-xl border border-dashed border-slate-200">
-              <p className="text-gray-500 font-medium">
+              <p className="text-gray-600 font-medium">
                 No tasks found with status:{" "}
                 <span className="font-bold">{activeFilter}</span>
               </p>

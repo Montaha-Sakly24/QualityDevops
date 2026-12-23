@@ -120,9 +120,27 @@ Claude a aidé à corriger les 8 erreurs ignorées du périmètre de Wiem, 3 bug
 ### 14. CI, sécurité, Docker et déploiement (Montaha SAKLY)
 
 - **Outil** : Claude Opus 5.6.
-- **Tâche** : aide à l'écriture du pipeline (`ci.yml`, `infra/ci/`), à la correction du build et des dépendances (M2), au traitement des 3 *hotspots* (M5), à la route `/health`, aux Dockerfiles et au déploiement (`scripts/deploy.sh`) (PR nº 14 à 17, 19, 20 et 24).
+- **Tâche** : aide à l'écriture du pipeline (`ci.yml`, `infra/ci/`), à la correction du build et des dépendances (M2), au traitement des 3 *hotspots* (M5), à la route `/health`, aux Dockerfiles, au déploiement (`scripts/deploy.sh`) et au test de charge k6 (`scripts/measure/m12-charge.js`) (PR nº 14 à 17, 19, 20 et 24).
 - **Gardé** : les cinq étapes de la CI, les deux étapes de déploiement et les seuils du contrat. M2 est passée de 37 à 0, M5 de 3 à 0.
 - **Erreur de l'IA rattrapée par le pipeline** : le premier passage de la CI signalait 448 faux secrets, des identifiants de nos rapports SonarQube. L'exception Gitleaks proposée n'avait aucun effet : le Quality Gate a refusé la PR une seconde fois.
 - **Rejeté** : la deuxième version de cette exception. Un faux secret ajouté exprès n'était plus détecté, car les deux fichiers étaient ignorés en entier. La version retenue ne vise que ces identifiants.
-- **Vérification** : mêmes réponses de l'API avant et après la mise à jour de Mongoose, puis essai des pages par Wiem (PR nº 16). `/health` a été testée avec et sans MongoDB, et l'application lancée avec `docker compose up`, y compris sur le poste de Wiem (PR nº 20). `deploy.sh` a été essayé en local avec une version correcte, une version en panne (retour à la précédente) et une version inexistante.
+- **Vérification** : mêmes réponses de l'API avant et après la mise à jour de Mongoose, puis essai des pages par Wiem (PR nº 16). `/health` a été testée avec et sans MongoDB, et l'application lancée avec `docker compose up`, y compris sur le poste de Wiem (PR nº 20). `deploy.sh` a été essayé en local avec une version correcte, une version en panne (retour à la précédente) et une version inexistante. Le test k6 a été essayé avec des pannes provoquées : la première version ne comptait pas les requêtes bloquées, un délai de 10 s par requête a corrigé ce défaut. M12 mesurée sur le staging : 0 % d'erreurs 5xx.
 - **Ce que nous en retenons** : une option décrite dans la documentation peut rester sans effet dans la version utilisée. Une règle de sécurité se teste aussi avec un cas qui doit échouer.
+
+### 15. Accessibilité web (M17 et M18)
+
+Codex a aidé à relier les rapports axe-core aux composants React, à corriger les noms accessibles, les contrastes et les commandes au clavier, puis à vérifier le seuil M17. Le script `node scripts/measure/accessibilite.mjs docs/mesures/v0/web` retrouve 11 occurrences critiques, 8 sérieuses et 71 noms accessibles sur 82.
+
+Le contrôle local utilise des réponses API simulées, les dépendances disponibles hors ligne et axe-core 4.10.2. Il faut confirmer les résultats avec la version 4.14.1 du projet et les données de démonstration. Le menu fermé ne figure plus dans l’arbre d’accessibilité. Il faut donc aussi vérifier le menu ouvert, le retour du focus et la fermeture par Échap. Pour M18, on recalcule le dénominateur à partir des occurrences effectivement évaluées.
+
+### 16. Commandes et formulaire de tâches
+
+Codex a aidé à remplacer les quatre filtres cliquables par des boutons et à séparer la vérification de l’encadrant de l’enregistrement. La page et le formulaire recherchaient deux fois le même utilisateur. Le formulaire réutilise désormais l’identifiant obtenu à la première recherche.
+
+Après compilation du frontend et installation des dépendances de `scripts/measure`, lancer `node --test scripts/measure/taches.test.mjs` à la racine. Le test Playwright simule les réponses HTTP et vérifie la navigation au clavier, le refus d’un étudiant, le compte introuvable, les erreurs du service, la création et la modification. Il ne mesure pas le backend. Les constats S1082, S6848 et S2486 restent à confirmer avec SonarQube.
+
+### 17. Accès aux réunions depuis le tableau de bord (M14)
+
+Codex a aidé à transformer le compteur de réunions en lien vers la page du projet et à adapter le scénario Playwright S3. Le scénario S1 reste identique. S3 compte chaque clic après connexion, sans clic pour la saisie au clavier, et conserve le parcours par Projects si le raccourci est absent. Le test vérifie le projet envoyé à l'API, le statut HTTP 201 et la présence de la réunion dans la liste.
+
+Sur le commit 7029e18, la mesure Docker donne 3 clics pour S1 et 5 pour S3. Les essais locaux avec réponses simulées reproduisent ce résultat puis donnent 3 et 3 avec le raccourci. Seule la re-mesure Docker sur la version modifiée permet de confirmer le gain avec le backend et les données de démonstration du projet.

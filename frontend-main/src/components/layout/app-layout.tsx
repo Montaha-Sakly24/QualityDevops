@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Dialog } from "radix-ui";
 import { useNavigate, useLocation } from "react-router-dom";
 import { 
   LayoutDashboard, 
@@ -34,7 +34,6 @@ export function AppLayout({
 }: AppLayoutProps) {
   const navigate = useNavigate();
   const location = useLocation();
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const currentUser = authService.getCurrentUser();
 
   const firstName = currentUser?.firstName || currentUser?.email?.split("@")[0] || "User";
@@ -75,86 +74,81 @@ export function AppLayout({
 
         <div className="flex items-center gap-3">
           <button
+            aria-label="Logout"
             onClick={handleLogout}
             className="flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-red-600 hover:bg-red-50 px-3 py-2 rounded-lg transition-colors"
           >
             <LogOut className="w-4 h-4" />
             <span className="hidden sm:block">Logout</span>
           </button>
-          <button
-            onClick={() => setIsSidebarOpen(true)}
-            className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
-            aria-label="Open sidebar"
-          >
-            <Menu className="w-5 h-5 text-gray-600" />
-          </button>
+          <Dialog.Root>
+            <Dialog.Trigger aria-label="Open sidebar" className="p-2 rounded-lg hover:bg-gray-100 transition-colors">
+              <Menu className="w-5 h-5 text-gray-600" />
+            </Dialog.Trigger>
+            <Dialog.Portal>
+              <Dialog.Overlay className="fixed inset-0 z-40 bg-black/30 backdrop-blur-sm" />
+              <Dialog.Content
+                aria-describedby={undefined}
+                className="fixed top-0 right-0 z-50 h-full w-72 max-w-full overflow-y-auto bg-white shadow-2xl flex flex-col data-[state=open]:animate-in data-[state=open]:slide-in-from-right data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right duration-300"
+              >
+                <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
+                  <Dialog.Title className="font-semibold text-gray-900">Menu</Dialog.Title>
+                  <Dialog.Close aria-label="Close sidebar" className="p-1.5 rounded-lg hover:bg-gray-100">
+                    <X className="w-4 h-4 text-gray-500" />
+                  </Dialog.Close>
+                </div>
+
+                <div className="mx-4 mt-4 p-4 bg-gray-50 rounded-xl flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-gray-900 flex items-center justify-center text-white text-sm font-bold">
+                    {initials}
+                  </div>
+                  <div className="overflow-hidden">
+                    <p className="text-sm font-semibold text-gray-900 truncate">
+                      {currentUser?.firstName} {currentUser?.lastName}
+                    </p>
+                    <p className="text-xs text-gray-600 truncate">{currentUser?.email}</p>
+                    <span className="inline-block mt-0.5 text-xs font-medium text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">
+                      {currentUser?.role}
+                    </span>
+                  </div>
+                </div>
+
+                <nav className="flex-1 px-4 mt-4 space-y-1">
+                  {sidebarLinks.map(({ icon: Icon, label, path }) => (
+                    <Dialog.Close asChild key={path}>
+                      <button
+                        onClick={() => navigate(path)}
+                        aria-current={isActive(path) ? "page" : undefined}
+                        className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                          isActive(path)
+                            ? "bg-gray-900 text-white"
+                            : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
+                        }`}
+                      >
+                        <span className="flex items-center gap-3">
+                          <Icon className="w-4 h-4" />
+                          {label}
+                        </span>
+                        <ChevronRight className={`w-3.5 h-3.5 ${isActive(path) ? "text-white/60" : "text-gray-400"}`} />
+                      </button>
+                    </Dialog.Close>
+                  ))}
+                </nav>
+
+                <div className="p-4 border-t border-gray-100">
+                  <button
+                    onClick={handleLogout}
+                    className="w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 rounded-lg"
+                  >
+                    <LogOut className="w-4 h-4" />
+                    Logout
+                  </button>
+                </div>
+              </Dialog.Content>
+            </Dialog.Portal>
+          </Dialog.Root>
         </div>
       </header>
-
-      {/* Sidebar */}
-      {isSidebarOpen && (
-        <div className="fixed inset-0 z-40 bg-black/30 backdrop-blur-sm" onClick={() => setIsSidebarOpen(false)} />
-      )}
-      <aside
-        className={`fixed top-0 right-0 z-50 h-full w-72 bg-white shadow-2xl flex flex-col transition-transform duration-300 ease-in-out ${
-          isSidebarOpen ? "translate-x-0" : "translate-x-full"
-        }`}
-      >
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
-          <span className="font-semibold text-gray-900">Menu</span>
-          <button onClick={() => setIsSidebarOpen(false)} className="p-1.5 rounded-lg hover:bg-gray-100">
-            <X className="w-4 h-4 text-gray-500" />
-          </button>
-        </div>
-
-        <div className="mx-4 mt-4 p-4 bg-gray-50 rounded-xl flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-gray-900 flex items-center justify-center text-white text-sm font-bold">
-            {initials}
-          </div>
-          <div className="overflow-hidden">
-            <p className="text-sm font-semibold text-gray-900 truncate">
-              {currentUser?.firstName} {currentUser?.lastName}
-            </p>
-            <p className="text-xs text-gray-400 truncate">{currentUser?.email}</p>
-            <span className="inline-block mt-0.5 text-xs font-medium text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">
-              {currentUser?.role}
-            </span>
-          </div>
-        </div>
-
-        <nav className="flex-1 px-4 mt-4 space-y-1">
-          {sidebarLinks.map(({ icon: Icon, label, path }) => (
-            <button
-              key={path}
-              onClick={() => {
-                navigate(path);
-                setIsSidebarOpen(false);
-              }}
-              className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                isActive(path)
-                  ? "bg-gray-900 text-white"
-                  : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <Icon className="w-4 h-4" />
-                {label}
-              </div>
-              <ChevronRight className={`w-3.5 h-3.5 ${isActive(path) ? "text-white/60" : "text-gray-400"}`} />
-            </button>
-          ))}
-        </nav>
-
-        <div className="p-4 border-t border-gray-100">
-          <button
-            onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 rounded-lg"
-          >
-            <LogOut className="w-4 h-4" />
-            Logout
-          </button>
-        </div>
-      </aside>
       <main className="pt-16">
 
         {(title || showBackButton || action) && (

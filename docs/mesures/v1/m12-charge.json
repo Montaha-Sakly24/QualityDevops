@@ -1,0 +1,12 @@
+{
+  "metrique": "M12",
+  "date": "2026-12-23T11:04:03.235Z",
+  "version": "1.0.35",
+  "utilisateurs": 50,
+  "duree": "60s",
+  "requetes": 5700,
+  "erreurs_5xx_pct": 0,
+  "sans_reponse_pct": 0,
+  "reponses_2xx_pct": 100,
+  "conforme": true
+}

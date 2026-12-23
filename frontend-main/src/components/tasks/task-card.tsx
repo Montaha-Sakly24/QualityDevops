@@ -181,7 +181,10 @@ export function TaskCard({
               onValueChange={handleStatusChange}
               disabled={isThisTaskUpdating || !isStudent}
             >
-              <SelectTrigger className="w-[130px] h-7 border-0 shadow-none p-0 hover:bg-transparent focus:ring-0 disabled:opacity-100">
+              <SelectTrigger
+                aria-label={`Status of task: ${task.title}`}
+                className="w-[130px] h-7 border-0 shadow-none p-0 hover:bg-transparent disabled:opacity-100"
+              >
                 <SelectValue>
                   <SelectedValue />
                 </SelectValue>
