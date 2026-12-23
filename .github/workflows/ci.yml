@@ -1,4 +1,5 @@
 # Intégration continue : build -> tests -> analyse -> Quality Gate -> publication de l'artefact.
+# Déploiement continu, seulement après une fusion vers main : images Docker -> staging.
 #
 # L'analyse réutilise les services de infra/mesure/compose.yaml : mêmes outils et mêmes
 # versions que la mesure de l'état zéro. Les seuils viennent du contrat (docs/contrat-qualite.md) ;
@@ -22,6 +23,8 @@ env:
   NODE_VERSION: 22.17.0
   REF: ${{ github.sha }}
   OUT: ci
+  # Version des images publiées depuis main : le numéro augmente à chaque exécution.
+  VERSION: 1.0.${{ github.run_number }}
   COMPOSE: docker compose -f infra/mesure/compose.yaml
 
 jobs:
@@ -208,3 +211,61 @@ jobs:
           path: paquet/
           if-no-files-found: error
           retention-days: 30
+
+  # ---------- 6. Images Docker (main seulement) ----------
+  images:
+    name: 6. Images Docker versionnées
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: publication
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+      - name: Se connecter au registre de GitHub
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - name: Construire et publier les images
+        run: |
+          for application in backend frontend; do
+            image="ghcr.io/montaha-sakly24/pfe-tracker-$application:$VERSION"
+            docker build \
+              --label "org.opencontainers.image.source=https://github.com/${{ github.repository }}" \
+              --label "org.opencontainers.image.revision=${{ github.sha }}" \
+              -t "$image" "$application-main"
+            docker push "$image"
+            echo "- \`$image\`" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+  # ---------- 7. Staging (main seulement) ----------
+  # Le staging de la CI vit le temps du job : il prouve que la version publiée démarre et répond.
+  # Le même script déploie la même version sur le staging local de l'équipe.
+  # « environment » enregistre chaque déploiement dans GitHub (fréquence DORA).
+  staging:
+    name: 7. Déploiement sur le staging
+    needs: images
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: read
+    environment: staging
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+      - name: Se connecter au registre de GitHub
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - name: Créer la configuration du staging
+        run: |
+          {
+            echo "MONGO_USER=pfe"
+            echo "MONGO_PASSWORD=$(openssl rand -hex 16)"
+            echo "JWT_SECRET=$(openssl rand -hex 32)"
+          } > .env.staging
+      - name: Déployer et vérifier la santé (M13)
+        shell: bash # avec pipefail : un échec de deploy.sh n'est pas masqué par « tee »
+        run: |
+          bash scripts/deploy.sh "$VERSION" | tee deploiement.txt
+          grep -E "^(M13|Version)" deploiement.txt >> "$GITHUB_STEP_SUMMARY"
