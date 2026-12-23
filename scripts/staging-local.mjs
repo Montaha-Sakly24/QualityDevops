@@ -29,14 +29,26 @@ async function verify(path) {
   assert.equal(response.status, 200, path)
   for (const [name, value] of Object.entries({
     'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY',
-    'referrer-policy': 'strict-origin-when-cross-origin',
-    'content-security-policy': "frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    'referrer-policy': 'strict-origin-when-cross-origin'
   })) assert.equal(response.headers.get(name), value, path + ' ' + name)
+  const policy = response.headers.get('content-security-policy') ?? ''
+  const directives = policy.split(';').map(s => s.trim())
+  for (const rule of ["default-src 'self'", "script-src 'self'", "object-src 'none'",
+    "frame-ancestors 'none'", "base-uri 'self'", "form-action 'self'"])
+    assert.ok(directives.includes(rule), path + ' ' + rule)
+  assert.doesNotMatch(policy, /unsafe-inline|unsafe-eval|\*/i)
+  const styles = directives.find(rule => rule.startsWith('style-src ')) ?? ''
+  assert.match(styles, /^style-src 'self'(?: 'sha256-[\w+/]+=*'| 'nonce-[a-f0-9]{32}')+$/)
   if (path === '/health') {
     const data = await response.json()
     assert.equal(data.status, 'ok')
     assert.equal(data.database, 'connected')
-  } else assert.match(await response.text(), /id="root"/)
+  } else {
+    const html = await response.text()
+    assert.match(html, /id="root"/)
+    const nonce = html.match(/<meta name="csp-nonce" nonce="([a-f0-9]{32})">/)?.[1]
+    assert.ok(nonce && styles.includes("'nonce-" + nonce + "'"), 'Nonce CSP du document')
+  }
   return response.status
 }
 

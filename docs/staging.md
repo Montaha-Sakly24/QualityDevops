@@ -28,6 +28,12 @@ Le contrôle attend HTTP 200 sur `/health` avec `status=ok` et `database=connect
 
 Après le test, le script supprime les conteneurs et volumes de son propre projet. Les images restent en cache. En cas de succès, conserver le fichier local `docs/mesures/local-staging-qd-*/verification.json`. En cas d'interruption forcée, identifier le projet par le nom aléatoire affiché au début avant tout nettoyage. Le staging CD utilise les images publiées via [deploy.sh](../scripts/deploy.sh). Une reconstruction locale ne prouve pas que ces images ont été déployées.
 
+### Politique de sécurité du contenu
+
+La première configuration limitait les cadres, les formulaires et l'URL de base. Elle ne précisait pas les sources des scripts et des styles. Trois alertes Medium relatives à la CSP ont été observées sur la version locale `2dc7f8d` (port 5188). Les résultats de l'autre port (5187) sont exclus. Cette observation manuelle ne remplace pas le rapport Baseline de M7.
+
+La politique corrigée limite les scripts à la même origine. Pour les styles, nginx génère une valeur différente à chaque réponse HTML (`$request_id`). React la transmet aux composants Radix. Le contrôle de démarrage vérifie la correspondance entre cette valeur et l'en-tête. Les empreintes autorisent uniquement les blocs de style intégrés identifiés de Sonner et Swagger UI. Lors d'une mise à jour de ces bibliothèques ou du CSS personnalisé de Swagger, vérifier les notifications, les menus et la documentation de l'API et réviser les empreintes si nécessaire.
+
 ## Rejouer les mesures web du même commit
 
 Dans une nouvelle session PowerShell depuis un clone standard, réutiliser le [Compose de mesure](../infra/mesure/compose.yaml). Isoler les volumes et les sorties pour préserver la référence v0.
