@@ -109,10 +109,32 @@ jobs:
           path: backend-main/coverage/
           if-no-files-found: ignore
 
+  tests-frontend:
+    name: 2. Tests frontend (formulaires, M15)
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend-main
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend-main/package-lock.json
+      - name: Installer les dépendances
+        run: npm ci --no-audit --no-fund
+      - name: Tester les formulaires
+        run: npm test
+
   # ---------- 3. Analyse ----------
   analyse-statique:
     name: 3. Analyse du code, des dépendances et des secrets
-    needs: tests
+    needs: [tests, tests-frontend]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -134,7 +156,7 @@ jobs:
 
   analyse-web:
     name: 3. Analyse web et accessibilité
-    needs: tests
+    needs: [tests, tests-frontend]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
