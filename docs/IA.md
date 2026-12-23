@@ -138,3 +138,9 @@ Le contrôle local utilise des réponses API simulées, les dépendances disponi
 Codex a aidé à remplacer les quatre filtres cliquables par des boutons et à séparer la vérification de l’encadrant de l’enregistrement. La page et le formulaire recherchaient deux fois le même utilisateur. Le formulaire réutilise désormais l’identifiant obtenu à la première recherche.
 
 Après compilation du frontend et installation des dépendances de `scripts/measure`, lancer `node --test scripts/measure/taches.test.mjs` à la racine. Le test Playwright simule les réponses HTTP et vérifie la navigation au clavier, le refus d’un étudiant, le compte introuvable, les erreurs du service, la création et la modification. Il ne mesure pas le backend. Les constats S1082, S6848 et S2486 restent à confirmer avec SonarQube.
+
+### 17. Accès aux réunions depuis le tableau de bord (M14)
+
+Codex a aidé à transformer le compteur de réunions en lien vers la page du projet et à adapter le scénario Playwright S3. Le scénario S1 reste identique. S3 compte chaque clic après connexion, sans clic pour la saisie au clavier, et conserve le parcours par Projects si le raccourci est absent. Le test vérifie le projet envoyé à l'API, le statut HTTP 201 et la présence de la réunion dans la liste.
+
+Sur le commit 7029e18, la mesure Docker donne 3 clics pour S1 et 5 pour S3. Les essais locaux avec réponses simulées reproduisent ce résultat puis donnent 3 et 3 avec le raccourci. Seule la re-mesure Docker sur la version modifiée permet de confirmer le gain avec le backend et les données de démonstration du projet.

@@ -48,10 +48,17 @@ export function ProjectSummaryCard({ project }: ProjectSummaryCardProps) {
             <CheckCircle2 className="h-3 w-3 text-gray-400" />
             <span>{project.activeSprints} Active</span>
           </div>
-          <div className="flex items-center gap-1">
-            <Calendar className="h-3 w-3 text-gray-400" />
-            <span>{project.stats.upcomingMeetings} Meetings</span>
-          </div>
+          <Link
+            to={`/meetings?projectId=${project._id}`}
+            state={{ fromDashboard: true }}
+            className="flex items-center gap-1 rounded-sm font-medium text-cyan-800 underline underline-offset-4 hover:text-cyan-950 focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            <Calendar className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>
+              {project.stats.upcomingMeetings} {project.stats.upcomingMeetings === 1 ? "Meeting" : "Meetings"}
+              <span className="sr-only"> for {project.title}</span>
+            </span>
+          </Link>
         </div>
 
         {/* Progression des tâches */}
@@ -60,8 +67,14 @@ export function ProjectSummaryCard({ project }: ProjectSummaryCardProps) {
             <span>Tasks Progress</span>
             <span>{project.stats.completionPercentage}%</span>
           </div>
-          <Progress value={project.stats.completionPercentage} className="h-2" />
-          <div className="flex justify-between text-xs text-gray-400 mt-1">
+          <Progress
+            role="progressbar"
+            aria-label={`Tasks progress for ${project.title}`}
+            aria-valuenow={project.stats.completionPercentage}
+            value={project.stats.completionPercentage}
+            className="h-2"
+          />
+          <div className="flex justify-between text-xs text-gray-600 mt-1">
             <span>{project.stats.completedTasks} completed</span>
             <span>{project.stats.totalTasks} total</span>
           </div>
@@ -70,7 +83,7 @@ export function ProjectSummaryCard({ project }: ProjectSummaryCardProps) {
         {/* Étudiant */}
         <div className="flex items-center gap-2 pt-1">
           <Avatar className="h-5 w-5">
-            <AvatarFallback className="text-[10px] bg-gray-100">
+            <AvatarFallback className="text-[10px] bg-gray-100 text-gray-700">
               {getInitials(project.student.firstName, project.student.lastName)}
             </AvatarFallback>
           </Avatar>

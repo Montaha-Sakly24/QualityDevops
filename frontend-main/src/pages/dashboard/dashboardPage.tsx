@@ -140,7 +140,7 @@ export default function DashboardPage() {
 
       {/* Section 3: Main Content Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-        <TabsList className="grid w-full max-w-xs grid-cols-2">
+        <TabsList className="grid w-full max-w-xs grid-cols-2 text-gray-700">
           <TabsTrigger value="overview">Projects</TabsTrigger>
           <TabsTrigger value="activity">Recent Activity</TabsTrigger>
         </TabsList>
@@ -169,7 +169,7 @@ export default function DashboardPage() {
             </CardHeader>
             <CardContent>
               {timelineEvents.length === 0 ? (
-                <div className="text-center py-8 text-gray-400 text-sm">
+                <div className="text-center py-8 text-gray-600 text-sm">
                   No recent activity
                 </div>
               ) : (
