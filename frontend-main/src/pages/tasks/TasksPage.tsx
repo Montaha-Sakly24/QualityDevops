@@ -4,12 +4,10 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
 import {
   AlertCircle,
   Loader2,
-  ArrowLeft,
   Target,
   Calendar,
   Clock,
   Plus,
-  LogOut,
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -48,7 +46,7 @@ import { TaskStatus, ValidationStatus } from "@/types/enums"
 import type { CreateTaskDto, Task, UpdateTaskDto } from "@/types/task.types"
 import type { CreateValidationDto } from "@/types/validation.types"
 import { toast } from "sonner"
-import authService, { useAuthPermissions } from "@/services/auth.service"
+import { useAuthPermissions } from "@/services/auth.service"
 import { AppLayout } from "@/components/layout/app-layout"
 import { extractErrorMessage } from "@/lib/error"
 
@@ -188,10 +186,6 @@ export default function TasksPage() {
       setUpdatingStatusId(null)
     },
   })
-  const handleLogout = () => {
-    authService.logout()
-    navigate("/login")
-  }
 
   const handleValidate = (taskId: string, note?: string) => {
     validationMutation.mutate({

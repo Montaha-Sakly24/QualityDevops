@@ -2,7 +2,7 @@ import { SwaggerModule } from "../swagger.types"
 
 export const htmlreportsSwagger: SwaggerModule = {
   paths: {
-    "/api/reports/projects/{projectId}/sprints/{sprintId}/report": {
+    "/api/html-reports/projects/{projectId}/sprints/{sprintId}/html-report": {
       get: {
         tags: ["Rapports"],
         summary: "Générer un rapport JSON pour un sprint spécifique",
@@ -44,7 +44,7 @@ export const htmlreportsSwagger: SwaggerModule = {
                       example: true
                     },
                     data: {
-                      $ref: "#/definitions/SprintReport"
+                      $ref: "#/components/schemas/SprintReport"
                     }
                   }
                 }
@@ -70,7 +70,7 @@ export const htmlreportsSwagger: SwaggerModule = {
         },
       },
     },
-    "/api/reports/projects/{projectId}/global-report": {
+    "/api/html-reports/projects/{projectId}/global-html-report": {
       get: {
         tags: ["Rapports"],
         summary: "Générer un rapport JSON global du projet",
@@ -102,7 +102,7 @@ export const htmlreportsSwagger: SwaggerModule = {
                       example: true
                     },
                     data: {
-                      $ref: "#/definitions/GlobalReport"
+                      $ref: "#/components/schemas/GlobalReport"
                     }
                   }
                 }

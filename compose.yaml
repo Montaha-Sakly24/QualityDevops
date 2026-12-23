@@ -1,0 +1,50 @@
+# Application complète : frontend, API et MongoDB.
+#   1. copier .env.example en .env et remplacer les valeurs
+#   2. docker compose up --build
+#   3. ouvrir http://localhost:8080
+# Seul le frontend est accessible de l'extérieur ; il transmet /api et /health au backend.
+name: pfe-tracker
+
+services:
+  mongo:
+    image: mongo:7.0.28
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:?à définir dans .env}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:?à définir dans .env}
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+    restart: unless-stopped
+
+  backend:
+    build: ./backend-main
+    image: ${REGISTRY:-}pfe-tracker-backend:${VERSION:-local}
+    environment:
+      PORT: 3000
+      MONGODB_URI: mongodb://${MONGO_USER}:${MONGO_PASSWORD}@mongo:27017/pfe-tracker?authSource=admin
+      JWT_SECRET: ${JWT_SECRET:?à définir dans .env}
+    volumes:
+      - uploads:/app/uploads
+    depends_on:
+      mongo:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend-main
+    image: ${REGISTRY:-}pfe-tracker-frontend:${VERSION:-local}
+    ports:
+      - "${HTTP_PORT:-8080}:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  mongo-data:
+  uploads:

@@ -28,15 +28,18 @@ api.interceptors.response.use(
   async (error) => {
     const originalRequest = error.config
 
-    if (error.response?.status === 401 && !originalRequest._retry) {
+    // Un échec de connexion ne doit pas renouveler une ancienne session.
+    const isAuthRequest = originalRequest?.url?.startsWith("/auth/")
+
+    if (error.response?.status === 401 && !isAuthRequest && !originalRequest._retry) {
       originalRequest._retry = true
 
       try {
-        const response = await axios.post(`${API_URL}/auth/refresh`, {}, { withCredentials: true })
-        const { token, user } = response.data
+        const response = await axios.post(`${API_URL}/auth/refresh-token`, {}, { withCredentials: true })
+        // Le backend renvoie seulement le jeton : l'utilisateur enregistré ne change pas.
+        const { token } = response.data
 
         localStorage.setItem("token", token)
-        localStorage.setItem("user", JSON.stringify(user))
 
         api.defaults.headers.common["Authorization"] = `Bearer ${token}`
         originalRequest.headers["Authorization"] = `Bearer ${token}`

@@ -1,5 +1,6 @@
 import { Types } from "mongoose"
 import { TaskHistory } from "../models/taskHistory"
+import { TaskStatus } from "../models/enums"
 import { Task } from "../models/task"
 import { User } from "../models/user"
 import taskService from "./task.service"
@@ -9,8 +10,8 @@ import errors from "../util/errorsContants"
 class TaskHistoryService {
   async createHistory(
     taskId: string,
-    fromStatus: string,
-    toStatus: string,
+    fromStatus: TaskStatus,
+    toStatus: TaskStatus,
     changedBy: string,
     reason?: string,
   ) {

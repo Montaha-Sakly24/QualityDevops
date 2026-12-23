@@ -25,14 +25,16 @@ class AuthService {
 
   async refreshToken(): Promise<string | null> {
     try {
-      const response = await api.post<LoginResponse>("/auth/refresh")
+      const response = await api.post<{ token: string }>(
+        "/auth/refresh-token",
+      )
       if (response.data.token) {
         localStorage.setItem("token", response.data.token)
-        localStorage.setItem("user", JSON.stringify(response.data.user))
         return response.data.token
       }
       return null
     } catch (error) {
+      console.error(error)
       this.logout()
       return null
     }

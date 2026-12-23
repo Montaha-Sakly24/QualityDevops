@@ -2,7 +2,7 @@ import { SwaggerModule } from "../swagger.types"
 
 export const reportsSwagger: SwaggerModule = {
   paths: {
-    "/api/report/report": {
+    "/api/reports": {
       post: {
         tags: ["Reports (Uploaded Versions)"],
         summary: "Upload a Report (Create a new version)",
@@ -69,7 +69,7 @@ export const reportsSwagger: SwaggerModule = {
       },
     },
 
-    "/api/rapport/report/{reportId}": {
+    "/api/reports/{reportId}": {
       get: {
         tags: ["Reports (Uploaded Versions)"],
         summary: "View details of a report by ID",
@@ -154,7 +154,7 @@ export const reportsSwagger: SwaggerModule = {
     {
       name: "Reports (Uploaded Versions)",
       description:
-        "Management of PDF report versions uploaded by the Student (/api/report/report)",
+        "Management of PDF report versions uploaded by the Student (/api/reports)",
     },
   ],
 
@@ -177,7 +177,7 @@ export const reportsSwagger: SwaggerModule = {
           type: "string",
           description: "Accompanying notes for the report version",
         },
-        uploadedBy: { $ref: "#/components/schemas/UserResponse" },
+        uploadedBy: { $ref: "#/components/schemas/User" },
         createdAt: { type: "string", format: "date-time" },
       },
     },

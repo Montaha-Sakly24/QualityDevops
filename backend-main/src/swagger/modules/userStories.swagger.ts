@@ -1,3 +1,4 @@
+import { pathParam } from "../swagger.components"
 import { SwaggerModule } from "../swagger.types"
 
 export const userStoriesSwagger: SwaggerModule = {
@@ -7,6 +8,15 @@ export const userStoriesSwagger: SwaggerModule = {
         tags: ["User Stories"],
         summary: "Retrieve the list of user stories",
         security: [{ bearerAuth: [] }],
+        parameters: [
+          {
+            name: "sprintId",
+            in: "query",
+            required: true,
+            schema: { type: "string" },
+            description: "Sprint ID",
+          },
+        ],
         responses: {
           "200": { description: "List successfully retrieved" },
         },
@@ -33,6 +43,7 @@ export const userStoriesSwagger: SwaggerModule = {
         tags: ["User Stories"],
         summary: "Get a user story by ID",
         security: [{ bearerAuth: [] }],
+        parameters: [pathParam("id", "User story ID")],
         responses: {
           "200": { description: "User story found" },
           "404": { description: "User story not found" },
@@ -42,6 +53,7 @@ export const userStoriesSwagger: SwaggerModule = {
         tags: ["User Stories"],
         summary: "Update a user story",
         security: [{ bearerAuth: [] }],
+        parameters: [pathParam("id", "User story ID")],
         requestBody: {
           required: true,
           content: {
@@ -59,6 +71,7 @@ export const userStoriesSwagger: SwaggerModule = {
         tags: ["User Stories"],
         summary: "Delete a user story",
         security: [{ bearerAuth: [] }],
+        parameters: [pathParam("id", "User story ID")],
         responses: {
           "200": { description: "User story deleted successfully" },
           "404": { description: "User story not found" },

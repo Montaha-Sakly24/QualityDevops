@@ -26,10 +26,15 @@ import { sprintSwagger } from "./swagger/modules/sprint.swagger"
 import { taskHistorySwagger } from "./swagger/modules/taskHistory.swagger"
 import { htmlreportsSwagger } from "./swagger/modules/htmlreports.swagger"
 import dashboardRoutes from "./routers/dashboard.routes"
+import healthRoutes from "./routers/health.routes"
 import { dashboardSwagger } from "./swagger/modules/dashboard.swagger"
 import { meetingSwagger } from "./swagger/modules/meeting.swagger"
+import { healthSwagger } from "./swagger/modules/health.swagger"
+import { reportsSwagger } from "./swagger/modules/report.swagger"
+import { userStoriesSwagger } from "./swagger/modules/userStories.swagger"
 
 const app = express()
+app.disable("x-powered-by")
 
 swaggerManager.registerModule("Projects", projectsSwagger)
 swaggerManager.registerModule("Validations", validationSwagger)
@@ -40,6 +45,9 @@ swaggerManager.registerModule("TaskHistory", taskHistorySwagger)
 swaggerManager.registerModule("Rapports Html", htmlreportsSwagger)
 swaggerManager.registerModule("Dashboard", dashboardSwagger)
 swaggerManager.registerModule("Meetings", meetingSwagger)
+swaggerManager.registerModule("Health", healthSwagger)
+swaggerManager.registerModule("Reports", reportsSwagger)
+swaggerManager.registerModule("User Stories", userStoriesSwagger)
 
 const fullSpec = getFullSwaggerSpec()
 
@@ -48,6 +56,8 @@ const swaggerOptions = {
   customCss: ".swagger-ui .topbar { display: none }",
   customSiteTitle: "API Gestion PFE - Documentation",
 }
+
+app.use("/health", healthRoutes)
 
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(fullSpec, swaggerOptions))
 
