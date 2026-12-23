@@ -23,7 +23,7 @@ services:
 
   backend:
     build: ./backend-main
-    image: pfe-tracker-backend:${VERSION:-local}
+    image: ${REGISTRY:-}pfe-tracker-backend:${VERSION:-local}
     environment:
       PORT: 3000
       MONGODB_URI: mongodb://${MONGO_USER}:${MONGO_PASSWORD}@mongo:27017/pfe-tracker?authSource=admin
@@ -37,7 +37,7 @@ services:
 
   frontend:
     build: ./frontend-main
-    image: pfe-tracker-frontend:${VERSION:-local}
+    image: ${REGISTRY:-}pfe-tracker-frontend:${VERSION:-local}
     ports:
       - "${HTTP_PORT:-8080}:8080"
     depends_on:
