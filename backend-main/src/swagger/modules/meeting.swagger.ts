@@ -1,4 +1,10 @@
 import { MeetingStatus, RefModel } from "../../models/enums"
+import {
+  errorResponses,
+  jsonBody,
+  jsonResponse,
+  pathParam,
+} from "../swagger.components"
 import { SwaggerModule } from "../swagger.types"
 
 export const meetingSwagger: SwaggerModule = {
@@ -9,26 +15,10 @@ export const meetingSwagger: SwaggerModule = {
         summary: "Créer un nouveau meeting",
         description: "Planifier / créer un meeting pour un projet.",
         security: [{ bearerAuth: [] }],
-        requestBody: {
-          required: true,
-          content: {
-            "application/json": {
-              schema: { $ref: "#/definitions/CreateMeetingInput" },
-            },
-          },
-        },
+        requestBody: jsonBody("CreateMeetingInput"),
         responses: {
-          "201": {
-            description: "Meeting créé avec succès",
-            content: {
-              "application/json": {
-                schema: { $ref: "#/definitions/MeetingResponse" },
-              },
-            },
-          },
-          "400": { description: "Requête invalide" },
-          "401": { description: "Non autorisé" },
-          "403": { description: "Accès refusé" },
+          "201": jsonResponse("Meeting créé avec succès", "MeetingResponse"),
+          ...errorResponses(400, 401, 403),
         },
       },
       get: {
@@ -47,15 +37,8 @@ export const meetingSwagger: SwaggerModule = {
           },
         ],
         responses: {
-          "200": {
-            description: "Liste des meetings",
-            content: {
-              "application/json": {
-                schema: { $ref: "#/definitions/MeetingsListResponse" },
-              },
-            },
-          },
-          "401": { description: "Non autorisé" },
+          "200": jsonResponse("Liste des meetings", "MeetingsListResponse"),
+          ...errorResponses(401),
         },
       },
     },
@@ -65,27 +48,10 @@ export const meetingSwagger: SwaggerModule = {
         summary: "Obtenir un meeting par ID",
         description: "Récupère un meeting spécifique par son identifiant.",
         security: [{ bearerAuth: [] }],
-        parameters: [
-          {
-            name: "id",
-            in: "path",
-            required: true,
-            schema: { type: "string" },
-            description: "ID du meeting",
-          },
-        ],
+        parameters: [pathParam("id", "ID du meeting")],
         responses: {
-          "200": {
-            description: "Meeting trouvé",
-            content: {
-              "application/json": {
-                schema: { $ref: "#/definitions/MeetingResponse" },
-              },
-            },
-          },
-          "401": { description: "Non autorisé" },
-          "403": { description: "Accès refusé" },
-          "404": { description: "Meeting non trouvé" },
+          "200": jsonResponse("Meeting trouvé", "MeetingResponse"),
+          ...errorResponses(401, 403, 404),
         },
       },
       delete: {
@@ -93,27 +59,10 @@ export const meetingSwagger: SwaggerModule = {
         summary: "Supprimer un meeting",
         description: "Supprime un meeting par son ID (étudiant uniquement).",
         security: [{ bearerAuth: [] }],
-        parameters: [
-          {
-            name: "id",
-            in: "path",
-            required: true,
-            schema: { type: "string" },
-            description: "ID du meeting",
-          },
-        ],
+        parameters: [pathParam("id", "ID du meeting")],
         responses: {
-          "200": {
-            description: "Meeting supprimé",
-            content: {
-              "application/json": {
-                schema: { $ref: "#/definitions/MeetingResponse" },
-              },
-            },
-          },
-          "401": { description: "Non autorisé" },
-          "403": { description: "Accès refusé" },
-          "404": { description: "Meeting non trouvé" },
+          "200": jsonResponse("Meeting supprimé", "MeetingResponse"),
+          ...errorResponses(401, 403, 404),
         },
       },
       patch: {
@@ -122,36 +71,11 @@ export const meetingSwagger: SwaggerModule = {
         description:
           "Met à jour les informations d'un meeting (utilisé par le rôle étudiant).",
         security: [{ bearerAuth: [] }],
-        parameters: [
-          {
-            name: "id",
-            in: "path",
-            required: true,
-            schema: { type: "string" },
-            description: "ID du meeting",
-          },
-        ],
-        requestBody: {
-          required: true,
-          content: {
-            "application/json": {
-              schema: { $ref: "#/definitions/UpdateMeetingInput" },
-            },
-          },
-        },
+        parameters: [pathParam("id", "ID du meeting")],
+        requestBody: jsonBody("UpdateMeetingInput"),
         responses: {
-          "200": {
-            description: "Meeting mis à jour",
-            content: {
-              "application/json": {
-                schema: { $ref: "#/definitions/MeetingResponse" },
-              },
-            },
-          },
-          "400": { description: "Requête invalide" },
-          "401": { description: "Non autorisé" },
-          "403": { description: "Accès refusé" },
-          "404": { description: "Meeting non trouvé" },
+          "200": jsonResponse("Meeting mis à jour", "MeetingResponse"),
+          ...errorResponses(400, 401, 403, 404),
         },
       },
     },
@@ -162,27 +86,10 @@ export const meetingSwagger: SwaggerModule = {
         description:
           "Valide un meeting — réservé au rôle encadrant universitaire.",
         security: [{ bearerAuth: [] }],
-        parameters: [
-          {
-            name: "id",
-            in: "path",
-            required: true,
-            schema: { type: "string" },
-            description: "ID du meeting à valider",
-          },
-        ],
+        parameters: [pathParam("id", "ID du meeting à valider")],
         responses: {
-          "200": {
-            description: "Meeting validé",
-            content: {
-              "application/json": {
-                schema: { $ref: "#/definitions/MeetingResponse" },
-              },
-            },
-          },
-          "401": { description: "Non autorisé" },
-          "403": { description: "Accès refusé" },
-          "404": { description: "Meeting non trouvé" },
+          "200": jsonResponse("Meeting validé", "MeetingResponse"),
+          ...errorResponses(401, 403, 404),
         },
       },
     },
@@ -218,7 +125,7 @@ export const meetingSwagger: SwaggerModule = {
         },
         refs: {
           type: "array",
-          items: { $ref: "#/definitions/Reference" },
+          items: { $ref: "#/components/schemas/Reference" },
         },
         createdAt: { type: "string", format: "date-time" },
         updatedAt: { type: "string", format: "date-time" },
@@ -242,7 +149,7 @@ export const meetingSwagger: SwaggerModule = {
         },
         refs: {
           type: "array",
-          items: { $ref: "#/definitions/Reference" },
+          items: { $ref: "#/components/schemas/Reference" },
         },
       },
     },
@@ -263,14 +170,14 @@ export const meetingSwagger: SwaggerModule = {
         },
         refs: {
           type: "array",
-          items: { $ref: "#/definitions/Reference" },
+          items: { $ref: "#/components/schemas/Reference" },
         },
       },
     },
     MeetingResponse: {
       type: "object",
       properties: {
-        data: { $ref: "#/definitions/Meeting" },
+        data: { $ref: "#/components/schemas/Meeting" },
       },
     },
     MeetingsListResponse: {
@@ -278,7 +185,7 @@ export const meetingSwagger: SwaggerModule = {
       properties: {
         data: {
           type: "array",
-          items: { $ref: "#/definitions/Meeting" },
+          items: { $ref: "#/components/schemas/Meeting" },
         },
       },
     },

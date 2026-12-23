@@ -1,3 +1,4 @@
+import { errorResponses, jsonResponse, pathParam } from "../swagger.components"
 import { SwaggerModule } from "../swagger.types"
 
 export const dashboardSwagger: SwaggerModule = {
@@ -9,18 +10,11 @@ export const dashboardSwagger: SwaggerModule = {
         description: "Retrieve chronological timeline of events across all user's projects",
         security: [{ bearerAuth: [] }],
         responses: {
-          "200": {
-            description: "Timeline retrieved successfully",
-            content: {
-              "application/json": {
-                schema: {
-                  $ref: "#/components/schemas/TimelineResponse",
-                },
-              },
-            },
-          },
-          "401": { description: "Unauthorized" },
-          "500": { description: "Internal server error" },
+          "200": jsonResponse(
+            "Timeline retrieved successfully",
+            "TimelineResponse",
+          ),
+          ...errorResponses(401, 500),
         },
       },
     },
@@ -32,18 +26,11 @@ export const dashboardSwagger: SwaggerModule = {
         description: "Retrieve comprehensive overview of user's projects with statistics",
         security: [{ bearerAuth: [] }],
         responses: {
-          "200": {
-            description: "Overview retrieved successfully",
-            content: {
-              "application/json": {
-                schema: {
-                  $ref: "#/components/schemas/DashboardOverviewResponse",
-                },
-              },
-            },
-          },
-          "401": { description: "Unauthorized" },
-          "500": { description: "Internal server error" },
+          "200": jsonResponse(
+            "Overview retrieved successfully",
+            "DashboardOverviewResponse",
+          ),
+          ...errorResponses(401, 500),
         },
       },
     },
@@ -54,30 +41,13 @@ export const dashboardSwagger: SwaggerModule = {
         summary: "Get project statistics",
         description: "Retrieve detailed statistics for a specific project",
         security: [{ bearerAuth: [] }],
-        parameters: [
-          {
-            name: "projectId",
-            in: "path",
-            required: true,
-            schema: { type: "string" },
-            description: "Project ID",
-          },
-        ],
+        parameters: [pathParam("projectId", "Project ID")],
         responses: {
-          "200": {
-            description: "Project statistics retrieved successfully",
-            content: {
-              "application/json": {
-                schema: {
-                  $ref: "#/components/schemas/ProjectStatsResponse",
-                },
-              },
-            },
-          },
-          "401": { description: "Unauthorized" },
-          "403": { description: "Forbidden" },
-          "404": { description: "Project not found" },
-          "500": { description: "Internal server error" },
+          "200": jsonResponse(
+            "Project statistics retrieved successfully",
+            "ProjectStatsResponse",
+          ),
+          ...errorResponses(401, 403, 404, 500),
         },
       },
     },
@@ -89,18 +59,11 @@ export const dashboardSwagger: SwaggerModule = {
         description: "Retrieve statistics for all sprints across user's projects",
         security: [{ bearerAuth: [] }],
         responses: {
-          "200": {
-            description: "Sprints statistics retrieved successfully",
-            content: {
-              "application/json": {
-                schema: {
-                  $ref: "#/components/schemas/SprintsStatsResponse",
-                },
-              },
-            },
-          },
-          "401": { description: "Unauthorized" },
-          "500": { description: "Internal server error" },
+          "200": jsonResponse(
+            "Sprints statistics retrieved successfully",
+            "SprintsStatsResponse",
+          ),
+          ...errorResponses(401, 500),
         },
       },
     },
@@ -111,30 +74,13 @@ export const dashboardSwagger: SwaggerModule = {
         summary: "Get sprint details",
         description: "Retrieve detailed information for a specific sprint",
         security: [{ bearerAuth: [] }],
-        parameters: [
-          {
-            name: "sprintId",
-            in: "path",
-            required: true,
-            schema: { type: "string" },
-            description: "Sprint ID",
-          },
-        ],
+        parameters: [pathParam("sprintId", "Sprint ID")],
         responses: {
-          "200": {
-            description: "Sprint details retrieved successfully",
-            content: {
-              "application/json": {
-                schema: {
-                  $ref: "#/components/schemas/SprintDetailsResponse",
-                },
-              },
-            },
-          },
-          "401": { description: "Unauthorized" },
-          "403": { description: "Forbidden" },
-          "404": { description: "Sprint not found" },
-          "500": { description: "Internal server error" },
+          "200": jsonResponse(
+            "Sprint details retrieved successfully",
+            "SprintDetailsResponse",
+          ),
+          ...errorResponses(401, 403, 404, 500),
         },
       },
     },
@@ -146,18 +92,11 @@ export const dashboardSwagger: SwaggerModule = {
         description: "Retrieve summary statistics of user's projects",
         security: [{ bearerAuth: [] }],
         responses: {
-          "200": {
-            description: "Projects summary retrieved successfully",
-            content: {
-              "application/json": {
-                schema: {
-                  $ref: "#/components/schemas/ProjectsSummaryResponse",
-                },
-              },
-            },
-          },
-          "401": { description: "Unauthorized" },
-          "500": { description: "Internal server error" },
+          "200": jsonResponse(
+            "Projects summary retrieved successfully",
+            "ProjectsSummaryResponse",
+          ),
+          ...errorResponses(401, 500),
         },
       },
     },
@@ -169,18 +108,11 @@ export const dashboardSwagger: SwaggerModule = {
         description: "Retrieve list of projects with active sprints",
         security: [{ bearerAuth: [] }],
         responses: {
-          "200": {
-            description: "Active projects retrieved successfully",
-            content: {
-              "application/json": {
-                schema: {
-                  $ref: "#/components/schemas/ActiveProjectsResponse",
-                },
-              },
-            },
-          },
-          "401": { description: "Unauthorized" },
-          "500": { description: "Internal server error" },
+          "200": jsonResponse(
+            "Active projects retrieved successfully",
+            "ActiveProjectsResponse",
+          ),
+          ...errorResponses(401, 500),
         },
       },
     },
