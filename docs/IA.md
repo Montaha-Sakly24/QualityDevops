@@ -109,6 +109,10 @@ Claude a aidé à écrire `scripts/analyse/pareto.py`, à ajouter l'export par f
 
 ## Phase 4 - Improve
 
+### Reproduction du staging et suivi de M7
+
+Codex a proposé les en-têtes nginx, la procédure de [reproduction du staging](staging.md) et la lecture hors ligne des rapports. Les tests du lecteur utilisent des données fictives. Seul un rapport du staging correspondant à la version évaluée permet de renseigner M7.
+
 ### 12. Tests automatisés du backend (Wiem Assadi)
 
 Claude a aidé à écrire les 10 tests, la configuration de Jest et l'étape de couverture dans la CI (PR #18). Wiem a fixé le cadre, puis validé l'ordre des actions et le plan. Rejeté : une version de `mongodb-memory-server` avec 3 failles critiques. Corrigé : un calcul de couverture faux (41,6 % au lieu de 7,5 %) et des tests d'intégration qui échouaient dans la CI.
