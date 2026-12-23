@@ -72,6 +72,45 @@ describe("Réunions", () => {
       plannedBy: user._id.toString(),
     })
   })
+
+  it("répond 400 si le projet n'existe pas", async () => {
+    const { authorization } = await createUser()
+
+    const response = await request(app)
+      .post("/api/meetings")
+      .set("Authorization", authorization)
+      .send({
+        projectId: new Types.ObjectId().toString(),
+        title: "Réunion impossible",
+        plannedDate: "2027-02-01T10:00:00.000Z",
+        status: "PLANNED",
+      })
+
+    expect(response.status).toBe(400)
+  })
+
+  it("ne supprime une réunion que pour la personne qui l'a planifiée", async () => {
+    const owner = await createUser()
+    const stranger = await createUser()
+    const project = await createProject(owner.user._id)
+    const meeting = await Meeting.create({
+      projectId: project._id,
+      title: "À garder",
+      plannedDate: new Date("2027-02-01"),
+      status: "PLANNED",
+      plannedBy: owner.user._id,
+    })
+    const remove = (authorization: string) =>
+      request(app)
+        .delete(`/api/meetings/${meeting._id}`)
+        .set("Authorization", authorization)
+
+    expect((await remove(stranger.authorization)).status).toBe(403)
+    expect(await Meeting.countDocuments()).toBe(1)
+
+    expect((await remove(owner.authorization)).status).toBe(200)
+    expect(await Meeting.countDocuments()).toBe(0)
+  })
 })
 
 describe("Rapport HTML global", () => {
