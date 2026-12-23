@@ -33,6 +33,7 @@ class AuthService {
       }
       return null
     } catch (error) {
+      console.error(error)
       this.logout()
       return null
     }

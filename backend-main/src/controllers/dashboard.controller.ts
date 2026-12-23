@@ -69,6 +69,7 @@ class DashboardController {
 
       res.json({ data: { timeline: allEvents, projects } })
     } catch (error) {
+      console.error(error)
       next(new HttpError(500, errors.INTERNAL_SERVER_ERROR))
     }
   }
@@ -313,6 +314,7 @@ class DashboardController {
 
       res.json({ data: response })
     } catch (error) {
+      console.error(error)
       next(new HttpError(500, errors.INTERNAL_SERVER_ERROR))
     }
   }
@@ -339,6 +341,7 @@ class DashboardController {
       const sprintDetails = await dashboardService.getSprintDetails(sprintId)
       res.json({ data: sprintDetails })
     } catch (error) {
+      console.error(error)
       next(new HttpError(500, errors.INTERNAL_SERVER_ERROR))
     }
   }
@@ -357,6 +360,7 @@ class DashboardController {
 
       res.json({ data: { sprintsStats, projects } })
     } catch (error) {
+      console.error(error)
       next(new HttpError(500, errors.INTERNAL_SERVER_ERROR))
     }
   }
@@ -371,6 +375,7 @@ class DashboardController {
       const summary = await dashboardService.getProjectsSummary(userId)
       res.json({ data: summary })
     } catch (error) {
+      console.error(error)
       next(new HttpError(500, errors.INTERNAL_SERVER_ERROR))
     }
   }
@@ -381,6 +386,7 @@ class DashboardController {
       const activeProjects = await dashboardService.getActiveProjects(userId)
       res.json({ data: activeProjects })
     } catch (error) {
+      console.error(error)
       next(new HttpError(500, errors.INTERNAL_SERVER_ERROR))
     }
   }
