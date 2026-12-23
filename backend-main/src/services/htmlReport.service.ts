@@ -259,7 +259,7 @@ class HtmlReportService {
     const timeline: any[] = []
 
     // Ajouter les réunions
-    meetings.forEach(meeting => {
+    for (const meeting of meetings) {
       timeline.push({
         type: TimelineEventType.MEETING,
         date: meeting.plannedDate,
@@ -271,10 +271,10 @@ class HtmlReportService {
           validatedAt: meeting.validatedAt
         }
       })
-    })
+    }
 
     // Ajouter les validations
-    validations.forEach(validation => {
+    for (const validation of validations) {
       timeline.push({
         type: TimelineEventType.VALIDATION,
         date: validation.createdAt,
@@ -287,10 +287,10 @@ class HtmlReportService {
           note: validation.note
         }
       })
-    })
+    }
 
     // Ajouter les changements de statut
-    taskHistory.forEach(history => {
+    for (const history of taskHistory) {
       timeline.push({
         type: TimelineEventType.TASK,
         date: history.createdAt,
@@ -302,10 +302,10 @@ class HtmlReportService {
           reason: history.reason
         }
       })
-    })
+    }
 
     // Ajouter les dépôts de rapports
-    reportVersions.forEach(version => {
+    for (const version of reportVersions) {
       timeline.push({
         type: TimelineEventType.REPORT,
         date: version.createdAt,
@@ -317,7 +317,7 @@ class HtmlReportService {
           uploadedBy: version.uploadedBy
         }
       })
-    })
+    }
 
     // Trier par date décroissante
     return timeline.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
@@ -329,7 +329,7 @@ class HtmlReportService {
       byTask: [] as any[]
     }
 
-    tasks.forEach((task: any) => {
+    for (const task of tasks) {
       // Vérifier si la tâche est en statut DONE et nécessite validation
       if (task.status === TaskStatus.DONE) {
         const hasValidation = task.validations && task.validations.length > 0
@@ -342,7 +342,7 @@ class HtmlReportService {
           })
         }
       }
-    })
+    }
 
     return pendingValidations
   }
@@ -359,7 +359,7 @@ class HtmlReportService {
     const userStoriesWithTasks = userStories.map((us) => {
       const userStoryTasks = us.tasks || []
       
-      userStoryTasks.forEach((task: any) => {
+      for (const task of userStoryTasks) {
         totalTasks++
         switch (task.status) {
           case TaskStatus.DONE:
@@ -381,7 +381,7 @@ class HtmlReportService {
             todoTasks++
             break
         }
-      })
+      }
 
       return {
         id: us._id,

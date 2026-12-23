@@ -22,7 +22,7 @@ interface GlobalReportViewProps {
   project?: any;
 }
 
-export function GlobalReportView({ report, isLoading, error, project }: GlobalReportViewProps) {
+export function GlobalReportView({ report, isLoading, error, project }: Readonly<GlobalReportViewProps>) {
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -139,13 +139,13 @@ function ReportHeader({
   generatedAt, 
   projectTitle,
  
-}: { 
+}: Readonly<{ 
   title: string; 
   generatedAt: string;
   projectTitle?: string;
   onBack?: () => void;
   onLogout?: () => void;
-}) {
+}>) {
   return (
     <div className="mb-6">
       
@@ -173,7 +173,7 @@ function ReportHeader({
 }
 
 //informations du projet
-function ProjectInfo({ project }: { project: GlobalReport["project"] }) {
+function ProjectInfo({ project }: Readonly<{ project: GlobalReport["project"] }>) {
   const getStateColor = (state: string) => {
     switch (state) {
       case "ACTIVE":
@@ -248,10 +248,10 @@ function ProjectInfo({ project }: { project: GlobalReport["project"] }) {
 function TeamMemberCard({
   role,
   member,
-}: {
+}: Readonly<{
   role: string
   member?: TeamMember | null
-}) {
+}>) {
   if (!member) return null
 
   return (
@@ -268,7 +268,7 @@ function TeamMemberCard({
   )
 }
 
-function TeamSection({ team }: { team: GlobalReport["project"]["team"] }) {
+function TeamSection({ team }: Readonly<{ team: GlobalReport["project"]["team"] }>) {
   if (!team.student && !team.academicSupervisor && !team.companySupervisor) {
     return null
   }
@@ -306,7 +306,7 @@ interface StatItem {
   progress?: number
 }
 
-function StatsCards({ stats }: { stats: StatItem[] }) {
+function StatsCards({ stats }: Readonly<{ stats: StatItem[] }>) {
   return (
     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
       {stats.map((stat, index) => (
@@ -332,9 +332,9 @@ function StatsCards({ stats }: { stats: StatItem[] }) {
 //Global Metrics Cards
 function GlobalMetricsCards({
   stats,
-}: {
+}: Readonly<{
   stats: GlobalReport["statistics"]["global"]
-}) {
+}>) {
   return (
     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
       <div className="bg-blue-50 p-4 rounded-lg">
@@ -365,9 +365,9 @@ function GlobalMetricsCards({
 //Pending Validations Alert
 function PendingValidationsAlert({
   pendingValidations,
-}: {
+}: Readonly<{
   pendingValidations: GlobalReport["pendingValidations"]
-}) {
+}>) {
   if (!pendingValidations || pendingValidations.total === 0) return null
 
   return (
