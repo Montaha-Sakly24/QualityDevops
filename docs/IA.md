@@ -144,3 +144,7 @@ Après compilation du frontend et installation des dépendances de `scripts/meas
 Codex a aidé à transformer le compteur de réunions en lien vers la page du projet et à adapter le scénario Playwright S3. Le scénario S1 reste identique. S3 compte chaque clic après connexion, sans clic pour la saisie au clavier, et conserve le parcours par Projects si le raccourci est absent. Le test vérifie le projet envoyé à l'API, le statut HTTP 201 et la présence de la réunion dans la liste.
 
 Sur le commit 7029e18, la mesure Docker donne 3 clics pour S1 et 5 pour S3. Les essais locaux avec réponses simulées reproduisent ce résultat puis donnent 3 et 3 avec le raccourci. Seule la re-mesure Docker sur la version modifiée permet de confirmer le gain avec le backend et les données de démonstration du projet.
+
+### 18. Rapports HTML, Swagger et mesures M4, M6, M11 et M15 (Wiem Assadi)
+
+Claude a aidé à corriger le typage des rapports HTML (PR #22), à regrouper les blocs Swagger répétés (PR #23), puis à écrire les tests de sécurité, de robustesse et des formulaires, et à corriger les défauts trouvés. Wiem a validé les plans des PR #22 et #23 avant toute modification. Vérification : les nouveaux tests ont d'abord été lancés sur l'ancien code, où 10 tests du backend et 4 des 8 tests de formulaires échouaient.

@@ -1,4 +1,5 @@
 import { Router } from "express"
+import { checkObjectId } from "../middlewares/objectId.middleware"
 import { roleGuard } from "../middlewares/roleGuard.middleware"
 import { UserRole } from "../models/enums"
 import { validateRequest } from "../middlewares/validation.middleware"
@@ -7,10 +8,12 @@ import meetingController from "../controllers/meeting.controller"
 
 const router = Router()
 
+router.param("id", checkObjectId)
+
 router.post(
   "/",
-  validateRequest(scheduleMeetingSchema, "body"),
   roleGuard(UserRole.ETUDIANT),
+  validateRequest(scheduleMeetingSchema, "body"),
   meetingController.scheduleMeeting,
 )
 
@@ -26,6 +29,7 @@ router.delete(
 router.patch(
   "/:id",
   roleGuard(UserRole.ETUDIANT),
+  validateRequest(scheduleMeetingSchema.partial(), "body"),
   meetingController.updateMeetingByStudent,
 )
 

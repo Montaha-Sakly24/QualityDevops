@@ -55,9 +55,13 @@ export const createTaskSchema = z.object({
 export type TcreateTaskSchema = z.infer<typeof createTaskSchema>
 
 export const updateTaskSchema = z.object({
-  title: z.string().max(100, "Title is too long").optional().or(z.literal("")),
+  title: z.string().min(1, "Title is required").max(100, "Title is too long").optional(),
 
-  description: z.string().max(1000, "Description is too long").optional().or(z.literal("")),
+  description: z
+    .string()
+    .min(1, "Description is required")
+    .max(1000, "Description is too long")
+    .optional(),
 
   userStoryId: z.string().optional(),
 

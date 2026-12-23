@@ -9,7 +9,7 @@ export const createUserStorySchema = z.object({
 export type TCreateUserStorySchema = z.infer<typeof createUserStorySchema>
 
 export const updateUserStorySchema = z.object({
-  title: z.string().optional(),
+  title: z.string().min(1, "Title is required").optional(),
   description: z.string().optional(),
   priority: z.number().min(0).max(5).optional(),
   sprintId: z.string().optional(),
