@@ -100,7 +100,8 @@ async getAllReports(userId: string) {
     }
     const updatedReport = await ReportVersion.findByIdAndUpdate(
       reportId,
-      updatedData,
+      // Seules les notes sont modifiables, pas le fichier ni l'auteur.
+      { notes: updatedData.notes },
       { new: true, runValidators: true },
     ) //option lezma for mongoose to force modification and validate the schema
 

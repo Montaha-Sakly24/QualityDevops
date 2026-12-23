@@ -100,6 +100,13 @@ class UserStoryService {
     const authorized = await this.isAuthorizedForUserStory(userId, storyId)
     if (!authorized) throw new HttpError(403, errors.AUTH.FORBIDDEN_USER)
 
+    // Une user story ne peut pas être déplacée vers le sprint d'un autre projet.
+    if (
+      update.sprintId &&
+      !(await this.isAuthorizedForSprint(userId, update.sprintId))
+    )
+      throw new HttpError(403, errors.AUTH.FORBIDDEN_USER)
+
     const updated = await UserStory.findByIdAndUpdate(storyId, update, {
       new: true,
       runValidators: true,

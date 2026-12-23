@@ -2,7 +2,11 @@ import os from "os"
 import jwt from "jsonwebtoken"
 import mongoose, { Types } from "mongoose"
 import { MongoMemoryServer } from "mongodb-memory-server-core"
+import { Project } from "../../src/models/project"
+import { Sprint } from "../../src/models/sprint"
+import { Task } from "../../src/models/task"
 import { User } from "../../src/models/user"
+import { UserStory } from "../../src/models/userStory"
 import { UserRole } from "../../src/models/enums"
 
 let server: MongoMemoryServer | undefined
@@ -39,4 +43,35 @@ export async function createUser(role: UserRole = UserRole.ETUDIANT) {
     { expiresIn: "5m" },
   )
   return { user, authorization: `Bearer ${token}` }
+}
+
+// Crée un projet complet : ses trois membres, un sprint, une user story et une tâche.
+export async function createProjectTree() {
+  const student = await createUser()
+  const academic = await createUser(UserRole.ENCADRANT_UNIVERSITAIRE)
+  const company = await createUser(UserRole.ENCADRANT_ENTREPRISE)
+  const project = await Project.create({
+    title: "PFE de test",
+    startDate: new Date("2027-01-01"),
+    endDate: new Date("2027-06-30"),
+    student: student.user._id,
+    academicSupervisor: academic.user._id,
+    companySupervisor: company.user._id,
+  })
+  const sprint = await Sprint.create({
+    projectId: project._id,
+    title: "Sprint 1",
+    startDate: new Date("2027-01-01"),
+    endDate: new Date("2027-01-15"),
+    order: 1,
+  })
+  const story = await UserStory.create({
+    title: "Se connecter",
+    sprintId: sprint._id,
+  })
+  const task = await Task.create({
+    title: "Écrire le formulaire",
+    userStoryId: story._id,
+  })
+  return { student, academic, company, project, sprint, story, task }
 }
