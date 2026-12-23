@@ -1,3 +1,9 @@
+import {
+  errorResponses,
+  jsonBody,
+  jsonResponse,
+  pathParam,
+} from "../swagger.components"
 import { SwaggerModule } from "../swagger.types"
 
 export const sprintSwagger: SwaggerModule = {
@@ -8,26 +14,10 @@ export const sprintSwagger: SwaggerModule = {
         summary: "Create a new sprint",
         description: "Create a sprint for a project",
         security: [{ bearerAuth: [] }],
-        requestBody: {
-          required: true,
-          content: {
-            "application/json": {
-              schema: { $ref: "#/components/schemas/CreateSprintInput" },
-            },
-          },
-        },
+        requestBody: jsonBody("CreateSprintInput"),
         responses: {
-          "201": {
-            description: "Sprint created successfully",
-            content: {
-              "application/json": {
-                schema: { $ref: "#/components/schemas/SprintResponse" },
-              },
-            },
-          },
-          "400": { description: "Invalid request" },
-          "401": { description: "Unauthorized" },
-          "403": { description: "Forbidden" },
+          "201": jsonResponse("Sprint created successfully", "SprintResponse"),
+          ...errorResponses(400, 401, 403),
         },
       },
     },
@@ -38,21 +28,9 @@ export const sprintSwagger: SwaggerModule = {
         summary: "Get sprints by project",
         description: "Retrieve all sprints belonging to a project",
         security: [{ bearerAuth: [] }],
-        parameters: [
-          {
-            name: "projectId",
-            in: "path",
-            required: true,
-            schema: { type: "string" },
-            description: "Project ID",
-          },
-        ],
+        parameters: [pathParam("projectId", "Project ID")],
         responses: {
-          "200": {
-            description: "Sprints retrieved successfully",
-            content: {
-              "application/json": {
-                schema: {
+          "200": jsonResponse("Sprints retrieved successfully", {
                   type: "object",
                   properties: {
                     sprints: {
@@ -60,12 +38,8 @@ export const sprintSwagger: SwaggerModule = {
                       items: { $ref: "#/components/schemas/Sprint" },
                     },
                   },
-                },
-              },
-            },
-          },
-          "401": { description: "Unauthorized" },
-          "403": { description: "Forbidden" },
+                }),
+          ...errorResponses(401, 403),
         },
       },
     },
@@ -76,27 +50,10 @@ export const sprintSwagger: SwaggerModule = {
         summary: "Get sprint by ID",
         description: "Retrieve a sprint by its identifier",
         security: [{ bearerAuth: [] }],
-        parameters: [
-          {
-            name: "id",
-            in: "path",
-            required: true,
-            schema: { type: "string" },
-            description: "Sprint ID",
-          },
-        ],
+        parameters: [pathParam("id", "Sprint ID")],
         responses: {
-          "200": {
-            description: "Sprint found",
-            content: {
-              "application/json": {
-                schema: { $ref: "#/components/schemas/SprintResponse" },
-              },
-            },
-          },
-          "401": { description: "Unauthorized" },
-          "403": { description: "Forbidden" },
-          "404": { description: "Sprint not found" },
+          "200": jsonResponse("Sprint found", "SprintResponse"),
+          ...errorResponses(401, 403, 404),
         },
       },
       put: {
@@ -104,35 +61,11 @@ export const sprintSwagger: SwaggerModule = {
         summary: "Update a sprint",
         description: "Update sprint details",
         security: [{ bearerAuth: [] }],
-        parameters: [
-          {
-            name: "id",
-            in: "path",
-            required: true,
-            schema: { type: "string" },
-            description: "Sprint ID",
-          },
-        ],
-        requestBody: {
-          required: true,
-          content: {
-            "application/json": {
-              schema: { $ref: "#/components/schemas/UpdateSprintInput" },
-            },
-          },
-        },
+        parameters: [pathParam("id", "Sprint ID")],
+        requestBody: jsonBody("UpdateSprintInput"),
         responses: {
-          "200": {
-            description: "Sprint updated successfully",
-            content: {
-              "application/json": {
-                schema: { $ref: "#/components/schemas/SprintResponse" },
-              },
-            },
-          },
-          "401": { description: "Unauthorized" },
-          "403": { description: "Forbidden" },
-          "404": { description: "Sprint not found" },
+          "200": jsonResponse("Sprint updated successfully", "SprintResponse"),
+          ...errorResponses(401, 403, 404),
         },
       },
       delete: {
@@ -140,27 +73,10 @@ export const sprintSwagger: SwaggerModule = {
         summary: "Delete sprint",
         description: "Remove a sprint permanently",
         security: [{ bearerAuth: [] }],
-        parameters: [
-          {
-            name: "id",
-            in: "path",
-            schema: { type: "string" },
-            required: true,
-            description: "Sprint ID",
-          },
-        ],
+        parameters: [pathParam("id", "Sprint ID")],
         responses: {
-          "200": {
-            description: "Sprint deleted successfully",
-            content: {
-              "application/json": {
-                schema: { $ref: "#/components/schemas/SuccessResponse" },
-              },
-            },
-          },
-          "401": { description: "Unauthorized" },
-          "403": { description: "Forbidden" },
-          "404": { description: "Sprint not found" },
+          "200": jsonResponse("Sprint deleted successfully", "SuccessResponse"),
+          ...errorResponses(401, 403, 404),
         },
       },
     },

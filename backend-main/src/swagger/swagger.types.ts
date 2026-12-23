@@ -35,7 +35,7 @@ export interface SwaggerRequestBody {
 }
 
 export interface SwaggerResponses {
-  [statusCode: string]: SwaggerResponse
+  [statusCode: string]: SwaggerResponse | { $ref: string }
 }
 
 export interface SwaggerResponse {

@@ -1,3 +1,4 @@
+import { commonResponses } from "./swagger.components"
 import { SwaggerModule, SwaggerTag } from "../swagger/swagger.types"
 
 export class SwaggerManager {
@@ -34,7 +35,7 @@ export class SwaggerManager {
           },
         },
         schemas: {} as any,
-        responses: {} as any,
+        responses: commonResponses,
       },
       tags: [] as SwaggerTag[],
       paths: {} as any,
