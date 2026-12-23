@@ -2,7 +2,7 @@ import { SwaggerModule } from "../swagger.types"
 
 export const authSwagger: SwaggerModule = {
   paths: {
-    "/auth/signup": {
+    "/api/auth/signup": {
       post: {
         tags: ["Authentication"],
         summary: "Create a new user account",
@@ -36,7 +36,7 @@ export const authSwagger: SwaggerModule = {
         },
       },
     },
-    "/auth/login": {
+    "/api/auth/login": {
       post: {
         tags: ["Authentication"],
         summary: "User login",
@@ -71,7 +71,7 @@ export const authSwagger: SwaggerModule = {
         },
       },
     },
-    "/auth/refresh-token": {
+    "/api/auth/refresh-token": {
       post: {
         tags: ["Authentication"],
         summary: "Refresh JWT token",
@@ -96,34 +96,6 @@ export const authSwagger: SwaggerModule = {
           },
           "401": {
             description: "Invalid or expired refresh token",
-            content: {
-              "application/json": {
-                schema: { $ref: "#/components/schemas/ErrorResponse" },
-              },
-            },
-          },
-          "500": { description: "Internal server error" },
-        },
-      },
-    },
-    "/auth/accounts": {
-      get: {
-        tags: ["Authentication"],
-        summary: "Get all user accounts",
-        description:
-          "Retrieves the list of all users (authentication required)",
-        security: [{ bearerAuth: [] }],
-        responses: {
-          "200": {
-            description: "Users retrieved successfully",
-            content: {
-              "application/json": {
-                schema: { $ref: "#/components/schemas/UsersListResponse" },
-              },
-            },
-          },
-          "401": {
-            description: "Unauthorized (missing or invalid token)",
             content: {
               "application/json": {
                 schema: { $ref: "#/components/schemas/ErrorResponse" },
@@ -193,17 +165,6 @@ export const authSwagger: SwaggerModule = {
       },
     },
 
-    UsersListResponse: {
-      type: "object",
-      properties: {
-        success: { type: "boolean", example: true },
-        data: {
-          type: "array",
-          items: { $ref: "#/components/schemas/User" },
-        },
-        count: { type: "number", example: 5 },
-      },
-    },
 
     User: {
       type: "object",

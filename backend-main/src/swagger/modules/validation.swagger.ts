@@ -3,7 +3,7 @@ import { SwaggerModule } from "../swagger.types"
 
 export const validationSwagger: SwaggerModule = {
   paths: {
-    "/api/validations": {
+    "/api/validation": {
       post: {
         tags: ["Validations"],
         summary: "Créer une nouvelle validation",
@@ -39,7 +39,7 @@ export const validationSwagger: SwaggerModule = {
         },
       },
     },
-    "/api/validations/task/{taskId}": {
+    "/api/validation/task/{taskId}": {
       get: {
         tags: ["Validations"],
         summary: "Obtenir les validations par ID de tâche",
@@ -74,7 +74,7 @@ export const validationSwagger: SwaggerModule = {
         },
       },
     },
-    "/api/validations/user-story/{userStoryId}": {
+    "/api/validation/userStory/{userStoryId}": {
       get: {
         tags: ["Validations"],
         summary: "Obtenir les validations par ID de user story",
@@ -109,7 +109,7 @@ export const validationSwagger: SwaggerModule = {
         },
       },
     },
-    "/api/validations/sprint/{sprintId}": {
+    "/api/validation/sprint/{sprintId}": {
       get: {
         tags: ["Validations"],
         summary: "Obtenir les validations par ID de sprint",
@@ -140,43 +140,6 @@ export const validationSwagger: SwaggerModule = {
           },
           "401": {
             description: "Non autorisé",
-          },
-        },
-      },
-    },
-    "/api/validations/{validationId}": {
-      get: {
-        tags: ["Validations"],
-        summary: "Obtenir une validation par ID",
-        description: "Récupère une validation spécifique par son identifiant.",
-        security: [{ bearerAuth: [] }],
-        parameters: [
-          {
-            name: "validationId",
-            in: "path",
-            required: true,
-            schema: {
-              type: "string",
-            },
-            description: "ID de la validation",
-          },
-        ],
-        responses: {
-          "200": {
-            description: "Validation trouvée",
-            content: {
-              "application/json": {
-                schema: {
-                  $ref: "#/components/schemas/ValidationResponse",
-                },
-              },
-            },
-          },
-          "401": {
-            description: "Non autorisé",
-          },
-          "404": {
-            description: "Validation non trouvée",
           },
         },
       },
