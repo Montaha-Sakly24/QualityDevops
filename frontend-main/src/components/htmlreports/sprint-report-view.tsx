@@ -21,7 +21,7 @@ interface SprintReportViewProps {
   selectedSprint?: any;
 }
 
-export function SprintReportView({ report, isLoading, error, project, selectedSprint }: SprintReportViewProps) {
+export function SprintReportView({ report, isLoading, error, project, selectedSprint }: Readonly<SprintReportViewProps>) {
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -133,14 +133,14 @@ function ReportHeader({
   sprintTitle,
   sprintOrder,
   
-}: { 
+}: Readonly<{ 
   title: string; 
   generatedAt: string;
   sprintTitle?: string;
   sprintOrder?: number;
   onBack?: () => void;
   onLogout?: () => void;
-}) {
+}>) {
   return (
     <div className="mb-6">
       
@@ -174,7 +174,7 @@ const statusColors = {
   PLANNED: "bg-gray-100 text-gray-700 border-gray-200",
   Done: "bg-red-100 text-red-700 border-red-200",
 }
-function SprintInfo({ sprint }: { sprint: SprintReport['sprint'] }) {
+function SprintInfo({ sprint }: Readonly<{ sprint: SprintReport['sprint'] }>) {
   return (
     <Card>
       <CardHeader className="pb-2">
@@ -216,7 +216,7 @@ function SprintInfo({ sprint }: { sprint: SprintReport['sprint'] }) {
   );
 }
 
-function SprintValidationStats({ statistics }: { statistics: SprintReport['statistics'] }) {
+function SprintValidationStats({ statistics }: Readonly<{ statistics: SprintReport['statistics'] }>) {
   return (
     <div className="grid grid-cols-2 gap-4">
       <div className="bg-green-50 p-4 rounded-lg">
@@ -240,7 +240,7 @@ function SprintValidationStats({ statistics }: { statistics: SprintReport['stati
   );
 }
 
-function StatsCards({ stats }: { stats: Array<{ label: string; value: string | number; subtext?: string; progress?: number }> }) {
+function StatsCards({ stats }: Readonly<{ stats: Array<{ label: string; value: string | number; subtext?: string; progress?: number }> }>) {
   return (
     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
       {stats.map((stat, index) => (
