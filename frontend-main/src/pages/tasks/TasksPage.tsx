@@ -326,7 +326,7 @@ export default function TasksPage() {
               </div>
               <div>
                 <p
-                  className={`text-[9px] font-bold uppercase leading-none mb-1 ${activeFilter === "TO_DO" ? "text-blue-100" : "text-blue-600"}`}
+                  className={`text-[9px] font-bold uppercase leading-none mb-1 ${activeFilter === "TODO" ? "text-white" : "text-blue-700"}`}
                 >
                   To Do
                 </p>
@@ -339,7 +339,7 @@ export default function TasksPage() {
               onClick={() => setActiveFilter("INPROGRESS")}
               className={`flex items-center gap-3 px-4 py-2.5 rounded-2xl min-w-[110px] cursor-pointer transition-all border ${
                 activeFilter === "INPROGRESS"
-                  ? "bg-amber-500 text-white border-amber-500 shadow-md"
+                  ? "bg-amber-800 text-white border-amber-800 shadow-md"
                   : "bg-white border-amber-100 text-amber-900 hover:border-amber-300"
               }`}
             >
@@ -352,7 +352,7 @@ export default function TasksPage() {
               </div>
               <div>
                 <p
-                  className={`text-[9px] font-bold uppercase leading-none mb-1 ${activeFilter === "INPROGRESS" ? "text-amber-50" : "text-amber-600"}`}
+                  className={`text-[9px] font-bold uppercase leading-none mb-1 ${activeFilter === "INPROGRESS" ? "text-white" : "text-amber-800"}`}
                 >
                   In Progress
                 </p>
@@ -367,7 +367,7 @@ export default function TasksPage() {
               onClick={() => setActiveFilter("DONE")}
               className={`flex items-center gap-3 px-4 py-2.5 rounded-2xl min-w-[110px] cursor-pointer transition-all border ${
                 activeFilter === "DONE"
-                  ? "bg-green-600 text-white border-green-600 shadow-md"
+                  ? "bg-green-800 text-white border-green-800 shadow-md"
                   : "bg-white border-green-100 text-green-900 hover:border-green-300"
               }`}
             >
@@ -380,7 +380,7 @@ export default function TasksPage() {
               </div>
               <div>
                 <p
-                  className={`text-[9px] font-bold uppercase leading-none mb-1 ${activeFilter === "DONE" ? "text-green-100" : "text-green-600"}`}
+                  className={`text-[9px] font-bold uppercase leading-none mb-1 ${activeFilter === "DONE" ? "text-white" : "text-green-800"}`}
                 >
                   Done
                 </p>
@@ -421,7 +421,7 @@ export default function TasksPage() {
               <p className="text-gray-500 font-medium">
                 No tasks found for this story.
               </p>
-              <p className="text-sm text-gray-400">
+              <p className="text-sm text-gray-600">
                 Click "Add New Task" to get started.
               </p>
             </div>

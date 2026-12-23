@@ -3,7 +3,7 @@
 #
 # L'analyse réutilise les services de infra/mesure/compose.yaml : mêmes outils et mêmes
 # versions que la mesure de l'état zéro. Les seuils viennent du contrat (docs/contrat-qualite.md) ;
-# M2 et M17 sont affichés sans bloquer jusqu'à leur correction (infra/ci/quality-gate.json).
+# M2 et M17 sont bloquants (infra/ci/quality-gate.json).
 
 name: CI
 

@@ -1,6 +1,6 @@
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useState } from "react"
 import { AxiosError } from "axios"
 import { Upload, X } from "lucide-react"
 
@@ -27,8 +27,7 @@ interface ReportFormProps {
 type FormValues = TUpdateReportSchema
 
 export function ReportForm({ onSubmit, onCancel, isPending, error }: ReportFormProps) {
-  const fileInputRef = useRef<HTMLInputElement>(null)
-    const [selectedFile, setSelectedFile] = useState<File | null>(null)
+  const [selectedFile, setSelectedFile] = useState<File | null>(null)
 
   const form = useForm<FormValues>({
     resolver: zodResolver(UpdateReportSchema),
@@ -53,7 +52,6 @@ export function ReportForm({ onSubmit, onCancel, isPending, error }: ReportFormP
 
   const handleRemoveFile = () => {
     setSelectedFile(null)
-    if (fileInputRef.current) fileInputRef.current.value = ""
   }
 
   const handleSubmit = (data: FormValues) => {
@@ -79,27 +77,23 @@ export function ReportForm({ onSubmit, onCancel, isPending, error }: ReportFormP
 
         {/* Zone de sélection de fichier */}
         <div className="space-y-2">
-          <label className="text-sm font-medium leading-none">
+          <p className="text-sm font-medium leading-none">
             Report File <span className="text-red-500">*</span>
-          </label>
+          </p>
 
           {!selectedFile ? (
-            <div
-              className="border-2 border-dashed rounded-lg p-6 flex flex-col items-center gap-2 cursor-pointer hover:border-primary transition-colors"
-              onClick={() => fileInputRef.current?.click()}
-            >
+            <label className="border-2 border-dashed rounded-lg p-6 flex flex-col items-center gap-2 cursor-pointer hover:border-primary focus-within:ring-2 focus-within:ring-primary transition-colors">
               <Upload className="h-8 w-8 text-gray-400" />
-              <p className="text-sm text-gray-500">Click to select a PDF file</p>
+              <span className="text-sm text-gray-600">Select a PDF file</span>
               <input
-                ref={fileInputRef}
                 type="file"
                 accept=".pdf"
-                className="hidden"
+                className="sr-only"
                 onChange={handleFileChange}
               />
-            </div>
+            </label>
           ) : (
-                        <div className="flex items-center justify-between p-3 bg-blue-50 border border-blue-200 rounded-lg">
+            <div className="flex items-center justify-between p-3 bg-blue-50 border border-blue-200 rounded-lg">
               <span className="text-sm text-blue-700 font-medium truncate max-w-[300px]">
                 📄 {selectedFile.name}
               </span>
