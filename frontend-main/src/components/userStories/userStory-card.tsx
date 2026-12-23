@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Calendar, Edit, Trash2, Eye } from "lucide-react"
 import { format } from "date-fns"
-import { useNavigate } from "react-router-dom"
+import { Link } from "react-router-dom"
 import type { UserStory } from "@/types/userStory.types"
 
 interface UserStoryCardProps {
@@ -22,14 +22,7 @@ export function UserStoryCard({
   onDelete,
   currentUpdatingId,
 }: UserStoryCardProps) {
-  const navigate = useNavigate()
-
   const isThisUpdating = currentUpdatingId === userStory._id
-
-  // Navigation vers tasks
-  const handleTitleClick = () => {
-    navigate(`/tasks?userStoryId=${userStory._id}`)
-  }
 
   // 🎨 Couleurs par priorité
   const getPriorityColor = (priority: number) => {
@@ -56,12 +49,13 @@ export function UserStoryCard({
           <div className="flex-1">
 
             {/* TITLE */}
-            <CardTitle
-              className="text-xl mb-2 cursor-pointer hover:text-blue-600 hover:underline transition-colors"
-              onClick={handleTitleClick}
-              title="Click to view tasks"
-            >
-              User Story : {userStory.title}
+            <CardTitle className="text-xl mb-2">
+              <Link
+                to={`/tasks?userStoryId=${userStory._id}`}
+                className="hover:text-blue-600 hover:underline transition-colors"
+              >
+                User Story : {userStory.title}
+              </Link>
             </CardTitle>
 
             {/* DESCRIPTION */}
@@ -77,6 +71,7 @@ export function UserStoryCard({
             <Button
               variant="ghost"
               size="icon"
+              aria-label={`View user story: ${userStory.title}`}
               onClick={() => onView(userStory)}
               disabled={isThisUpdating}
             >
@@ -88,6 +83,7 @@ export function UserStoryCard({
                 <Button
                   variant="ghost"
                   size="icon"
+                  aria-label={`Edit user story: ${userStory.title}`}
                   onClick={() => onEdit(userStory)}
                   disabled={isThisUpdating}
                 >
@@ -97,6 +93,7 @@ export function UserStoryCard({
                 <Button
                   variant="ghost"
                   size="icon"
+                  aria-label={`Delete user story: ${userStory.title}`}
                   onClick={() => onDelete(userStory)}
                   disabled={isThisUpdating}
                 >

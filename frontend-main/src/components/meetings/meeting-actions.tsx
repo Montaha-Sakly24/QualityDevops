@@ -33,7 +33,7 @@ export function MeetingActions({
 
         <div className="flex flex-col gap-2 md:flex-row md:items-center">
           <Select value={statusFilter} onValueChange={onStatusFilterChange}>
-            <SelectTrigger className="w-full md:w-44">
+            <SelectTrigger aria-label="Filter meetings by status" className="w-full md:w-44">
               <SelectValue placeholder="Filter status" />
             </SelectTrigger>
             <SelectContent>

@@ -90,7 +90,10 @@ export function SprintCard({
               onValueChange={(newStatus) => onStatusChange(sprint._id, newStatus)}
               disabled={isThisSprintUpdating}
             >
-              <SelectTrigger className="w-[140px] h-8 border-0 shadow-none p-0 hover:bg-transparent">
+              <SelectTrigger
+                aria-label={`Status of sprint ${sprint.order}: ${sprint.title}`}
+                className="w-[140px] h-8 border-0 shadow-none p-0 hover:bg-transparent"
+              >
                 <SelectValue>
                   <SelectedValue />
                 </SelectValue>
