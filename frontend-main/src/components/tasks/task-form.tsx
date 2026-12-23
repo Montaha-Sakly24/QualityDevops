@@ -15,8 +15,9 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 
 import { createTaskSchema, updateTaskSchema } from "@/schemas/tasks.schema"
-import type { Task } from "@/types/task.types"
-import { toast } from "sonner"
+import type { Task, CreateTaskDto } from "@/types/task.types"
+import { isAxiosError } from "axios"
+import { UserRole } from "@/types/enums"
 import projectService from "@/services/project.service"
 
 interface TaskFormValues {
@@ -30,7 +31,7 @@ interface TaskFormValues {
 interface TaskFormProps {
   userStoryId: string
   task?: Task
-  onSubmit: (data: TaskFormValues) => Promise<void>
+  onSubmit: (data: CreateTaskDto) => Promise<void>
   onCancel: () => void
   isPending?: boolean
 }
@@ -76,32 +77,44 @@ export function TaskForm({
   }, [task, form])
 
   const handleInternalSubmit = async (data: TaskFormValues) => {
+    let user
     try {
-      const user = await projectService.getUserByEmail(data.supervisorEmail)
-
-      if (user && user.role === "ETUDIANT") {
-        form.setError("supervisorEmail", {
-          type: "manual",
-          message: "A student cannot be assigned as a supervisor.",
-        })
-        toast.error("Invalid Role", {
-          description:
-            "Please select a teacher or staff member as the supervisor.",
-        })
-        return
+      user = await projectService.getUserByEmail(data.supervisorEmail)
+    } catch (error) {
+      if (isAxiosError(error) && error.response?.status === 404) {
+        form.setError("supervisorEmail", { message: "No user found with this email." }, { shouldFocus: true })
+      } else {
+        form.setError("root", { message: "Could not verify the supervisor. Please try again." })
       }
+      return
+    }
 
-      await onSubmit(data)
-    } catch (err) {
+    if (!user?._id || (user.role !== UserRole.ENCADRANT_UNIVERSITAIRE && user.role !== UserRole.ENCADRANT_ENTREPRISE)) {
       form.setError("supervisorEmail", {
-        type: "manual",
-        message: "User not found or connection error.",
+        message: "Select a university or company supervisor.",
+      }, { shouldFocus: true })
+      return
+    }
+
+    try {
+      await onSubmit({
+        title: data.title,
+        description: data.description,
+        estimatedHours: data.estimatedHours,
+        userStoryId: data.userStoryId,
+        assignedId: user._id,
       })
-      toast.error("User Lookup Failed", {
-        description: "Could not verify the supervisor email address.",
+    } catch (error) {
+      const forbidden = isAxiosError(error) && error.response?.status === 403
+      form.setError("root", {
+        message: forbidden
+          ? "You do not have permission to save this task."
+          : "Could not save the task. Please try again.",
       })
     }
   }
+
+  const saving = isPending || form.formState.isSubmitting
 
   return (
     <Form {...form}>
@@ -110,7 +123,7 @@ export function TaskForm({
         className="space-y-4"
       >
         {form.formState.errors.root && (
-          <div className="p-3 bg-red-50 text-red-600 text-sm rounded-lg border border-red-100">
+          <div role="alert" className="p-3 bg-red-50 text-red-800 text-sm rounded-lg border border-red-100">
             {form.formState.errors.root.message}
           </div>
         )}
@@ -195,8 +208,8 @@ export function TaskForm({
           <Button type="button" variant="outline" onClick={onCancel}>
             Cancel
           </Button>
-          <Button type="submit" disabled={isPending} className="min-w-[100px]">
-            {isPending
+          <Button type="submit" disabled={saving} className="min-w-[100px]">
+            {saving
               ? "Saving..."
               : isEditing
                 ? "Update Task"
