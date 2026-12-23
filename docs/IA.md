@@ -132,3 +132,9 @@ Claude a aidé à corriger les 8 erreurs ignorées du périmètre de Wiem, 3 bug
 Codex a aidé à relier les rapports axe-core aux composants React, à corriger les noms accessibles, les contrastes et les commandes au clavier, puis à vérifier le seuil M17. Le script `node scripts/measure/accessibilite.mjs docs/mesures/v0/web` retrouve 11 occurrences critiques, 8 sérieuses et 71 noms accessibles sur 82.
 
 Le contrôle local utilise des réponses API simulées, les dépendances disponibles hors ligne et axe-core 4.10.2. Il faut confirmer les résultats avec la version 4.14.1 du projet et les données de démonstration. Le menu fermé ne figure plus dans l’arbre d’accessibilité. Il faut donc aussi vérifier le menu ouvert, le retour du focus et la fermeture par Échap. Pour M18, on recalcule le dénominateur à partir des occurrences effectivement évaluées.
+
+### 16. Commandes et formulaire de tâches
+
+Codex a aidé à remplacer les quatre filtres cliquables par des boutons et à séparer la vérification de l’encadrant de l’enregistrement. La page et le formulaire recherchaient deux fois le même utilisateur. Le formulaire réutilise désormais l’identifiant obtenu à la première recherche.
+
+Après compilation du frontend et installation des dépendances de `scripts/measure`, lancer `node --test scripts/measure/taches.test.mjs` à la racine. Le test Playwright simule les réponses HTTP et vérifie la navigation au clavier, le refus d’un étudiant, le compte introuvable, les erreurs du service, la création et la modification. Il ne mesure pas le backend. Les constats S1082, S6848 et S2486 restent à confirmer avec SonarQube.
