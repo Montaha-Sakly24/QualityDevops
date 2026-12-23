@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { useNavigate, useSearchParams } from "react-router-dom"
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom"
 import { AlertCircle, Loader2 } from "lucide-react"
 
 import authService from "@/services/auth.service"
@@ -41,6 +41,7 @@ import { AppLayout } from "@/components/layout/app-layout"
 
 export default function MeetingsPage() {
   const navigate = useNavigate()
+  const fromDashboard = useLocation().state?.fromDashboard === true
   const [searchParams] = useSearchParams()
   const queryClient = useQueryClient()
   const currentUser = authService.getCurrentUser()
@@ -219,7 +220,7 @@ export default function MeetingsPage() {
           : "All accessible meetings"
       }
       showBackButton
-      onBack={() => (projectIdFromUrl ? navigate("/projects") : navigate(-1))}
+      onBack={() => (projectIdFromUrl && !fromDashboard ? navigate("/projects") : navigate(-1))}
     >
       <div className="space-y-6">
         <MeetingActions
