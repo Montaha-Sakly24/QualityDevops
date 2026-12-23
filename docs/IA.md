@@ -112,3 +112,7 @@ Claude a aidé à écrire `scripts/analyse/pareto.py`, à ajouter l'export par f
 ### 12. Tests automatisés du backend (Wiem Assadi)
 
 Claude a aidé à écrire les 10 tests, la configuration de Jest et l'étape de couverture dans la CI (PR #18). Wiem a fixé le cadre, puis validé l'ordre des actions et le plan. Rejeté : une version de `mongodb-memory-server` avec 3 failles critiques. Corrigé : un calcul de couverture faux (41,6 % au lieu de 7,5 %) et des tests d'intégration qui échouaient dans la CI.
+
+### 13. Erreurs ignorées (Wiem Assadi)
+
+Claude a aidé à corriger les 8 erreurs ignorées du périmètre de Wiem, 3 bugs trouvés en relisant ce code, et à écrire les tests des cas d'échec. Wiem a validé le plan et le périmètre avant toute modification. Corrigé : le premier plan changeait seulement l'adresse de renouvellement de session, ce qui aurait effacé l'utilisateur enregistré.

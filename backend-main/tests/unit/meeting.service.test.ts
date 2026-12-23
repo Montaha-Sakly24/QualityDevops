@@ -23,7 +23,7 @@ describe("MeetingService", () => {
         },
         studentId,
       ),
-    ).rejects.toThrow("Project not found")
+    ).rejects.toThrow(errors.PROJECT.NO_PROJECT.message)
 
     // La recherche porte bien sur ce projet ET sur cet étudiant.
     expect(findProject).toHaveBeenCalledWith({

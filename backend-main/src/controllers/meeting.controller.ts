@@ -73,6 +73,7 @@ class MeetingController {
         data: meetings,
       })
     } catch (error: any) {
+      console.error(error)
       next(new HttpError(500, errors.INTERNAL_SERVER_ERROR))
     }
   }
