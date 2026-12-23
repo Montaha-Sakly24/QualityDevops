@@ -186,8 +186,11 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Récupérer le code
+      # Historique complet : M9 compare le code au tag v0-baseline.
+      - name: Récupérer le code et l'historique
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Installer Node.js
         uses: actions/setup-node@v4
         with:
@@ -202,6 +205,11 @@ jobs:
         with:
           name: rapports-web
           path: rapports/web
+      - name: Récupérer la couverture du backend (M9)
+        uses: actions/download-artifact@v4
+        with:
+          name: couverture-backend
+          path: rapports/couverture
       - name: Comparer aux seuils du contrat
         run: node infra/ci/quality-gate.mjs rapports
 
