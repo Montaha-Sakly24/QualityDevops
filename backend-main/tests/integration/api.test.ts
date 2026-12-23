@@ -5,6 +5,7 @@ import app from "../../src/app"
 import { TaskStatus } from "../../src/models/enums"
 import { Meeting } from "../../src/models/meeting"
 import { Project } from "../../src/models/project"
+import { RefreshToken } from "../../src/models/refreshToken"
 import { Sprint } from "../../src/models/sprint"
 import { Task } from "../../src/models/task"
 import { UserStory } from "../../src/models/userStory"
@@ -41,6 +42,26 @@ describe("Accès protégé", () => {
     expect(withoutToken.status).toBe(401)
     expect(withForgedToken.status).toBe(401)
   })
+
+  // Le frontend dépend de cette adresse et de cette réponse (services/api.ts).
+  it("renouvelle la session sur /auth/refresh-token avec un jeton utilisable", async () => {
+    const { user } = await createUser()
+    await RefreshToken.create({
+      token: "jeton-de-renouvellement",
+      user: user._id,
+      expiresAt: new Date(Date.now() + 60_000),
+    })
+
+    const renewed = await request(app)
+      .post("/api/auth/refresh-token")
+      .set("Cookie", "refreshToken=jeton-de-renouvellement")
+    expect(renewed.status).toBe(200)
+
+    const read = await request(app)
+      .get("/api/meetings")
+      .set("Authorization", `Bearer ${renewed.body.token}`)
+    expect(read.status).toBe(200)
+  })
 })
 
 describe("Réunions", () => {
@@ -71,6 +92,45 @@ describe("Réunions", () => {
       plannedDate: "2027-02-01T10:00:00.000Z",
       plannedBy: user._id.toString(),
     })
+  })
+
+  it("répond 400 si le projet n'existe pas", async () => {
+    const { authorization } = await createUser()
+
+    const response = await request(app)
+      .post("/api/meetings")
+      .set("Authorization", authorization)
+      .send({
+        projectId: new Types.ObjectId().toString(),
+        title: "Réunion impossible",
+        plannedDate: "2027-02-01T10:00:00.000Z",
+        status: "PLANNED",
+      })
+
+    expect(response.status).toBe(400)
+  })
+
+  it("ne supprime une réunion que pour la personne qui l'a planifiée", async () => {
+    const owner = await createUser()
+    const stranger = await createUser()
+    const project = await createProject(owner.user._id)
+    const meeting = await Meeting.create({
+      projectId: project._id,
+      title: "À garder",
+      plannedDate: new Date("2027-02-01"),
+      status: "PLANNED",
+      plannedBy: owner.user._id,
+    })
+    const remove = (authorization: string) =>
+      request(app)
+        .delete(`/api/meetings/${meeting._id}`)
+        .set("Authorization", authorization)
+
+    expect((await remove(stranger.authorization)).status).toBe(403)
+    expect(await Meeting.countDocuments()).toBe(1)
+
+    expect((await remove(owner.authorization)).status).toBe(200)
+    expect(await Meeting.countDocuments()).toBe(0)
   })
 })
 

@@ -18,7 +18,7 @@ class MeetingService {
       student: plannedBy,
     })
     if (!project) {
-      throw new Error("Project not found ")
+      throw new Error(errors.PROJECT.NO_PROJECT.message)
     }
     if (data.refs && data.refs.length > 0) {
       for (const ref of data.refs) {
@@ -98,14 +98,10 @@ class MeetingService {
   }
 
   async deleteMeeting(id: string, userId: string) {
-    const deletedMeeting = await Meeting.findByIdAndDelete(id)
-    if (!deletedMeeting) {
-      throw new Error(errors.VALIDATION.MEETING_NOT_FOUND.message)
-    }
-    if (deletedMeeting.plannedBy.toString() !== userId.toString()) {
-      throw new Error(errors.AUTH.UNAUTHORIZED.message)
-    }
-    return deletedMeeting
+    // Vérifie les droits (et l'existence) avant de supprimer.
+    const meeting = await this.getMeetingById(id, userId)
+    await meeting.deleteOne()
+    return meeting
   }
 
   async updateMeetingByStudent(
