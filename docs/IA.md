@@ -106,3 +106,9 @@ Claude a aidé à écrire `scripts/analyse/pareto.py`, à ajouter l'export par f
   - les métriques et les motifs sans action ont une décision écrite ;
   - M2 et M17 suivent une règle de transition (contrat, version 1.5).
 - **Point critique** — M7 et M12 n’ont pas pu être mesurées en v0 : le plan le dit explicitement, sans valeur estimée.
+
+## Phase 4 - Improve
+
+### 12. Tests automatisés du backend (Wiem Assadi)
+
+Claude a aidé à écrire les 10 tests, la configuration de Jest et l'étape de couverture dans la CI (PR #18). Wiem a fixé le cadre, puis validé l'ordre des actions et le plan. Rejeté : une version de `mongodb-memory-server` avec 3 failles critiques. Corrigé : un calcul de couverture faux (41,6 % au lieu de 7,5 %) et des tests d'intégration qui échouaient dans la CI.
