@@ -11,7 +11,7 @@ Ce fichier est tenu à jour tout au long du projet, conformément à la charte d
 
 | Outil                               | Version         | Mode d'usage                                                                                                            |
 | ----------------------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Claude (application Claude Desktop) | Claude Opus 5.5 | Assistant conversationnel. Toutes ses productions ont été relues et décidées par l'équipe.                              |
+| Claude (application Claude Desktop) | Claude Opus 5.5, puis 5.6 | Assistant conversationnel. Toutes ses productions ont été relues et décidées par l'équipe.                              |
 | ChatGPT / Codex                     | non tracée      | Génération et exécution de scripts de mesure (sections 5 et 6). Productions relues, corrigées et validées par l'équipe. |
 
 ---
@@ -116,3 +116,13 @@ Claude a aidé à écrire les 10 tests, la configuration de Jest et l'étape de 
 ### 13. Erreurs ignorées (Wiem Assadi)
 
 Claude a aidé à corriger les 8 erreurs ignorées du périmètre de Wiem, 3 bugs trouvés en relisant ce code, et à écrire les tests des cas d'échec. Wiem a validé le plan et le périmètre avant toute modification. Corrigé : le premier plan changeait seulement l'adresse de renouvellement de session, ce qui aurait effacé l'utilisateur enregistré.
+
+### 14. CI, sécurité, Docker et déploiement (Montaha SAKLY)
+
+- **Outil** : Claude Opus 5.6.
+- **Tâche** : aide à l'écriture du pipeline (`ci.yml`, `infra/ci/`), à la correction du build et des dépendances (M2), au traitement des 3 *hotspots* (M5), à la route `/health`, aux Dockerfiles et au déploiement (`scripts/deploy.sh`) (PR nº 14 à 17, 19, 20 et 24).
+- **Gardé** : les cinq étapes de la CI, les deux étapes de déploiement et les seuils du contrat. M2 est passée de 37 à 0, M5 de 3 à 0.
+- **Erreur de l'IA rattrapée par le pipeline** : le premier passage de la CI signalait 448 faux secrets, des identifiants de nos rapports SonarQube. L'exception Gitleaks proposée n'avait aucun effet : le Quality Gate a refusé la PR une seconde fois.
+- **Rejeté** : la deuxième version de cette exception. Un faux secret ajouté exprès n'était plus détecté, car les deux fichiers étaient ignorés en entier. La version retenue ne vise que ces identifiants.
+- **Vérification** : mêmes réponses de l'API avant et après la mise à jour de Mongoose, puis essai des pages par Wiem (PR nº 16). `/health` a été testée avec et sans MongoDB, et l'application lancée avec `docker compose up`, y compris sur le poste de Wiem (PR nº 20). `deploy.sh` a été essayé en local avec une version correcte, une version en panne (retour à la précédente) et une version inexistante.
+- **Ce que nous en retenons** : une option décrite dans la documentation peut rester sans effet dans la version utilisée. Une règle de sécurité se teste aussi avec un cas qui doit échouer.
