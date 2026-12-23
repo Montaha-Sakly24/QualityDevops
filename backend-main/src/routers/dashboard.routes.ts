@@ -1,4 +1,5 @@
 
+import { checkObjectId } from "../middlewares/objectId.middleware"
 import express from "express"
 import dashboardController from "../controllers/dashboard.controller"
 import { authMiddleware } from "../middlewares/auth.middleware"
@@ -11,6 +12,9 @@ import {
 const router = express.Router()
 
 router.use(authMiddleware)
+
+router.param("projectId", checkObjectId)
+router.param("sprintId", checkObjectId)
 
 router.get("/timeline", dashboardController.getTimeline)
 router.get("/overview", dashboardController.getOverview)

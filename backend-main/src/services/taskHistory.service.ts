@@ -40,13 +40,19 @@ class TaskHistoryService {
     return history
   }
 
-  async getHistoryById(historyId: string) {
+  async getHistoryById(userId: string, historyId: string) {
     const history = await TaskHistory.findById(historyId)
       .populate("taskId", "title status")
       .populate("changedBy", "firstName lastName email")
 
     if (!history) {
       throw new HttpError(404, errors.TASK.HISTORY_NOT_FOUND)
+    }
+
+    // Après populate, taskId contient la tâche, ou null si elle a été supprimée.
+    const taskId = history.taskId?._id.toString()
+    if (!taskId || !(await taskService.isAuthorizedForTask(userId, taskId))) {
+      throw new HttpError(403, errors.AUTH.UNAUTHORIZED)
     }
 
     return history

@@ -154,14 +154,14 @@ class TaskService {
 
   async getTasksByUserStory(userId: string, userStoryId: string) {
     const exists = await UserStory.exists({ _id: userStoryId })
-    if (!exists) return null
+    if (!exists) throw new HttpError(404, errors.USER_STORY.NOT_FOUND)
 
     const authorized = await userStoryService.isAuthorizedForUserStory(
       userId,
       userStoryId,
     )
 
-    if (!authorized) return false
+    if (!authorized) throw new HttpError(403, errors.AUTH.FORBIDDEN_USER)
 
     const tasks = await Task.find({ userStoryId })
       .populate("assignedId", "firstName lastName email role")
