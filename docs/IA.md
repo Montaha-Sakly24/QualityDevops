@@ -126,3 +126,9 @@ Claude a aidé à corriger les 8 erreurs ignorées du périmètre de Wiem, 3 bug
 - **Rejeté** : la deuxième version de cette exception. Un faux secret ajouté exprès n'était plus détecté, car les deux fichiers étaient ignorés en entier. La version retenue ne vise que ces identifiants.
 - **Vérification** : mêmes réponses de l'API avant et après la mise à jour de Mongoose, puis essai des pages par Wiem (PR nº 16). `/health` a été testée avec et sans MongoDB, et l'application lancée avec `docker compose up`, y compris sur le poste de Wiem (PR nº 20). `deploy.sh` a été essayé en local avec une version correcte, une version en panne (retour à la précédente) et une version inexistante.
 - **Ce que nous en retenons** : une option décrite dans la documentation peut rester sans effet dans la version utilisée. Une règle de sécurité se teste aussi avec un cas qui doit échouer.
+
+### 15. Accessibilité web (M17 et M18)
+
+Codex a aidé à relier les rapports axe-core aux composants React, à corriger les noms accessibles, les contrastes et les commandes au clavier, puis à vérifier le seuil M17. Le script `node scripts/measure/accessibilite.mjs docs/mesures/v0/web` retrouve 11 occurrences critiques, 8 sérieuses et 71 noms accessibles sur 82.
+
+Le contrôle local utilise des réponses API simulées, les dépendances disponibles hors ligne et axe-core 4.10.2. Il faut confirmer les résultats avec la version 4.14.1 du projet et les données de démonstration. Le menu fermé ne figure plus dans l’arbre d’accessibilité. Il faut donc aussi vérifier le menu ouvert, le retour du focus et la fermeture par Échap. Pour M18, on recalcule le dénominateur à partir des occurrences effectivement évaluées.
