@@ -48,6 +48,12 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
           cache-dependency-path: ${{ matrix.application }}-main/package-lock.json
+      - name: Vérifier la configuration du staging et tester le lecteur M7
+        if: matrix.application == 'backend'
+        working-directory: .
+        run: |
+          node scripts/staging-local.mjs --check
+          node --test infra/mesure/m7.test.mjs
       - name: Installer les dépendances
         run: npm ci --no-audit --no-fund
       - name: Compiler
