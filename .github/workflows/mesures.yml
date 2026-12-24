@@ -56,7 +56,7 @@ jobs:
         run: $COMPOSE down -v
       - name: Joindre les rapports ISO 5055
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: iso5055-${{ env.OUT }}
           path: docs/mesures/${{ env.OUT }}/iso5055/
@@ -75,7 +75,7 @@ jobs:
         run: $COMPOSE run --rm --build web
       - name: Joindre les rapports objet et web
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: objet-web-${{ env.OUT }}
           path: |
@@ -99,7 +99,7 @@ jobs:
         run: $COMPOSE run --rm --build dora
       - name: Joindre les rapports DORA
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: dora-${{ env.OUT }}
           path: docs/mesures/${{ env.OUT }}/dora/
