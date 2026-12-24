@@ -23,6 +23,12 @@ Le [lecteur hors ligne](../../infra/mesure/m7.mjs) a renvoyé le code 0 pour cet
 | Une Medium sans High | 0 | Seuil CD atteint, cible v1 manquée. |
 | Rapport absent ou niveau invalide | 2 | Mesure indéterminée, aucune validation possible. |
 
+## Transmission à l'équipe
+
+Pour le README, reprendre la [procédure de reconstruction](../staging.md) et les variables du fichier [d'exemple](../../.env.example). Pour le tableau de bord, conserver les chiffres locaux à part jusqu'à la mesure sur la version finale.
+
+La branche fournit l'environnement et le lecteur hors ligne. Les tests du lecteur en CI ne modifient pas le déploiement. Le contrôle bloquant en CD reste une exigence du contrat collectif.
+
 ## Éléments à joindre pour conclure
 
 1. Conserver la référence du déploiement, le SHA Git et la version de l'image avec le rapport Baseline correspondant, sa date et son périmètre. Documenter les limites de couverture.

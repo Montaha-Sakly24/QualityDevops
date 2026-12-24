@@ -48,6 +48,8 @@ Les résultats web se trouvent sous `docs/mesures/$env:OUT`. Le service web util
 
 ## Lire un rapport M7 existant
 
+La [synthèse du 24 décembre](mesures/m7-local.md) donne les résultats locaux, les limites de couverture et les éléments à reprendre lors de la phase Control.
+
 Vérifier la provenance du rapport, la version déployée, la date et la couverture avec le responsable du staging. Conserver le rapport brut hors du dépôt car il peut contenir des données sensibles. Fournir le fichier [JSON traditionnel ZAP](https://www.zaproxy.org/docs/desktop/addons/report-generation/report-traditional-json/) et l'origine exacte attendue. Exemple de lecture hors ligne avec des valeurs à remplacer.
 
 ```sh

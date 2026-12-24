@@ -111,6 +111,8 @@ Claude a aidé à écrire `scripts/analyse/pareto.py`, à ajouter l'export par f
 
 ### Reproduction du staging et suivi de M7
 
+Codex a préparé la [synthèse locale M7](mesures/m7-local.md) à partir de l'export JSON et de la vérification Docker. Le rapport ne permet pas de rattacher les alertes à un commit précis.
+
 Codex a proposé les en-têtes nginx, la procédure de [reproduction du staging](staging.md) et la lecture hors ligne des rapports. Les tests du lecteur utilisent des données fictives. Seul un rapport du staging correspondant à la version évaluée permet de renseigner M7.
 
 La première politique de sécurité du contenu a laissé trois alertes Medium. Une politique plus stricte bloquait certains styles des notifications et des listes. La correction utilise des empreintes de styles et un nonce par réponse. Les contrôles locaux dans Chrome avec API simulée couvrent six écrans. Ils ne valident pas le déploiement.
