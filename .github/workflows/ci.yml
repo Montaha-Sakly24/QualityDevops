@@ -59,7 +59,7 @@ jobs:
       - name: Compiler
         run: npm run build
       - name: Transmettre le build aux étapes suivantes
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: build-${{ matrix.application }}
           path: ${{ matrix.application }}-main/dist/
@@ -109,7 +109,7 @@ jobs:
           fi
       - name: Publier la couverture
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: couverture-backend
           path: backend-main/coverage/
@@ -154,7 +154,7 @@ jobs:
         if: always()
         run: $COMPOSE down -v
       - name: Joindre les rapports
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: rapports-iso5055
           path: docs/mesures/ci/iso5055/
@@ -173,13 +173,13 @@ jobs:
       - name: Lighthouse, axe-core, métriques objet et M14
         run: $COMPOSE run --rm --build web
       - name: Joindre les rapports
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: rapports-web
           path: docs/mesures/ci/web/
           if-no-files-found: error
       - name: Joindre les métriques objet
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: rapports-objet
           path: docs/mesures/ci/objet/
@@ -241,7 +241,7 @@ jobs:
       - name: Ajouter les fichiers d'installation du backend
         run: cp backend-main/package.json backend-main/package-lock.json paquet/backend/
       - name: Publier l'artefact versionné
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: pfe-tracker-${{ github.sha }}
           path: paquet/
