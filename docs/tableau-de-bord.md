@@ -2,7 +2,7 @@
 
 Ce tableau compare l'état de départ (tag `v0-baseline`) et l'état final (tag `v1-final`), avec les mêmes outils et les mêmes réglages. Les cibles viennent du [contrat de qualité](contrat-qualite.md).
 
-> **État au 27 décembre 2026 :** le tag `v1-final` est posé (commit `8d2d64f`). Les mesures par les tests et les indicateurs DORA sont remplis. Les lignes « à mesurer » attendent les autres rapports.
+> **État au 27 décembre 2026 :** le tag `v1-final` est posé (commit `8d2d64f`). Il reste à remplir les mesures web, orientées objet et de qualité à l'utilisation, le scan ZAP et le taux de duplication.
 
 **Comment lire le tableau**
 
@@ -14,11 +14,11 @@ Ce tableau compare l'état de départ (tag `v0-baseline`) et l'état final (tag 
 
 | ID | Mesure | v0 | v1 | Cible | Atteinte ? |
 |---|---|---|---|---|---|
-| M1 | Vulnérabilités dans le code | 0 (note A) | à mesurer | 0 (note A) | |
-| M2 | Dépendances *high* ou *critical* | 36 (backend 11, frontend 25) | à mesurer | 0 | |
-| M3 | Secrets dans le dépôt et l'historique | 0 | à mesurer | 0 | |
+| M1 | Vulnérabilités dans le code | 0 (note A) | 0 | 0 (note A) | Oui, déjà atteinte en v0. |
+| M2 | Dépendances *high* ou *critical* | 36 (backend 11, frontend 25) | 0 | 0 | Oui, grâce à la mise à jour des dépendances. |
+| M3 | Secrets dans le dépôt et l'historique | 0 | 0 | 0 | Oui, déjà atteinte en v0. |
 | M4 | Routes protégées qui refusent un accès non autorisé | non mesurable | 100 % (50 routes) | 100 % | Oui. Un test vérifie que la liste contient toutes les routes de l'API. |
-| M5 | *Hotspots* revus | 0 sur 3 | à mesurer | 100 % | |
+| M5 | *Hotspots* revus | 0 sur 3 | 100 % (aucun point non revu) | 100 % | Oui, les trois points ont été corrigés. |
 | M6 | Requêtes invalides acceptées par l'API | non mesurable | 0 | 0 | Oui, sur les cas testés. |
 | M7 | Alertes OWASP ZAP sur le staging | non mesurée | à mesurer | 0 *High*, 0 *Medium* | |
 
@@ -26,12 +26,12 @@ Ce tableau compare l'état de départ (tag `v0-baseline`) et l'état final (tag 
 
 | ID | Mesure | v0 | v1 | Cible | Atteinte ? |
 |---|---|---|---|---|---|
-| M8 | Bugs SonarQube | 9 (8 hors faux positif), note C | à mesurer | 0 hors faux positif, note A | |
+| M8 | Bugs SonarQube | 9 (8 hors faux positif), note C | 1 (0 hors faux positif), note C | 0 hors faux positif, note A | Oui, hors faux positif. Celui-ci vient d'une directive de Tailwind CSS et explique la note C. |
 | M9 | Couverture de tests du backend (lignes) | 0 % | 88,52 % (1 496 sur 1 690) | au moins 50 % | Oui. |
 | M10 | Tests réussis | non mesurable | 100 % (59 sur 59) | 100 % | Oui : 51 tests du backend et 8 du frontend. |
 | M11 | Réponses 500 ou arrêts sur des cas anormaux | non mesurable | 0 | 0 | Oui, sur les cas testés. |
-| M12 | Erreurs 5xx avec 50 utilisateurs pendant 60 s | non mesurée | à mesurer | 0 % | |
-| M13 | Réponse de `/health` après déploiement | échec, route absente | à mesurer | 200 | |
+| M12 | Erreurs 5xx avec 50 utilisateurs pendant 60 s | non mesurée | 0 % (5 442 requêtes) | 0 % | Oui. Test fait sur un seul poste : il prouve l'absence d'erreurs, pas la rapidité. |
+| M13 | Réponse de `/health` après déploiement | échec, route absente | 200 | 200 | Oui, version déployée `1.0.88`. |
 
 ## Capacité d'interaction
 
@@ -72,11 +72,11 @@ Le script cherche les corrections dans les fusions vers `main`. Les commits `fix
 
 | Famille | Mesure | v0 | v1 | Cible |
 |---|---|---|---|---|
-| ISO 5055 | Violations de fiabilité | 9 (0,45 pour 1 000 lignes) | à mesurer | suivi |
-| ISO 5055 | Violations de sécurité | 0 | à mesurer | suivi |
-| ISO 5055 | Violations de maintenabilité | 108 (5,46 pour 1 000 lignes) | à mesurer | suivi |
+| ISO 5055 | Violations de fiabilité | 9 (0,45 pour 1 000 lignes) | 0 | suivi |
+| ISO 5055 | Violations de sécurité | 0 | 0 | suivi |
+| ISO 5055 | Violations de maintenabilité | 108 (5,46 pour 1 000 lignes) | 47 (2,46 pour 1 000 lignes) | suivi |
 | ISO 5055 | Efficacité de performance | 0 (aucune règle de l'outil ne la couvre) | à mesurer | suivi |
-| Maintenabilité | Dette technique | 1 393 min | à mesurer | suivi |
+| Maintenabilité | Dette technique | 1 393 min | 662 min | suivi |
 | Maintenabilité | Lignes dupliquées | 8,2 % | à mesurer | 7,0 % au plus |
 | Orientées objet | LCOM moyen | 0 (1 classe mesurable sur 31) | à mesurer | suivi |
 | Orientées objet | Profondeur d'héritage maximale (DIT) | 1 | à mesurer | suivi |
@@ -110,7 +110,7 @@ Source : [`images-docker.csv`](mesures/v1/images-docker.csv).
 | QU1 à QU5 | [`questionnaire/`](questionnaire/) | Mêmes scénarios sur le staging, puis [`calcul_qualite_utilisation.py`](questionnaire/calcul_qualite_utilisation.py) |
 | DORA | [`v0/dora/`](mesures/v0/dora/) | Commande ci-dessous ; résultats dans [`v1/dora/`](mesures/v1/dora/) |
 
-Le workflow joint ses rapports à l'exécution GitHub. Il faut ensuite les ranger dans `docs/mesures/v1/`.
+Les valeurs v1 de M1, M2, M3, M5, M8, M12, M13, de l'ISO 5055 et de la dette viennent du rapport, chapitre Control. Le workflow joint ses rapports à l'exécution GitHub. Il faut ensuite les ranger dans `docs/mesures/v1/`.
 
 ### Mesurer les indicateurs DORA de la v1
 
