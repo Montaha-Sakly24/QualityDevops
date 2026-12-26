@@ -162,3 +162,7 @@ Claude a aidé à corriger le typage des rapports HTML (PR #22), à regrouper le
 ### 19. README et tableau de bord (Wiem Assadi)
 
 Claude a aidé à rédiger le `README.md`, à préparer `docs/tableau-de-bord.md` et à y reporter les mesures des tests et de DORA sur `v1-final`. Vérification : le lancement avec Docker a été essayé sur une copie neuve et le lancement pour développer sur une base vide ; les valeurs v0 ont été comparées aux rapports de `docs/mesures/v0/`. L'essai a montré que les tests échouent si le téléchargement de MongoDB dépasse 10 minutes ; le README explique comment l'éviter.
+
+### 20. Vérification des mesures et rapport (Wiem Assadi)
+
+Claude a aidé à rédiger les parties de Wiem dans les chapitres Improve et Control du rapport, et à préparer deux captures de GitHub. Wiem a remis en question les résultats DORA et demandé une vérification complète. Corrigé : le script donnait 0 livraison problématique sans pouvoir repérer les corrections dans nos fusions groupées ; une revue manuelle a été ajoutée. Précisé : la limite de M4 sur les fichiers PDF, et la couverture, alignée sur la valeur du pipeline (88,46 %).

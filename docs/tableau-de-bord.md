@@ -17,17 +17,19 @@ Ce tableau compare l'état de départ (tag `v0-baseline`) et l'état final (tag 
 | M1 | Vulnérabilités dans le code | 0 (note A) | 0 | 0 (note A) | Oui, déjà atteinte en v0. |
 | M2 | Dépendances *high* ou *critical* | 36 (backend 11, frontend 25) | 0 | 0 | Oui, grâce à la mise à jour des dépendances. |
 | M3 | Secrets dans le dépôt et l'historique | 0 | 0 | 0 | Oui, déjà atteinte en v0. |
-| M4 | Routes protégées qui refusent un accès non autorisé | non mesurable | 100 % (50 routes) | 100 % | Oui. Un test vérifie que la liste contient toutes les routes de l'API. |
+| M4 | Routes protégées qui refusent un accès non autorisé | non mesurable | 100 % (50 routes) | 100 % | Oui : sans jeton valide ou sans le bon rôle, l'accès est refusé. Limite connue ci-dessous. |
 | M5 | *Hotspots* revus | 0 sur 3 | 100 % (aucun point non revu) | 100 % | Oui, les trois points ont été corrigés. |
 | M6 | Requêtes invalides acceptées par l'API | non mesurable | 0 | 0 | Oui, sur les cas testés. |
 | M7 | Alertes OWASP ZAP sur le staging | non mesurée | à mesurer | 0 *High*, 0 *Medium* | |
+
+**Limite de M4 :** l'adresse qui sert les fichiers PDF des rapports (`/api/reports/report-file/`) n'est pas dans la liste des 50 routes. Elle a été essayée à part : elle refuse aussi un accès sans jeton. En revanche, elle ne vérifie pas que la personne connectée fait partie du projet. Le nom du fichier est tiré au hasard, donc difficile à deviner, mais ce contrôle reste à ajouter.
 
 ## Fiabilité
 
 | ID | Mesure | v0 | v1 | Cible | Atteinte ? |
 |---|---|---|---|---|---|
 | M8 | Bugs SonarQube | 9 (8 hors faux positif), note C | 1 (0 hors faux positif), note C | 0 hors faux positif, note A | Oui, hors faux positif. Celui-ci vient d'une directive de Tailwind CSS et explique la note C. |
-| M9 | Couverture de tests du backend (lignes) | 0 % | 88,52 % (1 496 sur 1 690) | au moins 50 % | Oui. |
+| M9 | Couverture de tests du backend (lignes) | 0 % | 88,46 % | au moins 50 % | Oui. Valeur du pipeline sur `v1-final`. Une mesure sur un poste donne 88,52 %, soit une ligne d'écart sur 1 690. |
 | M10 | Tests réussis | non mesurable | 100 % (59 sur 59) | 100 % | Oui : 51 tests du backend et 8 du frontend. |
 | M11 | Réponses 500 ou arrêts sur des cas anormaux | non mesurable | 0 | 0 | Oui, sur les cas testés. |
 | M12 | Erreurs 5xx avec 50 utilisateurs pendant 60 s | non mesurée | 0 % (5 442 requêtes) | 0 % | Oui. Test fait sur un seul poste : il prouve l'absence d'erreurs, pas la rapidité. |
@@ -60,13 +62,18 @@ Ce tableau compare l'état de départ (tag `v0-baseline`) et l'état final (tag 
 |---|---|---|---|---|
 | Fréquence de déploiement | 0 en 199 jours | 4 en 20 jours, soit 1,4 par semaine | au moins 2 par semaine sur le staging | Non. La chaîne de déploiement n'a été prête que le 23 décembre ; les quatre déploiements ont eu lieu entre le 23 et le 26. Il aurait fallu la mettre en place dès les premières semaines. |
 | Délai de livraison via fusion (médiane) | 21,9 h | 7,9 h | 12 h au plus | Oui. |
-| Livraisons problématiques | 7,1 % (5 sur 70) | 0 % (0 sur 17) | 5 % au plus | Oui, mais 17 livraisons donnent un résultat fragile. |
-| Temps de rétablissement (médiane) | 23,2 h | sans objet | 12 h au plus | Non évaluable : aucune livraison à rétablir. |
+| Livraisons problématiques | 7,1 % (5 sur 70) | 0 % (0 sur 17) | 5 % au plus | Oui, après revue manuelle, mais le résultat est fragile (voir ci-dessous). |
+| Temps de rétablissement (médiane) | 23,2 h | sans objet | 12 h au plus | Non évaluable : aucune livraison problématique, donc rien à rétablir. |
 | Temps de rétablissement (maximum) | 46,0 h | sans objet | 24 h au plus | Non évaluable, même raison. |
 
 La v0 porte sur les deux dépôts d'origine, sur 199 jours. La v1 porte sur ce dépôt, sur une période bien plus courte. Les règles de calcul sont les mêmes, mais les durées ne le sont pas : l'écart se lit avec prudence.
 
-Le script cherche les corrections dans les fusions vers `main`. Les commits `fix:` du code, écrits depuis le 23 décembre, ont aussi été contrôlés avec `git blame` : ils corrigent des lignes venues de la v0, pas des erreurs causées par une livraison récente.
+**Revue manuelle des livraisons.** Une livraison est problématique si elle doit être corrigée dans les 48 heures. Le script ne suffit pas pour le voir en v1 : il ne compte une fusion comme correction que si son titre ou tous ses commits en parlent, alors que nos fusions regroupent plusieurs travaux. Chaque ligne reprise moins de 48 heures après sa livraison a donc été relue avec `git blame` ([`revue-livraisons.csv`](mesures/v1/dora/revue-livraisons.csv)) :
+
+- aucune ligne de l'application n'a été reprise dans ce délai ;
+- un cas est discutable : deux lignes d'un outil de mesure ont été améliorées 6,8 heures après leur livraison. L'ancienne version fonctionnait, ce n'est donc pas compté. En le comptant, le taux serait de 5,9 % (1 sur 17) et la cible ne serait pas atteinte.
+
+**Limite de la comparaison.** Les livraisons de la v0 concernent toutes l'application. En v1, après l'import, seules 3 fusions sur 15 modifient l'application ; les autres livrent des mesures et des documents. Sur ces 3 fusions, il n'y a aucune livraison problématique et le délai médian est de 11,7 heures : la cible de 12 heures est encore atteinte, mais de peu.
 
 ## Mesures suivies sans seuil bloquant
 
