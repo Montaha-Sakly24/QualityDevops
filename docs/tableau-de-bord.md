@@ -2,7 +2,7 @@
 
 Ce tableau compare l'état de départ (tag `v0-baseline`) et l'état final (tag `v1-final`), avec les mêmes outils et les mêmes réglages. Les cibles viennent du [contrat de qualité](contrat-qualite.md).
 
-> **État au 27 décembre 2026 :** le tag `v1-final` est posé (commit `8d2d64f`). Il reste à remplir les mesures web, orientées objet et de qualité à l'utilisation, le scan ZAP et le taux de duplication.
+> **État au 27 décembre 2026 :** le tag `v1-final` est posé (commit `8d2d64f`). Il reste à remplir les mesures web, orientées objet et de qualité à l'utilisation, et le scan ZAP.
 
 **Comment lire le tableau**
 
@@ -82,9 +82,9 @@ La v0 porte sur les deux dépôts d'origine, sur 199 jours. La v1 porte sur ce d
 | ISO 5055 | Violations de fiabilité | 9 (0,45 pour 1 000 lignes) | 0 | suivi |
 | ISO 5055 | Violations de sécurité | 0 | 0 | suivi |
 | ISO 5055 | Violations de maintenabilité | 108 (5,46 pour 1 000 lignes) | 47 (2,46 pour 1 000 lignes) | suivi |
-| ISO 5055 | Efficacité de performance | 0 (aucune règle de l'outil ne la couvre) | à mesurer | suivi |
+| ISO 5055 | Efficacité de performance | 0 (aucune règle de l'outil ne la couvre) | 0 (même limite) | suivi |
 | Maintenabilité | Dette technique | 1 393 min | 662 min | suivi |
-| Maintenabilité | Lignes dupliquées | 8,2 % | à mesurer | 7,0 % au plus |
+| Maintenabilité | Lignes dupliquées | 8,2 % | 5,5 % | 7,0 % au plus |
 | Orientées objet | LCOM moyen | 0 (1 classe mesurable sur 31) | à mesurer | suivi |
 | Orientées objet | Profondeur d'héritage maximale (DIT) | 1 | à mesurer | suivi |
 | Orientées objet | Facteur de polymorphisme (PF) | non défini (0/0) | à mesurer | suivi |
@@ -117,7 +117,7 @@ Source : [`images-docker.csv`](mesures/v1/images-docker.csv).
 | QU1 à QU5 | [`questionnaire/`](questionnaire/) | Mêmes scénarios sur le staging, puis [`calcul_qualite_utilisation.py`](questionnaire/calcul_qualite_utilisation.py) |
 | DORA | [`v0/dora/`](mesures/v0/dora/) | Commande ci-dessous ; résultats dans [`v1/dora/`](mesures/v1/dora/) |
 
-Les valeurs v1 de M1, M2, M3, M5, M8, M12, M13, de l'ISO 5055 et de la dette viennent du rapport, chapitre Control. Le workflow joint ses rapports à l'exécution GitHub. Il faut ensuite les ranger dans `docs/mesures/v1/`.
+Les rapports v1 de SonarQube, npm audit et Gitleaks sont dans [`v1/iso5055/`](mesures/v1/iso5055/), celui de M12 dans [`m12-charge.json`](mesures/v1/m12-charge.json). Les rapports web et objet sont joints à l'exécution GitHub du workflow ; il faut ensuite les ranger dans `docs/mesures/v1/`.
 
 ### Mesurer les indicateurs DORA de la v1
 
