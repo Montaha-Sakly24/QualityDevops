@@ -128,7 +128,7 @@ Claude a aidé à corriger les 8 erreurs ignorées du périmètre de Wiem, 3 bug
 ### 14. CI, sécurité, Docker et déploiement (Montaha SAKLY)
 
 - **Outil** : Claude Opus 5.6.
-- **Tâche** : aide à l'écriture du pipeline (`ci.yml`, `infra/ci/`), à la correction du build et des dépendances (M2), au traitement des 3 *hotspots* (M5), à la route `/health`, aux Dockerfiles, au déploiement (`scripts/deploy.sh`) et au test de charge k6 (`scripts/measure/m12-charge.js`) (PR nº 14 à 17, 19, 20 et 24).
+- **Tâche** : aide à l'écriture du pipeline (`ci.yml`, `infra/ci/`), à la correction du build et des dépendances (M2), au traitement des 3 *hotspots* (M5), à la route `/health`, aux Dockerfiles, au déploiement (`scripts/deploy.sh`), au scan ZAP du staging (`scripts/scan-zap.sh`) et au test de charge k6 (`scripts/measure/m12-charge.js`) (PR nº 14 à 17, 19, 20 et 24).
 - **Gardé** : les cinq étapes de la CI, les deux étapes de déploiement et les seuils du contrat. M2 est passée de 37 à 0, M5 de 3 à 0.
 - **Erreur de l'IA rattrapée par le pipeline** : le premier passage de la CI signalait 448 faux secrets, des identifiants de nos rapports SonarQube. L'exception Gitleaks proposée n'avait aucun effet : le Quality Gate a refusé la PR une seconde fois.
 - **Rejeté** : la deuxième version de cette exception. Un faux secret ajouté exprès n'était plus détecté, car les deux fichiers étaient ignorés en entier. La version retenue ne vise que ces identifiants.
