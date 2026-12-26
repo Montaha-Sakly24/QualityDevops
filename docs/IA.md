@@ -161,4 +161,4 @@ Claude a aidé à corriger le typage des rapports HTML (PR #22), à regrouper le
 
 ### 19. README et tableau de bord (Wiem Assadi)
 
-Claude a aidé à rédiger le `README.md` et à préparer `docs/tableau-de-bord.md`. Vérification : le lancement avec Docker a été essayé sur une copie neuve et le lancement pour développer sur une base vide ; les valeurs v0 ont été comparées aux rapports de `docs/mesures/v0/`. L'essai a montré que les tests échouent si le téléchargement de MongoDB dépasse 10 minutes ; le README explique comment l'éviter.
+Claude a aidé à rédiger le `README.md`, à préparer `docs/tableau-de-bord.md` et à y reporter les mesures des tests et de DORA sur `v1-final`. Vérification : le lancement avec Docker a été essayé sur une copie neuve et le lancement pour développer sur une base vide ; les valeurs v0 ont été comparées aux rapports de `docs/mesures/v0/`. L'essai a montré que les tests échouent si le téléchargement de MongoDB dépasse 10 minutes ; le README explique comment l'éviter.

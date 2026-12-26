@@ -1,0 +1,294 @@
+{
+  "reference": {
+    "tag": "v1-final",
+    "commit": "8d2d64f"
+  },
+  "commandes": {
+    "backend-main": "npx jest --coverage --json",
+    "frontend-main": "npx vitest run --reporter=json"
+  },
+  "M9_couverture_lignes": {
+    "total": 1690,
+    "covered": 1496,
+    "skipped": 0,
+    "pct": 88.52
+  },
+  "M10": {
+    "backend": {
+      "reussis": 51,
+      "total": 51
+    },
+    "frontend": {
+      "reussis": 8,
+      "total": 8
+    }
+  },
+  "couverture": {
+    "statements": {
+      "total": 1772,
+      "covered": 1546,
+      "skipped": 0,
+      "pct": 87.24
+    },
+    "branches": {
+      "total": 650,
+      "covered": 443,
+      "skipped": 0,
+      "pct": 68.15
+    },
+    "functions": {
+      "total": 227,
+      "covered": 202,
+      "skipped": 0,
+      "pct": 88.98
+    }
+  },
+  "tests_par_mesure": {
+    "M4": [
+      {
+        "test": "M4 : accès aux routes protégées > connaît toutes les routes de l'API",
+        "resultat": "passed"
+      },
+      {
+        "test": "M4 : accès aux routes protégées > refuse toute requête sans jeton ou avec un faux jeton (401)",
+        "resultat": "passed"
+      },
+      {
+        "test": "M4 : accès aux routes protégées > refuse les rôles non autorisés (403)",
+        "resultat": "passed"
+      },
+      {
+        "test": "M4 : accès aux routes protégées > refuse les données d'un projet à une personne qui n'en fait pas partie",
+        "resultat": "passed"
+      }
+    ],
+    "M6": [
+      {
+        "test": "M6 : requêtes malformées ou injectées > refuse une connexion par injection NoSQL (400)",
+        "resultat": "passed"
+      },
+      {
+        "test": "M6 : requêtes malformées ou injectées > refuse les corps de requête invalides (400)",
+        "resultat": "passed"
+      },
+      {
+        "test": "M6 : requêtes malformées ou injectées > ne laisse pas modifier l'auteur ou le fichier d'un rapport",
+        "resultat": "passed"
+      }
+    ],
+    "M11": [
+      {
+        "test": "M11 : cas anormaux sans erreur 500 > répond sans erreur 500 si l'élément n'existe pas",
+        "resultat": "passed"
+      },
+      {
+        "test": "M11 : cas anormaux sans erreur 500 > répond sans erreur 500 si l'identifiant est mal écrit",
+        "resultat": "passed"
+      },
+      {
+        "test": "M11 : cas anormaux sans erreur 500 > répond 400 si le JSON reçu est incomplet",
+        "resultat": "passed"
+      },
+      {
+        "test": "M11 : cas anormaux sans erreur 500 > répond 400 si un identifiant du corps de la requête est mal écrit",
+        "resultat": "passed"
+      },
+      {
+        "test": "M11 : cas anormaux sans erreur 500 > répond 400 si le rapport envoyé n'est pas un PDF ou dépasse 5 Mo",
+        "resultat": "passed"
+      }
+    ],
+    "M15": [
+      {
+        "test": "M15 : formulaires principaux > connexion : refuse un e-mail invalide et un mot de passe vide",
+        "resultat": "passed"
+      },
+      {
+        "test": "M15 : formulaires principaux > inscription : refuse des mots de passe différents",
+        "resultat": "passed"
+      },
+      {
+        "test": "M15 : formulaires principaux > projet : refuse un titre vide et une date de fin avant le début",
+        "resultat": "passed"
+      },
+      {
+        "test": "M15 : formulaires principaux > sprint : refuse un titre vide et une date de fin avant le début",
+        "resultat": "passed"
+      },
+      {
+        "test": "M15 : formulaires principaux > user story : refuse un titre vide, à la création et à la modification",
+        "resultat": "passed"
+      },
+      {
+        "test": "M15 : formulaires principaux > tâche : refuse un titre vide, à la création et à la modification",
+        "resultat": "passed"
+      },
+      {
+        "test": "M15 : formulaires principaux > réunion : refuse un titre et une date vides",
+        "resultat": "passed"
+      },
+      {
+        "test": "M15 : formulaires principaux > rapport : refuse l'envoi sans fichier et affiche un message",
+        "resultat": "passed"
+      }
+    ]
+  },
+  "autres_tests": [
+    {
+      "test": "MeetingService > refuse de planifier une réunion si l'étudiant n'a pas ce projet",
+      "resultat": "passed"
+    },
+    {
+      "test": "MeetingService > ne montre une réunion qu'à la personne qui l'a planifiée",
+      "resultat": "passed"
+    },
+    {
+      "test": "MeetingService > ne laisse valider une réunion que par l'encadrant académique du projet",
+      "resultat": "passed"
+    },
+    {
+      "test": "Erreurs ignorées > getTimeline journalise la cause et répond 500",
+      "resultat": "passed"
+    },
+    {
+      "test": "Erreurs ignorées > getProjectStats journalise la cause et répond 500",
+      "resultat": "passed"
+    },
+    {
+      "test": "Erreurs ignorées > getSprintDetails journalise la cause et répond 500",
+      "resultat": "passed"
+    },
+    {
+      "test": "Erreurs ignorées > getSprintsStats journalise la cause et répond 500",
+      "resultat": "passed"
+    },
+    {
+      "test": "Erreurs ignorées > getProjectsSummary journalise la cause et répond 500",
+      "resultat": "passed"
+    },
+    {
+      "test": "Erreurs ignorées > getActiveProjects journalise la cause et répond 500",
+      "resultat": "passed"
+    },
+    {
+      "test": "Erreurs ignorées > getAllMeetings journalise la cause et répond 500",
+      "resultat": "passed"
+    },
+    {
+      "test": "calculatePercentage > renvoie 0 quand il n'y a aucune tâche, sans diviser par zéro",
+      "resultat": "passed"
+    },
+    {
+      "test": "calculatePercentage > arrondit au pourcentage entier le plus proche",
+      "resultat": "passed"
+    },
+    {
+      "test": "DashboardController > additionne les tâches de tous les projets et calcule l'avancement",
+      "resultat": "passed"
+    },
+    {
+      "test": "DashboardController > refuse les statistiques d'un projet à une personne extérieure (403)",
+      "resultat": "passed"
+    },
+    {
+      "test": "Documentation Swagger > ne décrit que des routes qui existent",
+      "resultat": "passed"
+    },
+    {
+      "test": "Documentation Swagger > n'a aucun lien interne cassé",
+      "resultat": "passed"
+    },
+    {
+      "test": "Documentation Swagger > présente tous les modules de l'API",
+      "resultat": "passed"
+    },
+    {
+      "test": "Rapport HTML de sprint > compte les tâches par état et les validations",
+      "resultat": "passed"
+    },
+    {
+      "test": "Rapport HTML de sprint > refuse le rapport à une personne extérieure au projet (403)",
+      "resultat": "passed"
+    },
+    {
+      "test": "Journal du rapport HTML global > contient chaque type d'événement, du plus récent au plus ancien",
+      "resultat": "passed"
+    },
+    {
+      "test": "Accès protégé > refuse une route protégée sans jeton ou avec un faux jeton (401)",
+      "resultat": "passed"
+    },
+    {
+      "test": "Accès protégé > renouvelle la session sur /auth/refresh-token avec un jeton utilisable",
+      "resultat": "passed"
+    },
+    {
+      "test": "Réunions > planifie une réunion, l'enregistre puis la relit par l'API",
+      "resultat": "passed"
+    },
+    {
+      "test": "Réunions > répond 400 si le projet n'existe pas",
+      "resultat": "passed"
+    },
+    {
+      "test": "Réunions > ne supprime une réunion que pour la personne qui l'a planifiée",
+      "resultat": "passed"
+    },
+    {
+      "test": "Rapport HTML global > calcule les bons chiffres à partir des données en base",
+      "resultat": "passed"
+    },
+    {
+      "test": "Compte > crée un compte, le connecte et ne renvoie jamais le mot de passe",
+      "resultat": "passed"
+    },
+    {
+      "test": "Compte > refuse un e-mail déjà utilisé et un mauvais mot de passe",
+      "resultat": "passed"
+    },
+    {
+      "test": "Compte > retrouve une personne par son e-mail, sans son mot de passe",
+      "resultat": "passed"
+    },
+    {
+      "test": "Projet > crée, modifie, archive puis supprime un projet",
+      "resultat": "passed"
+    },
+    {
+      "test": "Projet > refuse un mauvais encadrant ou une date de fin avant le début",
+      "resultat": "passed"
+    },
+    {
+      "test": "Sprint et user story > crée, lit, modifie et supprime un sprint",
+      "resultat": "passed"
+    },
+    {
+      "test": "Sprint et user story > crée, lit, modifie et supprime une user story",
+      "resultat": "passed"
+    },
+    {
+      "test": "Tâche, historique et validation > suit une tâche de sa création à sa validation par l'encadrant",
+      "resultat": "passed"
+    },
+    {
+      "test": "Tâche, historique et validation > liste les tâches d'une user story et supprime une tâche non terminée",
+      "resultat": "passed"
+    },
+    {
+      "test": "Réunion > modifie une réunion, puis l'encadrant académique la valide",
+      "resultat": "passed"
+    },
+    {
+      "test": "Réunion > refuse une référence qui n'existe pas (400)",
+      "resultat": "passed"
+    },
+    {
+      "test": "Versions du rapport > lit, annote et supprime une version",
+      "resultat": "passed"
+    },
+    {
+      "test": "Tableau de bord > donne les chiffres du projet à tous ses membres",
+      "resultat": "passed"
+    }
+  ]
+}
