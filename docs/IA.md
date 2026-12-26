@@ -156,3 +156,9 @@ Sur le commit 7029e18, la mesure Docker donne 3 clics pour S1 et 5 pour S3. Les 
 ### 18. Rapports HTML, Swagger et mesures M4, M6, M11 et M15 (Wiem Assadi)
 
 Claude a aidé à corriger le typage des rapports HTML (PR #22), à regrouper les blocs Swagger répétés (PR #23), puis à écrire les tests de sécurité, de robustesse et des formulaires, et à corriger les défauts trouvés. Wiem a validé les plans des PR #22 et #23 avant toute modification. Vérification : les nouveaux tests ont d'abord été lancés sur l'ancien code, où 10 tests du backend et 4 des 8 tests de formulaires échouaient.
+
+## Phase 5 - Control
+
+### 19. README et tableau de bord (Wiem Assadi)
+
+Claude a aidé à rédiger le `README.md` et à préparer `docs/tableau-de-bord.md`. Vérification : le lancement avec Docker a été essayé sur une copie neuve et le lancement pour développer sur une base vide ; les valeurs v0 ont été comparées aux rapports de `docs/mesures/v0/`. L'essai a montré que les tests échouent si le téléchargement de MongoDB dépasse 10 minutes ; le README explique comment l'éviter.
