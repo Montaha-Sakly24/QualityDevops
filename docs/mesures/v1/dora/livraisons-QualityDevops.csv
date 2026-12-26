@@ -1,0 +1,18 @@
+﻿sha;date;type;correction;correction_retenue;problematique_brut;problematique;corrige_par;retablissement_h;revue_correction;recouvrement_fichier;sujet
+330fa9b;2026-12-06T18:31:54+01:00;direct;0;0;0;0;;;;;chore: import de PFE Tracker tel quel (état zéro)
+c0ff83c;2026-12-06T18:31:54+01:00;direct;0;0;0;0;;;;;docs: contrat de qualité, déclaration IA et données du questionnaire
+73efccf;2026-12-07T01:57:03+01:00;fusion;0;0;0;0;;;;;Merge pull request #1 from Montaha-Sakly24/measure/objet-web
+c907288;2026-12-07T15:00:11+01:00;fusion;0;0;0;0;;;;;Merge pull request #2 from Montaha-Sakly24/measure/iso5055
+505d6b5;2026-12-07T19:07:06+01:00;fusion;0;0;0;0;;;;;Merge pull request #5 from Montaha-Sakly24/measure/complement-metriques-objet
+12bf984;2026-12-07T23:06:34+01:00;fusion;0;0;0;0;;;;;Merge pull request #6 from Montaha-Sakly24/measure/dora
+5d1a1e2;2026-12-08T05:55:41+01:00;fusion;0;0;0;0;;;;;Merge pull request #7 from Montaha-Sakly24/measure/ci-mesures
+99a9ea6;2026-12-08T15:05:09+01:00;fusion;0;0;0;0;;;;;Merge pull request #9 from Montaha-Sakly24/analyze/pareto-ishikawa
+e85554a;2026-12-08T15:36:18+01:00;fusion;0;0;0;0;;;;;Merge pull request #8 from Montaha-Sakly24/feature/localiser-plan-action
+a9239f7;2026-12-08T16:39:29+01:00;fusion;0;0;0;0;;;;;Merge pull request #10 from Montaha-Sakly24/docs/ia-measure-analyze
+27116b0;2026-12-08T20:37:54+01:00;fusion;0;0;0;0;;;;;Merge pull request #11 from Montaha-Sakly24/feature/localiser-plan-action
+68fb4b5;2026-12-22T00:09:06+01:00;fusion;0;0;0;0;;;;;Merge pull request #12 from Montaha-Sakly24/feature/localiser-plan-action
+5c45e0a;2026-12-22T12:47:48+01:00;fusion;0;0;0;0;;;;;Merge pull request #13 from Montaha-Sakly24/feature/localiser-plan-action
+97ccbd7;2026-12-23T11:47:40+01:00;fusion;0;0;0;0;;;;;Merge pull request #26 from Montaha-Sakly24/develop
+6f8f003;2026-12-23T20:27:33+01:00;fusion;0;0;0;0;;;;;Merge pull request #37 from Montaha-Sakly24/release/2
+ff1f883;2026-12-26T23:13:57+01:00;fusion;0;0;0;0;;;;;Merge pull request #44 from Montaha-Sakly24/release/3
+8d2d64f;2026-12-26T23:51:50+01:00;fusion;0;0;0;0;;;;;Merge pull request #46 from Montaha-Sakly24/release/4
