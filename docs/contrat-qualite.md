@@ -7,7 +7,7 @@
 
 | | |
 |---|---|
-| **Version du contrat** | 1.5, règle de transition pour M2 et M17 |
+| **Version du contrat** | 1.6, lecture de M9 dans le rapport de Jest |
 | **Normes** | ISO/IEC 25010:2023 (qualité du produit) · modèle de qualité à l'utilisation de l'ISO/IEC 25010:2011, équivalent ISO/IEC 25019:2023 · ISO/IEC 5055 (qualité du code source) |
 | **Références de mesure** | Tag `v0-baseline` (état zéro), tag `v1-final` (état final) |
 | **Détail** | Rapport, chapitre Define ; justification des seuils en section 1 bis ci-dessous |
@@ -41,7 +41,7 @@ Pour chaque mesure, la colonne « Bloquant » indique si un dépassement du seui
 | ID | Sous-caractéristique | Mesure | Outil | Seuil | Bloquant | Cible v1 |
 |---|---|---|---|---|---|---|
 | M8 | Absence de défaut | Bugs, toutes sévérités / note de fiabilité (mode standard de SonarQube) | SonarQube | 0 nouveau bug sur le nouveau code | ✅ | 0 bug (note A) sur tout le code, hors faux positifs documentés |
-| M9 | Absence de défaut | Couverture de tests (lignes) du nouveau code | Jest `--coverage`, lu par SonarQube | ≥ 60 % | ✅ | ≥ 50 % sur l'ensemble du backend |
+| M9 | Absence de défaut | Couverture de tests (lignes) du nouveau code backend | Jest `--coverage`, lu par `infra/ci/quality-gate.mjs` | ≥ 60 % | ✅ | ≥ 50 % sur l'ensemble du backend |
 | M10 | Absence de défaut | Taux de réussite des tests | Jest, Vitest | 100 % | ✅ | 100 % |
 | M11 | Tolérance aux pannes | Réponses 500 ou arrêts du serveur sur des cas anormaux | Jest + Supertest | 0 | ✅ (via les tests) | 0 |
 | M12 | Disponibilité | Taux d'erreurs 5xx avec 50 utilisateurs simultanés pendant 60 s | k6, sur staging | — | ❌ (mesure ponctuelle) | 0 % |
@@ -156,3 +156,4 @@ Ce tableau résume les versions. La justification de chaque changement de seuil 
 | 1.3 | 07/12/2026 | Cibles v1 DORA validées : fréquence ≥ 2 déploiements staging/semaine, délai via fusion ≤ 24 h, taux ≤ 7 % + 0 correctif de build, rétablissement médian ≤ 24 h + max ≤ 48 h | Relecture demandée de la proposition v1 `12 h / 5 % / 8 h` : seuils plus ambitieux, mais non soutenus par la v0 ni nécessaires pour fixer une cible v1 ; proposition retenue plus simple. Ajout `docker compose run dora`, retrait des doublons repo `mesure-dora.tex` et `dora.md`, raccourcissement `docs/IA.md`. Références corrigées vers `docs/mesures/v0/dora/`. Choix justifié en message de commit.
 | 1.4 | 07/12/2026 | Cibles DORA v1 renforcées : délai via fusion ≤ 12 h, taux ≤ 5 % + 0 correctif de build + 0 régression de build, rétablissement médiane ≤ 12 h + maximum ≤ 24 h ; fréquence inchangée | Choix retenu après relecture : compromis plus strict que la v0 sans retenir `12 h / 5 % / 8 h` comme version finale ; `8 h` préciser si médiane ou maximum ; retenu ici `12 h / 5 % / médiane 12 h + maximum 24 h`. Conteneurisation DORA complétée : clonage automatique, provenance, `OUT`, nom `dora-v1`.
 | 1.5 | 22/12/2026 | M2 et M17 : affichés sans bloquer jusqu'à la fusion de leur correction, puis bloquants ; seuils et cibles v1 inchangés | v0 = 36 paquets et 11 occurrences : un blocage immédiat arrêterait toutes les PR |
+| 1.6 | 23/12/2026 | M9 : le rapport de Jest est lu par le Quality Gate, et non par SonarQube ; périmètre précisé (backend) ; seuil et cible inchangés | Le SonarQube de la CI repart de zéro à chaque passage : il ne connaît pas le nouveau code. Le frontend n'a pas de tests unitaires |

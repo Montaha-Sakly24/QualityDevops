@@ -69,7 +69,9 @@ class ReportController {
       res
         .status(204)
         .send("the report {$reportId} has been deleted successfully ")
-    } catch {}
+    } catch (error) {
+      next(error)
+    }
   }
 }
 

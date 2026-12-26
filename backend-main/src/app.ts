@@ -102,7 +102,19 @@ app.use("/api/task-history", taskHistoryRouter)
 app.use("/api/html-reports", htmlReportRoutes)
 app.use("/api/dashboard", dashboardRoutes)
 
-app.use((error: Error, req: Request, res: Response, next: NextFunction) => {
+// Erreurs dues à la requête (JSON illisible, fichier refusé, valeur invalide) : 400 au lieu de 500.
+const badRequestErrors = new Set([
+  "SyntaxError",
+  "MulterError",
+  "CastError",
+  "ValidationError",
+  "BSONError",
+])
+
+app.use((cause: Error, req: Request, res: Response, next: NextFunction) => {
+  const error = badRequestErrors.has(cause.name)
+    ? new HttpError(400, errors.BAD_REQUEST, cause.stack)
+    : cause
   if (error instanceof HttpError) {
     res.status(error.statusCode)
     res.json({

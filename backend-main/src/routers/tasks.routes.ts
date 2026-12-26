@@ -1,4 +1,5 @@
 import express from "express"
+import { checkObjectId } from "../middlewares/objectId.middleware"
 import taskController from "../controllers/tasks.controller"
 import { roleGuard } from "../middlewares/roleGuard.middleware"
 import { UserRole } from "../models/enums"
@@ -11,6 +12,9 @@ import {
 } from "../schemas/tasks.schema"
 
 const router = express.Router()
+
+router.param("id", checkObjectId)
+router.param("userStoryId", checkObjectId)
 
 router.post(
   "/",

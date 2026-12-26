@@ -111,10 +111,10 @@ class MeetingService {
   ) {
     const meeting = await Meeting.findById(id)
     if (!meeting) {
-      throw new Error("Meeting not found")
+      throw new Error(errors.VALIDATION.MEETING_NOT_FOUND.message)
     }
     if (meeting.plannedBy.toString() !== userId.toString()) {
-      throw new Error("Unauthorized access")
+      throw new Error(errors.AUTH.UNAUTHORIZED.message)
     }
     const updatableFields: (keyof TscheduleMeetingSchema)[] = [
       "title",

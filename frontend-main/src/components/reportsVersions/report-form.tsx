@@ -128,7 +128,7 @@ export function ReportForm({ onSubmit, onCancel, isPending, error }: ReportFormP
           <Button type="button" variant="outline" onClick={onCancel} disabled={isPending}>
             Cancel
           </Button>
-          <Button type="submit" disabled={isPending || !selectedFile}>
+          <Button type="submit" disabled={isPending}>
             {isPending ? "Uploading..." : "Upload Report"}
           </Button>
         </div>

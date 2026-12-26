@@ -109,6 +109,14 @@ Claude a aidé à écrire `scripts/analyse/pareto.py`, à ajouter l'export par f
 
 ## Phase 4 - Improve
 
+### Reproduction du staging et suivi de M7
+
+Codex a préparé la [synthèse locale M7](mesures/m7-local.md) à partir de l'export JSON et de la vérification Docker. Le rapport ne permet pas de rattacher les alertes à un commit précis.
+
+Codex a proposé les en-têtes nginx, la procédure de [reproduction du staging](staging.md) et la lecture hors ligne des rapports. Les tests du lecteur utilisent des données fictives. Seul un rapport du staging correspondant à la version évaluée permet de renseigner M7.
+
+La première politique de sécurité du contenu a laissé trois alertes Medium. Une politique plus stricte bloquait certains styles des notifications et des listes. La correction utilise des empreintes de styles et un nonce par réponse. Les contrôles locaux dans Chrome avec API simulée couvrent six écrans. Ils ne valident pas le déploiement.
+
 ### 12. Tests automatisés du backend (Wiem Assadi)
 
 Claude a aidé à écrire les 10 tests, la configuration de Jest et l'étape de couverture dans la CI (PR #18). Wiem a fixé le cadre, puis validé l'ordre des actions et le plan. Rejeté : une version de `mongodb-memory-server` avec 3 failles critiques. Corrigé : un calcul de couverture faux (41,6 % au lieu de 7,5 %) et des tests d'intégration qui échouaient dans la CI.
@@ -120,7 +128,7 @@ Claude a aidé à corriger les 8 erreurs ignorées du périmètre de Wiem, 3 bug
 ### 14. CI, sécurité, Docker et déploiement (Montaha SAKLY)
 
 - **Outil** : Claude Opus 5.6.
-- **Tâche** : aide à l'écriture du pipeline (`ci.yml`, `infra/ci/`), à la correction du build et des dépendances (M2), au traitement des 3 *hotspots* (M5), à la route `/health`, aux Dockerfiles, au déploiement (`scripts/deploy.sh`) et au test de charge k6 (`scripts/measure/m12-charge.js`) (PR nº 14 à 17, 19, 20 et 24).
+- **Tâche** : aide à l'écriture du pipeline (`ci.yml`, `infra/ci/`), à la correction du build et des dépendances (M2), au traitement des 3 *hotspots* (M5), à la route `/health`, aux Dockerfiles, au déploiement (`scripts/deploy.sh`), au scan ZAP du staging (`scripts/scan-zap.sh`) et au test de charge k6 (`scripts/measure/m12-charge.js`) (PR nº 14 à 17, 19, 20 et 24).
 - **Gardé** : les cinq étapes de la CI, les deux étapes de déploiement et les seuils du contrat. M2 est passée de 37 à 0, M5 de 3 à 0.
 - **Erreur de l'IA rattrapée par le pipeline** : le premier passage de la CI signalait 448 faux secrets, des identifiants de nos rapports SonarQube. L'exception Gitleaks proposée n'avait aucun effet : le Quality Gate a refusé la PR une seconde fois.
 - **Rejeté** : la deuxième version de cette exception. Un faux secret ajouté exprès n'était plus détecté, car les deux fichiers étaient ignorés en entier. La version retenue ne vise que ces identifiants.
@@ -144,3 +152,7 @@ Après compilation du frontend et installation des dépendances de `scripts/meas
 Codex a aidé à transformer le compteur de réunions en lien vers la page du projet et à adapter le scénario Playwright S3. Le scénario S1 reste identique. S3 compte chaque clic après connexion, sans clic pour la saisie au clavier, et conserve le parcours par Projects si le raccourci est absent. Le test vérifie le projet envoyé à l'API, le statut HTTP 201 et la présence de la réunion dans la liste.
 
 Sur le commit 7029e18, la mesure Docker donne 3 clics pour S1 et 5 pour S3. Les essais locaux avec réponses simulées reproduisent ce résultat puis donnent 3 et 3 avec le raccourci. Seule la re-mesure Docker sur la version modifiée permet de confirmer le gain avec le backend et les données de démonstration du projet.
+
+### 18. Rapports HTML, Swagger et mesures M4, M6, M11 et M15 (Wiem Assadi)
+
+Claude a aidé à corriger le typage des rapports HTML (PR #22), à regrouper les blocs Swagger répétés (PR #23), puis à écrire les tests de sécurité, de robustesse et des formulaires, et à corriger les défauts trouvés. Wiem a validé les plans des PR #22 et #23 avant toute modification. Vérification : les nouveaux tests ont d'abord été lancés sur l'ancien code, où 10 tests du backend et 4 des 8 tests de formulaires échouaient.

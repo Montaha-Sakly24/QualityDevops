@@ -48,6 +48,12 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
           cache-dependency-path: ${{ matrix.application }}-main/package-lock.json
+      - name: Vérifier la configuration du staging et tester le lecteur M7
+        if: matrix.application == 'backend'
+        working-directory: .
+        run: |
+          node scripts/staging-local.mjs --check
+          node --test infra/mesure/m7.test.mjs
       - name: Installer les dépendances
         run: npm ci --no-audit --no-fund
       - name: Compiler
@@ -109,10 +115,32 @@ jobs:
           path: backend-main/coverage/
           if-no-files-found: ignore
 
+  tests-frontend:
+    name: 2. Tests frontend (formulaires, M15)
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend-main
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend-main/package-lock.json
+      - name: Installer les dépendances
+        run: npm ci --no-audit --no-fund
+      - name: Tester les formulaires
+        run: npm test
+
   # ---------- 3. Analyse ----------
   analyse-statique:
     name: 3. Analyse du code, des dépendances et des secrets
-    needs: tests
+    needs: [tests, tests-frontend]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -134,7 +162,7 @@ jobs:
 
   analyse-web:
     name: 3. Analyse web et accessibilité
-    needs: tests
+    needs: [tests, tests-frontend]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -164,8 +192,11 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Récupérer le code
+      # Historique complet : M9 compare le code au tag v0-baseline.
+      - name: Récupérer le code et l'historique
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Installer Node.js
         uses: actions/setup-node@v4
         with:
@@ -180,6 +211,11 @@ jobs:
         with:
           name: rapports-web
           path: rapports/web
+      - name: Récupérer la couverture du backend (M9)
+        uses: actions/download-artifact@v4
+        with:
+          name: couverture-backend
+          path: rapports/couverture
       - name: Comparer aux seuils du contrat
         run: node infra/ci/quality-gate.mjs rapports
 
@@ -247,7 +283,7 @@ jobs:
     name: 7. Déploiement sur le staging
     needs: images
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     permissions:
       contents: read
       packages: read
@@ -269,3 +305,17 @@ jobs:
         run: |
           bash scripts/deploy.sh "$VERSION" | tee deploiement.txt
           grep -E "^(M13|Version)" deploiement.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Scanner le staging avec OWASP ZAP (M7)
+        shell: bash
+        run: |
+          code=0
+          bash scripts/scan-zap.sh zap | tee scan-zap.txt || code=$?
+          echo "M7, version $VERSION : \`$(tail -n 1 scan-zap.txt)\` (code $code)" >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"
+      - name: Joindre le rapport ZAP
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m7-zap-${{ env.VERSION }}
+          path: zap/
+          if-no-files-found: warn

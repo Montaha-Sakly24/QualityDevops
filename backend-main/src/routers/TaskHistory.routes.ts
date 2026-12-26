@@ -1,9 +1,13 @@
 import express from "express"
+import { checkObjectId } from "../middlewares/objectId.middleware"
 import { roleGuard } from "../middlewares/roleGuard.middleware"
 import { UserRole } from "../models/enums"
 import taskHistoryController from "../controllers/TaskHistory.controller"
 
 const router = express.Router()
+
+router.param("historyId", checkObjectId)
+router.param("taskId", checkObjectId)
 
 router.get(
   "/:historyId",
