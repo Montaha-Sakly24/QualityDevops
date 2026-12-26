@@ -41,7 +41,7 @@ jobs:
         working-directory: ${{ matrix.application }}-main
     steps:
       - name: Récupérer le code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Installer Node.js
         uses: actions/setup-node@v4
         with:
@@ -79,7 +79,7 @@ jobs:
         working-directory: backend-main
     steps:
       - name: Récupérer le code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Installer Node.js
         uses: actions/setup-node@v4
         with:
@@ -125,7 +125,7 @@ jobs:
         working-directory: frontend-main
     steps:
       - name: Récupérer le code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Installer Node.js
         uses: actions/setup-node@v4
         with:
@@ -145,7 +145,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Récupérer le code et l'historique
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: SonarQube, npm audit et Gitleaks
@@ -167,7 +167,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Récupérer le code et l'historique
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Lighthouse, axe-core, métriques objet et M14
@@ -194,7 +194,7 @@ jobs:
     steps:
       # Historique complet : M9 compare le code au tag v0-baseline.
       - name: Récupérer le code et l'historique
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Installer Node.js
@@ -227,7 +227,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Récupérer le code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Récupérer le build backend
         uses: actions/download-artifact@v4
         with:
@@ -260,7 +260,7 @@ jobs:
       packages: write
     steps:
       - name: Récupérer le code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Se connecter au registre de GitHub
         run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
       - name: Construire et publier les images
@@ -290,7 +290,7 @@ jobs:
     environment: staging
     steps:
       - name: Récupérer le code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Se connecter au registre de GitHub
         run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
       - name: Créer la configuration du staging

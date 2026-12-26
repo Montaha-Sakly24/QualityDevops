@@ -46,7 +46,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Récupérer le dépôt avec tags et historique
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Lancer le service analyse
@@ -68,7 +68,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - name: Récupérer le dépôt avec tags et historique
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Lancer le service web
@@ -92,7 +92,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Récupérer le dépôt
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Lancer le service dora
         env:
           GIT_TOKEN: ${{ secrets.DORA_TOKEN }}
