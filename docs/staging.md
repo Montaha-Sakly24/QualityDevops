@@ -65,4 +65,16 @@ Le lecteur compte les alertes par niveau pour cette origine uniquement. Les occu
 | Aucune High ni Medium | 0 | Atteint | Atteinte |
 | Rapport absent, structure invalide ou origine ambiguë | 2 | Indéterminé | Indéterminée |
 
-Le lecteur ne vérifie pas la couverture ni le lien avec le commit. Archiver la synthèse avec la référence du déploiement. La collecte du rapport et le blocage automatique de la CD sur M7 restent à intégrer.
+Le lecteur ne vérifie pas la couverture ni le lien avec le commit. Archiver la synthèse avec la référence du déploiement.
+
+## Scanner la version déployée
+
+Après chaque déploiement, la CD lance [scan-zap.sh](../scripts/scan-zap.sh) sur le staging. Le script exécute ZAP *baseline* (version fixée) depuis le réseau Docker du staging, puis transmet le rapport au lecteur M7. Une alerte High ou un scan impossible fait échouer le pipeline. Le rapport est joint au run sous le nom `m7-zap-<version>`, donc rattaché à la version et au commit déployés.
+
+La même commande fonctionne sur le staging local, après `scripts/deploy.sh`.
+
+```sh
+bash scripts/scan-zap.sh
+```
+
+Le scan parcourt l'application sans connexion : les écrans protégés ne sont pas couverts.

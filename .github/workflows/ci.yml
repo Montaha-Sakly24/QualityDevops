@@ -283,7 +283,7 @@ jobs:
     name: 7. Déploiement sur le staging
     needs: images
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     permissions:
       contents: read
       packages: read
@@ -305,3 +305,17 @@ jobs:
         run: |
           bash scripts/deploy.sh "$VERSION" | tee deploiement.txt
           grep -E "^(M13|Version)" deploiement.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Scanner le staging avec OWASP ZAP (M7)
+        shell: bash
+        run: |
+          code=0
+          bash scripts/scan-zap.sh zap | tee scan-zap.txt || code=$?
+          echo "M7, version $VERSION : \`$(tail -n 1 scan-zap.txt)\` (code $code)" >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"
+      - name: Joindre le rapport ZAP
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m7-zap-${{ env.VERSION }}
+          path: zap/
+          if-no-files-found: warn
