@@ -1,0 +1,21 @@
+== Efficacité et efficience, par scénario ==
+S1 - Se connecter et trouver son projet et son sprint e  réussi sans aide  6/6 = 100 %   rapide  6/6 = 100 %
+S2 - Créer une user story et y ajouter une tâche         réussi sans aide  6/6 = 100 %   rapide  6/6 = 100 %
+S3 - Planifier une réunion avec l'encadrant              réussi sans aide  6/6 = 100 %   rapide  6/6 = 100 %
+E1 - Se connecter et trouver le projet de son étudiant   réussi sans aide  2/2 = 100 %   rapide  2/2 = 100 %
+E2 - Valider une tâche terminée                          réussi sans aide  2/2 = 100 %   rapide  2/2 = 100 %
+E3 - Consulter le rapport d'avancement du projet         réussi sans aide  2/2 = 100 %   rapide  2/2 = 100 %
+QU1 Efficacité (réussi sans aide) : 24/24 = 100 %
+QU2 Efficience (vite ou normalement) : 24/24 = 100 %
+
+== QU3 Facilité perçue (SEQ, 1 à 7) ==
+S1 - Se connecter et trouver son projet et son sprint e  moyenne 5.8  (n=6)
+S2 - Créer une user story et y ajouter une tâche         moyenne 5.7  (n=6)
+S3 - Planifier une réunion avec l'encadrant              moyenne 6.0  (n=6)
+E1 - Se connecter et trouver le projet de son étudiant   moyenne 6.5  (n=2)
+E2 - Valider une tâche terminée                          moyenne 6.0  (n=2)
+E3 - Consulter le rapport d'avancement du projet         moyenne 5.5  (n=2)
+Moyenne sur tous les scénarios : 5.9
+
+QU4 Satisfaction (SUS court, sur 100) : moyenne 81.2, médiane 75.0, n=8
+QU5 Confiance dans la protection des données (1 à 5) : moyenne 4.38, n=8

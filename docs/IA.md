@@ -163,6 +163,10 @@ Claude a aidé à corriger le typage des rapports HTML (PR #22), à regrouper le
 
 Claude a aidé à rédiger le `README.md`, à préparer `docs/tableau-de-bord.md` et à y reporter les mesures des tests et de DORA sur `v1-final`. Vérification : le lancement avec Docker a été essayé sur une copie neuve et le lancement pour développer sur une base vide ; les valeurs v0 ont été comparées aux rapports de `docs/mesures/v0/`. L'essai a montré que les tests échouent si le téléchargement de MongoDB dépasse 10 minutes ; le README explique comment l'éviter.
 
+### Vérification des parcours, du staging et du questionnaire (Ismail Mohamed)
+
+Codex a aidé à documenter la reproduction du staging, à contrôler les exports et à rédiger les sections Improve et Control. Le recalcul sur les six fichiers axe-core donne 57 noms conformes sur 57. Les quatre tests du lecteur M7 passent. La lecture du rapport de la livraison 1.0.88 confirme le respect des deux seuils. Les captures Playwright illustrent une exécution locale avec réponses simulées. Elles ne constituent pas une enquête auprès des participants.
+
 ### 20. Quality Gate, version finale et re-mesure (Montaha SAKLY)
 
 - **Outil** : Claude

@@ -2,7 +2,7 @@
 
 Ce tableau compare l'état de départ (tag `v0-baseline`) et l'état final (tag `v1-final`), avec les mêmes outils et les mêmes réglages. Les cibles viennent du [contrat de qualité](contrat-qualite.md).
 
-> **État au 27 décembre 2026 :** le tag `v1-final` est posé (commit `8d2d64f`). Il reste à remplir les mesures web, orientées objet et de qualité à l'utilisation, et le scan ZAP.
+> **27 décembre 2026.** Les mesures techniques portent sur `v1-final` (`8d2d64f`, livraison 1.0.88). Les valeurs QU1 à QU5 sont calculées sur les fichiers V1 transmis.
 
 **Comment lire le tableau**
 
@@ -20,7 +20,7 @@ Ce tableau compare l'état de départ (tag `v0-baseline`) et l'état final (tag 
 | M4 | Routes protégées qui refusent un accès non autorisé | non mesurable | 100 % (50 routes) | 100 % | Oui : sans jeton valide ou sans le bon rôle, l'accès est refusé. Limite connue ci-dessous. |
 | M5 | *Hotspots* revus | 0 sur 3 | 100 % (aucun point non revu) | 100 % | Oui, les trois points ont été corrigés. |
 | M6 | Requêtes invalides acceptées par l'API | non mesurable | 0 | 0 | Oui, sur les cas testés. |
-| M7 | Alertes OWASP ZAP sur le staging | non mesurée | à mesurer | 0 *High*, 0 *Medium* | |
+| M7 | Alertes OWASP ZAP sur le staging | non mesurée | 0 High, 0 Medium | 0 *High*, 0 *Medium* | Oui. 4 catégories faibles et 2 informatives sur le périmètre public. |
 
 **Limite de M4 :** l'adresse qui sert les fichiers PDF des rapports (`/api/reports/report-file/`) n'est pas dans la liste des 50 routes. Elle a été essayée à part : elle refuse aussi un accès sans jeton. En revanche, elle ne vérifie pas que la personne connectée fait partie du projet. Le nom du fichier est tiré au hasard, donc difficile à deviner, mais ce contrôle reste à ajouter.
 
@@ -39,22 +39,22 @@ Ce tableau compare l'état de départ (tag `v0-baseline`) et l'état final (tag 
 
 | ID | Mesure | v0 | v1 | Cible | Atteinte ? |
 |---|---|---|---|---|---|
-| M14 | Clics pour trouver le sprint (S1) | 3 | à mesurer | 3 au plus | |
-| M14 | Clics pour planifier une réunion (S3) | 5 | à mesurer | 3 au plus | |
+| M14 | Clics pour trouver le sprint (S1) | 3 | 3 | 3 au plus | Oui. Sprint actif vérifié. |
+| M14 | Clics pour planifier une réunion (S3) | 5 | 3 | 3 au plus | Oui. Deux clics en moins, création HTTP 201 et réunion visible. |
 | M15 | Formulaires qui bloquent une saisie invalide | non mesurable | 100 % (8 sur 8) | 100 % | Oui. |
-| M16 | Accessibilité Lighthouse, moyenne sur 6 écrans | 92,33 | à mesurer | au moins 90 | |
-| M17 | Problèmes d'accessibilité axe-core | 11 *critical*, 8 *serious* | à mesurer | 0 et 0 | |
-| M18 | Boutons et liens avec un nom accessible | 71 sur 82 (86,6 %) | à mesurer | 100 % | |
+| M16 | Accessibilité Lighthouse, moyenne sur 6 écrans | 92,33 | 99,67 | au moins 90 | Oui. Cinq écrans à 100 et la connexion à 98. |
+| M17 | Problèmes d'accessibilité axe-core | 11 *critical*, 8 *serious* | 0 *critical*, 0 *serious* | 0 et 0 | Oui. Trois règles modérées subsistent sur la connexion. |
+| M18 | Boutons et liens avec un nom accessible | 71 sur 82 (86,6 %) | 57 sur 57 (100 %) | 100 % | Oui. Le nombre de commandes évaluées a changé. |
 
 ## Qualité à l'utilisation
 
-| ID | Mesure | v0 (en local) | v1 (sur le staging) | Cible | Atteinte ? |
+| ID | Mesure | v0 (en local) | v1 (fichiers fournis) | Cible | Atteinte ? |
 |---|---|---|---|---|---|
-| QU1 | Scénarios réussis sans aide | 62 % (13 sur 21) | à mesurer | au moins 85 % | |
-| QU2 | Scénarios réalisés vite ou normalement | 24 % (5 sur 21) | à mesurer | au moins 60 % | |
-| QU3 | Facilité perçue, de 1 à 7 | 3,5 | à mesurer | au moins 5,0, aucun scénario sous 4 | |
-| QU4 | Score SUS court, sur 100 | 44,0 | à mesurer | au moins 65 | |
-| QU5 | Confiance dans la protection des données, de 1 à 5 | 3,57 | à mesurer | au moins 4,2 | |
+| QU1 | Scénarios réussis sans aide | 62 % (13 sur 21) | 100 % (24 sur 24) | au moins 85 % | Oui. |
+| QU2 | Scénarios réalisés vite ou normalement | 24 % (5 sur 21) | 100 % (24 sur 24) | au moins 60 % | Oui. |
+| QU3 | Facilité perçue, de 1 à 7 | 3,5 | 5,875 (minimum par scénario : 5,5) | au moins 5,0, aucun scénario sous 4 | Oui. |
+| QU4 | Score SUS court, sur 100 | 44,0 | 81,25 | au moins 65 | Oui, numériquement (réserve ci-dessous). |
+| QU5 | Confiance dans la protection des données, de 1 à 5 | 3,57 | 4,375 | au moins 4,2 | Oui. |
 
 ## Processus de livraison (DORA)
 
@@ -85,12 +85,12 @@ La v0 porte sur les deux dépôts d'origine, sur 199 jours. La v1 porte sur ce d
 | ISO 5055 | Efficacité de performance | 0 (aucune règle de l'outil ne la couvre) | 0 (même limite) | suivi |
 | Maintenabilité | Dette technique | 1 393 min | 662 min | suivi |
 | Maintenabilité | Lignes dupliquées | 8,2 % | 5,5 % | 7,0 % au plus |
-| Orientées objet | LCOM moyen | 0 (1 classe mesurable sur 31) | à mesurer | suivi |
-| Orientées objet | Profondeur d'héritage maximale (DIT) | 1 | à mesurer | suivi |
-| Orientées objet | Facteur de polymorphisme (PF) | non défini (0/0) | à mesurer | suivi |
-| Web | Performance Lighthouse | 100 | à mesurer | pas de baisse |
-| Web | Bonnes pratiques Lighthouse | 100 | à mesurer | pas de baisse |
-| Web | SEO Lighthouse | 82 | à mesurer | suivi |
+| Orientées objet | LCOM moyen | 0 (1 classe mesurable sur 31) | 0 (1 classe sur 31) | suivi |
+| Orientées objet | Profondeur d'héritage maximale (DIT) | 1 | 1 (backend 1, frontend 0) | suivi |
+| Orientées objet | Facteur de polymorphisme (PF) | non défini (0/0) | non défini (0/0) | suivi |
+| Web | Performance Lighthouse | 100 | 100 sur les 6 écrans | pas de baisse |
+| Web | Bonnes pratiques Lighthouse | 100 | 100 sur les 6 écrans | pas de baisse |
+| Web | SEO Lighthouse | 82 | 82 sur les 6 écrans | suivi |
 
 ## Taille des images Docker
 
@@ -114,10 +114,23 @@ Source : [`images-docker.csv`](mesures/v1/images-docker.csv).
 | M7 | non mesurée | Étape 7 du pipeline après la fusion vers `main` : rapport `m7-zap-<version>` |
 | M12 | non mesurée | [`m12-charge.js`](../scripts/measure/m12-charge.js) avec k6 sur le staging |
 | M13 | rapport, chapitre Measure | Étape 7 du pipeline après la fusion vers `main` |
-| QU1 à QU5 | [`questionnaire/`](questionnaire/) | Mêmes scénarios sur le staging, puis [`calcul_qualite_utilisation.py`](questionnaire/calcul_qualite_utilisation.py) |
+| QU1 à QU5 | [`questionnaire/`](questionnaire/) | [Exports V1 anonymisés, résultat et limites](questionnaire/staging/README.md), calcul avec [`calcul_qualite_utilisation.py`](questionnaire/calcul_qualite_utilisation.py) |
 | DORA | [`v0/dora/`](mesures/v0/dora/) | Commande ci-dessous ; résultats dans [`v1/dora/`](mesures/v1/dora/) |
 
-Les rapports v1 de SonarQube, npm audit et Gitleaks sont dans [`v1/iso5055/`](mesures/v1/iso5055/), celui de M12 dans [`m12-charge.json`](mesures/v1/m12-charge.json). Les rapports web et objet sont joints à l'exécution GitHub du workflow ; il faut ensuite les ranger dans `docs/mesures/v1/`.
+Les rapports v1 de SonarQube, npm audit et Gitleaks sont dans [`v1/iso5055/`](mesures/v1/iso5055/), celui de M12 dans [`m12-charge.json`](mesures/v1/m12-charge.json). Les exports [web](mesures/v1/web/synthese-web.json) et [objet](mesures/v1/objet/metriques-objet.json) proviennent de [Mesures 52021907592](https://github.com/Montaha-Sakly24/QualityDevops/actions/runs/52021907592). La [synthèse M7](mesures/v1/m7/README.md) documente le périmètre et les résultats. Le [rapport M7 de la livraison 1.0.88](https://github.com/Montaha-Sakly24/QualityDevops/actions/runs/52020833134/artifacts/17940476744) reste dans les artefacts à accès restreint. Le contrôle après M13 bloque sur High ou contrôle impossible. La cible inclut aussi Medium.
+
+| Écran | Accessibilité v0 → v1 | LCP médian en ms v0 → v1 |
+|---|---:|---:|
+| Connexion | 98 → 98 | 209 → 206 |
+| Projets | 88 → 100 | 296 → 288 |
+| Sprints | 94 → 100 | 384 → 291 |
+| Récits | 92 → 100 | 328 → 290 |
+| Tâches | 89 → 100 | 405 → 300 |
+| Réunions | 93 → 100 | 508 → 400 |
+
+Trois passages Lighthouse Desktop 13.7.0 par écran. Le LCP baisse dans cet environnement de démonstration. La durée dépend aussi de la machine. Le [build frontend](mesures/v1/web/frontend-build.log) réussit (code 0 contre 2 en v0). Pour rejouer le calcul des noms et des violations, exécuter `node scripts/measure/accessibilite.mjs docs/mesures/v1/web`.
+
+Pour les [essais QU](questionnaire/staging/README.md), le gain de deux clics ne renseigne pas sur la capacité des étudiants à découvrir le lien sans aide.
 
 ### Mesurer les indicateurs DORA de la v1
 
