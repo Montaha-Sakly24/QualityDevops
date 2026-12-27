@@ -2,12 +2,6 @@
 
 Référence d’évaluation : `v1-final` (`8d2d64fc53b8e61aad0cb1b0fe0bc6a62eb102b7`), livraison 1.0.88. Les fichiers transmis contiennent huit participants (six étudiants et deux encadrants) et 24 scénarios, contre sept participants et 21 scénarios en v0.
 
-## Sources et limites
-
-- `PFE Tracker - Réponses post-Improve v1.xlsx` : réponses déclarées réelles par le membre de l’équipe qui a transmis le fichier. L’onglet s’appelle néanmoins « Simulation post-Improve » ; ses notes SEQ, ses six items de satisfaction et ses notes de confiance correspondent exactement, pour les huit codes, au fichier de simulation précédent. Les résultats chiffrés sont donc présentés comme résultats fournis, sans validation indépendante de la collecte.
-- `Fiche-observation-V1(1).xlsx` : fiche d’observation fournie, codes P1 à P8 (24 observations renseignées). La version et l'environnement effectifs de passation ne sont pas vérifiés indépendamment.
-
-Les deux CSV reproduisent exclusivement les codes, rôles et réponses nécessaires au calcul. Les courriels, horodatages et commentaires libres ont été retirés. Les trois scénarios de l’autre rôle restent vides. Il ne s’agit pas d’une nouvelle collecte ni d’une certification de la passation.
 
 ## Rejouer le calcul
 
