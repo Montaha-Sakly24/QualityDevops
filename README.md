@@ -2,7 +2,7 @@
 
 PFE Tracker aide à suivre les projets de fin d'études. L'étudiant y gère ses sprints, ses user stories, ses tâches, ses réunions et ses rapports. Ses encadrants suivent l'avancement et valident le travail.
 
-Ce dépôt reprend une application existante pour améliorer sa qualité, sans ajouter de fonctionnalité métier. Le travail suit la démarche DMAIC : l'état de départ est le tag `v0-baseline`, l'état final sera le tag `v1-final`.
+Ce dépôt reprend une application existante pour améliorer sa qualité, sans ajouter de fonctionnalité métier. Le travail suit la démarche DMAIC : l'état de départ est le tag `v0-baseline`, l'état final est le tag `v1-final`.
 
 **Équipe :** Montaha Sakly (cheffe de projet), Wiem Assadi, Ismail Mohamed.
 

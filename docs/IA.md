@@ -177,3 +177,33 @@ Claude a aidé à rédiger le `README.md`, à préparer `docs/tableau-de-bord.md
 ### 21. Vérification des mesures et rapport (Wiem Assadi)
 
 Claude a aidé à rédiger les parties de Wiem dans les chapitres Improve et Control du rapport, et à préparer deux captures de GitHub. Wiem a remis en question les résultats DORA et demandé une vérification complète. Corrigé : le script donnait 0 livraison problématique sans pouvoir repérer les corrections dans nos fusions groupées ; une revue manuelle a été ajoutée. Précisé : la limite de M4 sur les fichiers PDF, et la couverture, alignée sur la valeur du pipeline (88,46 %).
+
+### 22. Rapport et relectures de PR (Montaha SAKLY)
+
+Claude a aidé à rédiger et à corriger les chapitres Define, Measure, Analyze et Improve du rapport, et à mettre en forme des sections d'autres membres dans Overleaf. Il a aussi aidé Montaha à relire des PR : vérification des chiffres et du code, puis préparation des commentaires publiés depuis son compte.
+
+## Analyse critique
+
+### Où l'IA nous a aidés
+
+- **Écrire du code d'outillage** : pipeline, conteneurs de mesure, scripts de calcul et tests (sections 4 à 14 et 18).
+- **Vérifier** : recompter les chiffres du rapport et comparer nos documents à l'énoncé. La relecture du contrat a montré que le pipeline ne contrôlait pas M9 (section 20).
+- **Trouver des défauts** : 3 bugs ont été trouvés en relisant le code des erreurs ignorées (section 13).
+
+### Où elle nous a induits en erreur ou fait perdre du temps
+
+| Proposition de l'IA | Comment l'erreur a été vue | Section |
+| --- | --- | --- |
+| Exception Gitleaks sans effet, puis trop large | Le Quality Gate a refusé la PR une seconde fois ; un faux secret de test n'était plus détecté | 14 |
+| Version de `mongodb-memory-server` avec 3 failles critiques | Version écartée | 12 |
+| Couverture annoncée à 41,6 % au lieu de 7,5 % | Calcul repris et corrigé | 12 |
+| Règles classées à tort en ISO 5055 | Comparaison avec la liste officielle des CWE | 4 |
+| Test de charge qui ne comptait pas les requêtes bloquées | Essai avec une panne provoquée | 14 |
+| Scan ZAP avec navigateur, trop lent | Essai en local : délais dépassés | 20 |
+
+### Ce que nous avons appris
+
+- **Une réponse bien écrite peut être fausse.** Il faut la comparer à une source : un rapport d'outil, une liste officielle ou le code.
+- **Un contrôle doit aussi être essayé avec un cas qui doit échouer.** L'exception Gitleaks et le test de charge semblaient corrects avant cet essai.
+- **Le pipeline protège aussi contre les erreurs de l'IA**, car il applique les mêmes seuils à tout le code, quel que soit son auteur.
+- **La décision reste à l'équipe** : les seuils, les cibles et les limites acceptées sont écrits dans le contrat et dans le tableau de bord.
