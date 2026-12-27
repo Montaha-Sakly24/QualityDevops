@@ -2,7 +2,7 @@
 
 Ce tableau compare l'état de départ (tag `v0-baseline`) et l'état final (tag `v1-final`), avec les mêmes outils et les mêmes réglages. Les cibles viennent du [contrat de qualité](contrat-qualite.md).
 
-> **27 décembre 2026.** Les mesures techniques portent sur `v1-final` (`8d2d64f`, livraison 1.0.88). Les valeurs QU1 à QU5 sont calculées sur les fichiers V1 transmis.
+> **27 décembre 2026.** Les mesures techniques portent sur `v1-final` (`8d2d64f`, livraison 1.0.88). Les valeurs QU1 à QU5 sont indicatives : l'origine des réponses reste à confirmer.
 
 **Comment lire le tableau**
 
@@ -48,13 +48,15 @@ Ce tableau compare l'état de départ (tag `v0-baseline`) et l'état final (tag 
 
 ## Qualité à l'utilisation
 
-| ID | Mesure | v0 (en local) | v1 (fichiers fournis) | Cible | Atteinte ? |
+| ID | Mesure | v0 (en local) | v1 (à confirmer) | Cible | Atteinte ? |
 |---|---|---|---|---|---|
-| QU1 | Scénarios réussis sans aide | 62 % (13 sur 21) | 100 % (24 sur 24) | au moins 85 % | Oui. |
-| QU2 | Scénarios réalisés vite ou normalement | 24 % (5 sur 21) | 100 % (24 sur 24) | au moins 60 % | Oui. |
-| QU3 | Facilité perçue, de 1 à 7 | 3,5 | 5,875 (minimum par scénario : 5,5) | au moins 5,0, aucun scénario sous 4 | Oui. |
-| QU4 | Score SUS court, sur 100 | 44,0 | 81,25 | au moins 65 | Oui, numériquement (réserve ci-dessous). |
-| QU5 | Confiance dans la protection des données, de 1 à 5 | 3,57 | 4,375 | au moins 4,2 | Oui. |
+| QU1 | Scénarios réussis sans aide | 62 % (13 sur 21) | 100 % (24 sur 24) | au moins 85 % | À confirmer. |
+| QU2 | Scénarios réalisés vite ou normalement | 24 % (5 sur 21) | 100 % (24 sur 24) | au moins 60 % | À confirmer. |
+| QU3 | Facilité perçue, de 1 à 7 | 3,5 | 5,875 (minimum par scénario : 5,5) | au moins 5,0, aucun scénario sous 4 | À confirmer. |
+| QU4 | Score SUS court, sur 100 | 44,0 | 81,25 | au moins 65 | À confirmer. |
+| QU5 | Confiance dans la protection des données, de 1 à 5 | 3,57 | 4,375 | au moins 4,2 | À confirmer. |
+
+**Pourquoi « à confirmer » ?** Les valeurs v1 franchissent les cinq seuils, mais les notes transmises sont identiques à celles d'une simulation préparée avec l'aide de l'IA. Le responsable de la mesure indique que les participants sont réels ; l'export daté du questionnaire et la version testée doivent encore être joints. Le détail est dans [l'origine des données](questionnaire/staging/README.md).
 
 ## Processus de livraison (DORA)
 
@@ -67,6 +69,8 @@ Ce tableau compare l'état de départ (tag `v0-baseline`) et l'état final (tag 
 | Temps de rétablissement (maximum) | 46,0 h | sans objet | 24 h au plus | Non évaluable, même raison. |
 
 La v0 porte sur les deux dépôts d'origine, sur 199 jours. La v1 porte sur ce dépôt, sur une période bien plus courte. Les règles de calcul sont les mêmes, mais les durées ne le sont pas : l'écart se lit avec prudence.
+
+**De la fusion au staging.** Le délai ci-dessus s'arrête à la fusion, comme en v0. En v1, il faut ensuite 8 minutes en médiane pour que la version soit en service sur le staging (de 7 min 30 à 9 min 57 pour les quatre déploiements, entre la fusion sur `main` et le statut *success* donné par GitHub).
 
 **Revue manuelle des livraisons.** Une livraison est problématique si elle doit être corrigée dans les 48 heures. Le script ne suffit pas pour le voir en v1 : il ne compte une fusion comme correction que si son titre ou tous ses commits en parlent, alors que nos fusions regroupent plusieurs travaux. Chaque ligne reprise moins de 48 heures après sa livraison a donc été relue avec `git blame` ([`revue-livraisons.csv`](mesures/v1/dora/revue-livraisons.csv)) :
 

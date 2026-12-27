@@ -167,6 +167,8 @@ Claude a aidé à rédiger le `README.md`, à préparer `docs/tableau-de-bord.md
 
 Codex a aidé à documenter la reproduction du staging, à contrôler les exports et à rédiger les sections Improve et Control. Le recalcul sur les six fichiers axe-core donne 57 noms conformes sur 57. Les quatre tests du lecteur M7 passent. La lecture du rapport de la livraison 1.0.88 confirme le respect des deux seuils. Les captures Playwright illustrent une exécution locale avec réponses simulées. Elles ne constituent pas une enquête auprès des participants.
 
+L'IA a aussi aidé à préparer le questionnaire et une simulation des réponses, à anonymiser les fichiers v1 et à recalculer QU1 à QU5 avec le script du dépôt. Les notes transmises comme réelles sont identiques à celles de la simulation. Leur origine reste donc à confirmer, et le tableau de bord ne déclare pas ces cibles atteintes ([détail](questionnaire/staging/README.md)). Claude a repéré que cette réserve avait disparu des documents et a aidé à la rétablir.
+
 ### 20. Quality Gate, version finale et re-mesure (Montaha SAKLY)
 
 - **Outil** : Claude
