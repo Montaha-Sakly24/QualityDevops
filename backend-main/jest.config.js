@@ -5,6 +5,8 @@ module.exports = {
   testEnvironment: "node",
   // src/ doit figurer ici : sinon les fichiers jamais testés sont oubliés et la couverture est gonflée.
   roots: ["<rootDir>/src", "<rootDir>/tests"],
+  // Exécuté une seule fois, au début : prépare MongoDB pour les tests d'intégration.
+  globalSetup: "<rootDir>/tests/global-setup.ts",
   // Exécuté avant chaque fichier de test, donc avant le chargement de src/config/env.ts.
   setupFiles: ["<rootDir>/tests/setup-env.ts"],
   // Remet les vraies fonctions en place après chaque test.
