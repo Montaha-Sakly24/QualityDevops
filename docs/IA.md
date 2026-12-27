@@ -173,3 +173,7 @@ Claude a aidé à rédiger le `README.md`, à préparer `docs/tableau-de-bord.md
 - **Vérification** : le refus a été prouvé sur GitHub, avec M9 à 55,6 % (PR nº 41). Le lecteur M7 a été essayé avec une alerte High fictive et un rapport absent, et le scan avec un réseau inexistant : les trois cas sont refusés. Le seul bug SonarQube restant en v1 est le faux positif déjà documenté en v0.
 - **Limites** : le scan ZAP ne couvre pas les écrans qui demandent une connexion. M12 est mesurée sur un seul poste : elle prouve l'absence d'erreurs, pas la rapidité.
 - **Ce que nous en retenons** : un seuil écrit dans le contrat ne protège rien tant que le pipeline ne l'applique pas. Il faut le vérifier avec un cas qui doit échouer.
+
+### 21. Vérification des mesures et rapport (Wiem Assadi)
+
+Claude a aidé à rédiger les parties de Wiem dans les chapitres Improve et Control du rapport, et à préparer deux captures de GitHub. Wiem a remis en question les résultats DORA et demandé une vérification complète. Corrigé : le script donnait 0 livraison problématique sans pouvoir repérer les corrections dans nos fusions groupées ; une revue manuelle a été ajoutée. Précisé : la limite de M4 sur les fichiers PDF, et la couverture, alignée sur la valeur du pipeline (88,46 %).
