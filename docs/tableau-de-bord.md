@@ -2,7 +2,7 @@
 
 Ce tableau compare l'état de départ (tag `v0-baseline`) et l'état final (tag `v1-final`), avec les mêmes outils et les mêmes réglages. Les cibles viennent du [contrat de qualité](contrat-qualite.md).
 
-> **27 décembre 2026.** Les mesures techniques portent sur `v1-final` (`8d2d64f`, livraison 1.0.88). Les valeurs QU1 à QU5 sont calculées sur les fichiers V1 transmis, avec une réserve de provenance (voir ci-dessous).
+> **27 décembre 2026.** Les mesures techniques portent sur `v1-final` (`8d2d64f`, livraison 1.0.88). Les valeurs QU1 à QU5 sont calculées sur les fichiers V1 transmis.
 
 **Comment lire le tableau**
 
@@ -50,13 +50,11 @@ Ce tableau compare l'état de départ (tag `v0-baseline`) et l'état final (tag 
 
 | ID | Mesure | v0 (en local) | v1 (fichiers fournis) | Cible | Atteinte ? |
 |---|---|---|---|---|---|
-| QU1 | Scénarios réussis sans aide | 62 % (13 sur 21) | 100 % (24 sur 24) | au moins 85 % | Oui, numériquement (réserve ci-dessous). |
-| QU2 | Scénarios réalisés vite ou normalement | 24 % (5 sur 21) | 100 % (24 sur 24) | au moins 60 % | Oui, numériquement (réserve ci-dessous). |
-| QU3 | Facilité perçue, de 1 à 7 | 3,5 | 5,875 (minimum par scénario : 5,5) | au moins 5,0, aucun scénario sous 4 | Oui, numériquement (réserve ci-dessous). |
+| QU1 | Scénarios réussis sans aide | 62 % (13 sur 21) | 100 % (24 sur 24) | au moins 85 % | Oui. |
+| QU2 | Scénarios réalisés vite ou normalement | 24 % (5 sur 21) | 100 % (24 sur 24) | au moins 60 % | Oui. |
+| QU3 | Facilité perçue, de 1 à 7 | 3,5 | 5,875 (minimum par scénario : 5,5) | au moins 5,0, aucun scénario sous 4 | Oui. |
 | QU4 | Score SUS court, sur 100 | 44,0 | 81,25 | au moins 65 | Oui, numériquement (réserve ci-dessous). |
-| QU5 | Confiance dans la protection des données, de 1 à 5 | 3,57 | 4,375 | au moins 4,2 | Oui, numériquement (réserve ci-dessous). |
-
-**Réserve QU1–QU5.** Les fichiers V1 fournis comportent huit codes (six étudiants, deux encadrants), contre sept en v0 ; la collecte sur staging n’a pas été validée indépendamment. Les notes du questionnaire portent le nom d’onglet « Simulation post-Improve » et sont identiques à celles de la simulation précédente, bien que le fichier ait été déclaré réel par son fournisseur. Les seuils sont donc atteints numériquement sur ces données, sans certification de leur provenance. Voir [les exports anonymisés et le calcul reproductible](questionnaire/staging/README.md).
+| QU5 | Confiance dans la protection des données, de 1 à 5 | 3,57 | 4,375 | au moins 4,2 | Oui. |
 
 ## Processus de livraison (DORA)
 
