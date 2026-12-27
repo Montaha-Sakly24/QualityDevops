@@ -184,6 +184,8 @@ L'IA a aussi aidé à préparer le questionnaire et une simulation des réponses
 
 Claude a aidé à rédiger les parties de Wiem dans les chapitres Improve et Control du rapport, et à préparer deux captures de GitHub. Wiem a remis en question les résultats DORA et demandé une vérification complète. Corrigé : le script donnait 0 livraison problématique sans pouvoir repérer les corrections dans nos fusions groupées ; une revue manuelle a été ajoutée. Précisé : la limite de M4 sur les fichiers PDF, et la couverture, alignée sur la valeur du pipeline (88,46 %).
 
+Claude a aussi trouvé pourquoi la CI de la PR nº 51 échouait alors qu'elle ne changeait que des documents : les fichiers de test, écrits avec son aide (section 12), téléchargeaient MongoDB en même temps. Le téléchargement se fait maintenant une seule fois, avant les tests.
+
 ### 22. Rapport et relectures de PR (Montaha SAKLY)
 
 Claude a aidé à rédiger et à corriger les chapitres Define, Measure, Analyze et Improve du rapport, et à mettre en forme des sections d'autres membres dans Overleaf. Il a aussi aidé Montaha à relire des PR : vérification des chiffres et du code, puis préparation des commentaires publiés depuis son compte.
