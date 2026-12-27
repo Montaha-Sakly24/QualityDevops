@@ -9,10 +9,10 @@ Ce fichier est tenu à jour tout au long du projet, conformément à la charte d
 
 ## Outil utilisé
 
-| Outil                               | Version         | Mode d'usage                                                                                                            |
-| ----------------------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Outil                               | Version                   | Mode d'usage                                                                                                            |
+| ----------------------------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | Claude (application Claude Desktop) | Claude Opus 5.5, puis 5.6 | Assistant conversationnel. Toutes ses productions ont été relues et décidées par l'équipe.                              |
-| ChatGPT / Codex                     | non tracée      | Génération et exécution de scripts de mesure (sections 5 et 6). Productions relues, corrigées et validées par l'équipe. |
+| ChatGPT / Codex                     | non tracée                | Génération et exécution de scripts de mesure (sections 5 et 6). Productions relues, corrigées et validées par l'équipe. |
 
 ---
 
@@ -127,8 +127,8 @@ Claude a aidé à corriger les 8 erreurs ignorées du périmètre de Wiem, 3 bug
 
 ### 14. CI, sécurité, Docker et déploiement (Montaha SAKLY)
 
-- **Outil** : Claude Opus 5.6.
-- **Tâche** : aide à l'écriture du pipeline (`ci.yml`, `infra/ci/`), à la correction du build et des dépendances (M2), au traitement des 3 *hotspots* (M5), à la route `/health`, aux Dockerfiles, au déploiement (`scripts/deploy.sh`), au scan ZAP du staging (`scripts/scan-zap.sh`) et au test de charge k6 (`scripts/measure/m12-charge.js`) (PR nº 14 à 17, 19, 20 et 24).
+- **Outil** : Claude
+- **Tâche** : aide à l'écriture du pipeline (`ci.yml`, `infra/ci/`), à la correction du build et des dépendances (M2), au traitement des 3 _hotspots_ (M5), à la route `/health`, aux Dockerfiles, au déploiement (`scripts/deploy.sh`), au scan ZAP du staging (`scripts/scan-zap.sh`) et au test de charge k6 (`scripts/measure/m12-charge.js`) (PR nº 14 à 17, 19, 20, 24, 32 et 43).
 - **Gardé** : les cinq étapes de la CI, les deux étapes de déploiement et les seuils du contrat. M2 est passée de 37 à 0, M5 de 3 à 0.
 - **Erreur de l'IA rattrapée par le pipeline** : le premier passage de la CI signalait 448 faux secrets, des identifiants de nos rapports SonarQube. L'exception Gitleaks proposée n'avait aucun effet : le Quality Gate a refusé la PR une seconde fois.
 - **Rejeté** : la deuxième version de cette exception. Un faux secret ajouté exprès n'était plus détecté, car les deux fichiers étaient ignorés en entier. La version retenue ne vise que ces identifiants.
@@ -161,4 +161,57 @@ Claude a aidé à corriger le typage des rapports HTML (PR #22), à regrouper le
 
 ### 19. README et tableau de bord (Wiem Assadi)
 
-Claude a aidé à rédiger le `README.md` et à préparer `docs/tableau-de-bord.md`. Vérification : le lancement avec Docker a été essayé sur une copie neuve et le lancement pour développer sur une base vide ; les valeurs v0 ont été comparées aux rapports de `docs/mesures/v0/`. L'essai a montré que les tests échouent si le téléchargement de MongoDB dépasse 10 minutes ; le README explique comment l'éviter.
+Claude a aidé à rédiger le `README.md`, à préparer `docs/tableau-de-bord.md` et à y reporter les mesures des tests et de DORA sur `v1-final`. Vérification : le lancement avec Docker a été essayé sur une copie neuve et le lancement pour développer sur une base vide ; les valeurs v0 ont été comparées aux rapports de `docs/mesures/v0/`. L'essai a montré que les tests échouent si le téléchargement de MongoDB dépasse 10 minutes ; le README explique comment l'éviter.
+
+### Vérification des parcours, du staging et du questionnaire (Ismail Mohamed)
+
+Codex a aidé à documenter la reproduction du staging, à contrôler les exports et à rédiger les sections Improve et Control. Le recalcul sur les six fichiers axe-core donne 57 noms conformes sur 57. Les quatre tests du lecteur M7 passent. La lecture du rapport de la livraison 1.0.88 confirme le respect des deux seuils. Les captures Playwright illustrent une exécution locale avec réponses simulées. Elles ne constituent pas une enquête auprès des participants.
+
+L'IA a aussi aidé à préparer le questionnaire et une simulation des réponses, à anonymiser les fichiers v1 et à recalculer QU1 à QU5 avec le script du dépôt. Les notes transmises comme réelles sont identiques à celles de la simulation. Leur origine reste donc à confirmer, et le tableau de bord ne déclare pas ces cibles atteintes ([détail](questionnaire/staging/README.md)). Claude a repéré que cette réserve avait disparu des documents et a aidé à la rétablir.
+
+### 20. Quality Gate, version finale et re-mesure (Montaha SAKLY)
+
+- **Outil** : Claude
+- **Tâche** : aide au blocage de M9 dans le Quality Gate (PR nº 38), à la correction du dernier bug M8 et au contrat 1.6 (PR nº 39), au code de la démonstration du refus (PR nº 41), à la préparation des livraisons, à la pose du tag `v1-final`, au lancement de M12 et à la lecture des rapports ISO 5055. Aide aussi à la rédaction des sections de Montaha dans le chapitre Control du rapport.
+- **Gardé** : le calcul de M9 à partir du rapport de Jest et du tag `v0-baseline`, avec le seuil du contrat (60 %). Les valeurs v1 viennent des rapports des outils, rangés dans `docs/mesures/v1/`.
+- **Oubli corrigé** : le pipeline préparé en Improve ne contrôlait pas M9, alors que le contrat la déclare bloquante. L'écart a été vu en relisant le chapitre Improve, puis corrigé par la PR nº 38.
+- **Rejeté** : l'exploration de ZAP avec un navigateur (option `-j`), proposée dans la première version de `scripts/scan-zap.sh`. À l'essai, elle ouvrait de nombreux Firefox et dépassait les délais. Nous gardons le scan _baseline_ standard, prévu par le contrat.
+- **Vérification** : le refus a été prouvé sur GitHub, avec M9 à 55,6 % (PR nº 41). Le lecteur M7 a été essayé avec une alerte High fictive et un rapport absent, et le scan avec un réseau inexistant : les trois cas sont refusés. Le seul bug SonarQube restant en v1 est le faux positif déjà documenté en v0.
+- **Limites** : le scan ZAP ne couvre pas les écrans qui demandent une connexion. M12 est mesurée sur un seul poste : elle prouve l'absence d'erreurs, pas la rapidité.
+- **Ce que nous en retenons** : un seuil écrit dans le contrat ne protège rien tant que le pipeline ne l'applique pas. Il faut le vérifier avec un cas qui doit échouer.
+
+### 21. Vérification des mesures et rapport (Wiem Assadi)
+
+Claude a aidé à rédiger les parties de Wiem dans les chapitres Improve et Control du rapport, et à préparer deux captures de GitHub. Wiem a remis en question les résultats DORA et demandé une vérification complète. Corrigé : le script donnait 0 livraison problématique sans pouvoir repérer les corrections dans nos fusions groupées ; une revue manuelle a été ajoutée. Précisé : la limite de M4 sur les fichiers PDF, et la couverture, alignée sur la valeur du pipeline (88,46 %).
+
+Claude a aussi trouvé pourquoi la CI de la PR nº 51 échouait alors qu'elle ne changeait que des documents : les fichiers de test, écrits avec son aide (section 12), téléchargeaient MongoDB en même temps. Le téléchargement se fait maintenant une seule fois, avant les tests.
+
+### 22. Rapport et relectures de PR (Montaha SAKLY)
+
+Claude a aidé à rédiger et à corriger les chapitres Define, Measure, Analyze et Improve du rapport, et à mettre en forme des sections d'autres membres dans Overleaf. Il a aussi aidé Montaha à relire des PR : vérification des chiffres et du code, puis préparation des commentaires publiés depuis son compte.
+
+## Analyse critique
+
+### Où l'IA nous a aidés
+
+- **Écrire du code d'outillage** : pipeline, conteneurs de mesure, scripts de calcul et tests (sections 4 à 14 et 18).
+- **Vérifier** : recompter les chiffres du rapport et comparer nos documents à l'énoncé. La relecture du contrat a montré que le pipeline ne contrôlait pas M9 (section 20).
+- **Trouver des défauts** : 3 bugs ont été trouvés en relisant le code des erreurs ignorées (section 13).
+
+### Où elle nous a induits en erreur ou fait perdre du temps
+
+| Proposition de l'IA | Comment l'erreur a été vue | Section |
+| --- | --- | --- |
+| Exception Gitleaks sans effet, puis trop large | Le Quality Gate a refusé la PR une seconde fois ; un faux secret de test n'était plus détecté | 14 |
+| Version de `mongodb-memory-server` avec 3 failles critiques | Version écartée | 12 |
+| Couverture annoncée à 41,6 % au lieu de 7,5 % | Calcul repris et corrigé | 12 |
+| Règles classées à tort en ISO 5055 | Comparaison avec la liste officielle des CWE | 4 |
+| Test de charge qui ne comptait pas les requêtes bloquées | Essai avec une panne provoquée | 14 |
+| Scan ZAP avec navigateur, trop lent | Essai en local : délais dépassés | 20 |
+
+### Ce que nous avons appris
+
+- **Une réponse bien écrite peut être fausse.** Il faut la comparer à une source : un rapport d'outil, une liste officielle ou le code.
+- **Un contrôle doit aussi être essayé avec un cas qui doit échouer.** L'exception Gitleaks et le test de charge semblaient corrects avant cet essai.
+- **Le pipeline protège aussi contre les erreurs de l'IA**, car il applique les mêmes seuils à tout le code, quel que soit son auteur.
+- **La décision reste à l'équipe** : les seuils, les cibles et les limites acceptées sont écrits dans le contrat et dans le tableau de bord.

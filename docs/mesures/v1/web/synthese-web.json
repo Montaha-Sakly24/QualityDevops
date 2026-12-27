@@ -1,0 +1,537 @@
+{
+  "commit": "8d2d64fc53b8e61aad0cb1b0fe0bc6a62eb102b7",
+  "node": "v24.22.3",
+  "mongodb": "7.0.28",
+  "profil": "Lighthouse Desktop",
+  "runs": 3,
+  "frontendBuildExitCode": 0,
+  "navigateur": "HeadlessChrome/158.0.8127.0",
+  "lighthouse": "13.7.0",
+  "accessibiliteM16": 99.66666666666667,
+  "resultats": {
+    "/login": {
+      "medianScores": {
+        "performance": 100,
+        "accessibility": 98,
+        "best-practices": 100,
+        "seo": 82
+      },
+      "medianMetrics": {
+        "first-contentful-paint": 206.118,
+        "largest-contentful-paint": 206.118,
+        "total-blocking-time": 0,
+        "speed-index": 206.118,
+        "cumulative-layout-shift": 0
+      },
+      "axe": {
+        "version": "4.14.1",
+        "violations": [
+          {
+            "id": "landmark-one-main",
+            "impact": "moderate",
+            "elements": 1
+          },
+          {
+            "id": "page-has-heading-one",
+            "impact": "moderate",
+            "elements": 1
+          },
+          {
+            "id": "region",
+            "impact": "moderate",
+            "elements": 4
+          }
+        ]
+      },
+      "samples": [
+        {
+          "lighthouseVersion": "13.7.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 98,
+            "best-practices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "first-contentful-paint": 206.87400000000002,
+            "largest-contentful-paint": 206.87400000000002,
+            "total-blocking-time": 0,
+            "speed-index": 214.0732249999998,
+            "cumulative-layout-shift": 0
+          },
+          "finalUrl": "http://localhost:4173/login",
+          "warnings": [],
+          "erreursNavigateur": [],
+          "axe": {
+            "version": "4.14.1",
+            "violations": [
+              {
+                "id": "landmark-one-main",
+                "impact": "moderate",
+                "elements": 1
+              },
+              {
+                "id": "page-has-heading-one",
+                "impact": "moderate",
+                "elements": 1
+              },
+              {
+                "id": "region",
+                "impact": "moderate",
+                "elements": 4
+              }
+            ]
+          }
+        },
+        {
+          "lighthouseVersion": "13.7.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 98,
+            "best-practices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "first-contentful-paint": 206.118,
+            "largest-contentful-paint": 206.118,
+            "total-blocking-time": 0,
+            "speed-index": 206.118,
+            "cumulative-layout-shift": 0
+          },
+          "finalUrl": "http://localhost:4173/login",
+          "warnings": [],
+          "erreursNavigateur": []
+        },
+        {
+          "lighthouseVersion": "13.7.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 98,
+            "best-practices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "first-contentful-paint": 203.64,
+            "largest-contentful-paint": 203.64,
+            "total-blocking-time": 0,
+            "speed-index": 203.64,
+            "cumulative-layout-shift": 0
+          },
+          "finalUrl": "http://localhost:4173/login",
+          "warnings": [],
+          "erreursNavigateur": []
+        }
+      ]
+    },
+    "/projects": {
+      "medianScores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 82
+      },
+      "medianMetrics": {
+        "first-contentful-paint": 269.887,
+        "largest-contentful-paint": 287.938,
+        "total-blocking-time": 0,
+        "speed-index": 269.887,
+        "cumulative-layout-shift": 0.0006807205476753349
+      },
+      "axe": {
+        "version": "4.14.1",
+        "violations": []
+      },
+      "samples": [
+        {
+          "lighthouseVersion": "13.7.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "first-contentful-paint": 278.195,
+            "largest-contentful-paint": 299.7925,
+            "total-blocking-time": 0,
+            "speed-index": 338.9960708333326,
+            "cumulative-layout-shift": 0.0006807205476753349
+          },
+          "finalUrl": "http://localhost:4173/projects",
+          "warnings": [],
+          "erreursNavigateur": [],
+          "axe": {
+            "version": "4.14.1",
+            "violations": []
+          }
+        },
+        {
+          "lighthouseVersion": "13.7.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "first-contentful-paint": 269.887,
+            "largest-contentful-paint": 287.33050000000003,
+            "total-blocking-time": 0,
+            "speed-index": 269.887,
+            "cumulative-layout-shift": 0.0006807205476753349
+          },
+          "finalUrl": "http://localhost:4173/projects",
+          "warnings": [],
+          "erreursNavigateur": []
+        },
+        {
+          "lighthouseVersion": "13.7.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "first-contentful-paint": 205.29199999999997,
+            "largest-contentful-paint": 287.938,
+            "total-blocking-time": 0,
+            "speed-index": 205.29199999999997,
+            "cumulative-layout-shift": 0.0006807205476753349
+          },
+          "finalUrl": "http://localhost:4173/projects",
+          "warnings": [],
+          "erreursNavigateur": []
+        }
+      ]
+    },
+    "/sprints": {
+      "medianScores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 82
+      },
+      "medianMetrics": {
+        "first-contentful-paint": 271.228,
+        "largest-contentful-paint": 290.875,
+        "total-blocking-time": 0,
+        "speed-index": 289.01353466665444,
+        "cumulative-layout-shift": 0.0380750529908356
+      },
+      "axe": {
+        "version": "4.14.1",
+        "violations": []
+      },
+      "samples": [
+        {
+          "lighthouseVersion": "13.7.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "first-contentful-paint": 207.25,
+            "largest-contentful-paint": 290.875,
+            "total-blocking-time": 0,
+            "speed-index": 299.7425596666695,
+            "cumulative-layout-shift": 0.0380750529908356
+          },
+          "finalUrl": "http://localhost:4173/sprints?projectId=6b30478326a77431de7eaee7",
+          "warnings": [],
+          "erreursNavigateur": [],
+          "axe": {
+            "version": "4.14.1",
+            "violations": []
+          }
+        },
+        {
+          "lighthouseVersion": "13.7.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "first-contentful-paint": 271.228,
+            "largest-contentful-paint": 289.342,
+            "total-blocking-time": 0,
+            "speed-index": 289.01353466665444,
+            "cumulative-layout-shift": 0.0380750529908356
+          },
+          "finalUrl": "http://localhost:4173/sprints?projectId=6b30478326a77431de7eaee7",
+          "warnings": [],
+          "erreursNavigateur": []
+        },
+        {
+          "lighthouseVersion": "13.7.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "first-contentful-paint": 271.786,
+            "largest-contentful-paint": 293.179,
+            "total-blocking-time": 0,
+            "speed-index": 271.786,
+            "cumulative-layout-shift": 0.0380750529908356
+          },
+          "finalUrl": "http://localhost:4173/sprints?projectId=6b30478326a77431de7eaee7",
+          "warnings": [],
+          "erreursNavigateur": []
+        }
+      ]
+    },
+    "/user-stories": {
+      "medianScores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 82
+      },
+      "medianMetrics": {
+        "first-contentful-paint": 206.976,
+        "largest-contentful-paint": 290.464,
+        "total-blocking-time": 0,
+        "speed-index": 222.55172500000577,
+        "cumulative-layout-shift": 0
+      },
+      "axe": {
+        "version": "4.14.1",
+        "violations": []
+      },
+      "samples": [
+        {
+          "lighthouseVersion": "13.7.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "first-contentful-paint": 207.228,
+            "largest-contentful-paint": 290.842,
+            "total-blocking-time": 0,
+            "speed-index": 230.86937500000576,
+            "cumulative-layout-shift": 0
+          },
+          "finalUrl": "http://localhost:4173/user-stories?sprintId=6b30478326a77431de7eaee8&projectId=6b30478326a77431de7eaee7",
+          "warnings": [],
+          "erreursNavigateur": [],
+          "axe": {
+            "version": "4.14.1",
+            "violations": []
+          }
+        },
+        {
+          "lighthouseVersion": "13.7.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "first-contentful-paint": 204.99,
+            "largest-contentful-paint": 287.485,
+            "total-blocking-time": 0,
+            "speed-index": 211.29830000001016,
+            "cumulative-layout-shift": 0
+          },
+          "finalUrl": "http://localhost:4173/user-stories?sprintId=6b30478326a77431de7eaee8&projectId=6b30478326a77431de7eaee7",
+          "warnings": [],
+          "erreursNavigateur": []
+        },
+        {
+          "lighthouseVersion": "13.7.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "first-contentful-paint": 206.976,
+            "largest-contentful-paint": 290.464,
+            "total-blocking-time": 0,
+            "speed-index": 222.55172500000577,
+            "cumulative-layout-shift": 0
+          },
+          "finalUrl": "http://localhost:4173/user-stories?sprintId=6b30478326a77431de7eaee8&projectId=6b30478326a77431de7eaee7",
+          "warnings": [],
+          "erreursNavigateur": []
+        }
+      ]
+    },
+    "/tasks": {
+      "medianScores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 82
+      },
+      "medianMetrics": {
+        "first-contentful-paint": 272.415,
+        "largest-contentful-paint": 299.701,
+        "total-blocking-time": 0,
+        "speed-index": 272.415,
+        "cumulative-layout-shift": 0
+      },
+      "axe": {
+        "version": "4.14.1",
+        "violations": []
+      },
+      "samples": [
+        {
+          "lighthouseVersion": "13.7.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "first-contentful-paint": 209.062,
+            "largest-contentful-paint": 333.593,
+            "total-blocking-time": 0,
+            "speed-index": 263.99756466666804,
+            "cumulative-layout-shift": 0
+          },
+          "finalUrl": "http://localhost:4173/tasks?userStoryId=6b30478326a77431de7eaee9",
+          "warnings": [],
+          "erreursNavigateur": [],
+          "axe": {
+            "version": "4.14.1",
+            "violations": []
+          }
+        },
+        {
+          "lighthouseVersion": "13.7.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "first-contentful-paint": 277.134,
+            "largest-contentful-paint": 299.701,
+            "total-blocking-time": 0,
+            "speed-index": 277.134,
+            "cumulative-layout-shift": 0
+          },
+          "finalUrl": "http://localhost:4173/tasks?userStoryId=6b30478326a77431de7eaee9",
+          "warnings": [],
+          "erreursNavigateur": []
+        },
+        {
+          "lighthouseVersion": "13.7.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "first-contentful-paint": 272.415,
+            "largest-contentful-paint": 292.6225,
+            "total-blocking-time": 0,
+            "speed-index": 272.415,
+            "cumulative-layout-shift": 0
+          },
+          "finalUrl": "http://localhost:4173/tasks?userStoryId=6b30478326a77431de7eaee9",
+          "warnings": [],
+          "erreursNavigateur": []
+        }
+      ]
+    },
+    "/meetings": {
+      "medianScores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 82
+      },
+      "medianMetrics": {
+        "first-contentful-paint": 230.392,
+        "largest-contentful-paint": 399.58799999999997,
+        "total-blocking-time": 0,
+        "speed-index": 251.3995881666612,
+        "cumulative-layout-shift": 0.0009434052403467297
+      },
+      "axe": {
+        "version": "4.14.1",
+        "violations": []
+      },
+      "samples": [
+        {
+          "lighthouseVersion": "13.7.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "first-contentful-paint": 230.392,
+            "largest-contentful-paint": 399.58799999999997,
+            "total-blocking-time": 0,
+            "speed-index": 251.3995881666612,
+            "cumulative-layout-shift": 0.0009434052403467297
+          },
+          "finalUrl": "http://localhost:4173/meetings?projectId=6b30478326a77431de7eaee7",
+          "warnings": [],
+          "erreursNavigateur": [],
+          "axe": {
+            "version": "4.14.1",
+            "violations": []
+          }
+        },
+        {
+          "lighthouseVersion": "13.7.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "first-contentful-paint": 230.04000000000002,
+            "largest-contentful-paint": 400.06,
+            "total-blocking-time": 0,
+            "speed-index": 236.21010324999656,
+            "cumulative-layout-shift": 0.0009434052403467297
+          },
+          "finalUrl": "http://localhost:4173/meetings?projectId=6b30478326a77431de7eaee7",
+          "warnings": [],
+          "erreursNavigateur": []
+        },
+        {
+          "lighthouseVersion": "13.7.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "first-contentful-paint": 297.504,
+            "largest-contentful-paint": 370.25600000000003,
+            "total-blocking-time": 0,
+            "speed-index": 297.504,
+            "cumulative-layout-shift": 0.0009434052403467297
+          },
+          "finalUrl": "http://localhost:4173/meetings?projectId=6b30478326a77431de7eaee7",
+          "warnings": [],
+          "erreursNavigateur": []
+        }
+      ]
+    }
+  }
+}

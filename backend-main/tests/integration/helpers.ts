@@ -8,12 +8,13 @@ import { Task } from "../../src/models/task"
 import { User } from "../../src/models/user"
 import { UserStory } from "../../src/models/userStory"
 import { UserRole } from "../../src/models/enums"
+import { MONGODB_VERSION } from "../global-setup"
 
 let server: MongoMemoryServer | undefined
 
 // Démarre une base MongoDB temporaire, de la même version que le service de mesure (web.mjs).
 export async function startDatabase() {
-  server = await MongoMemoryServer.create({ binary: { version: "7.0.28" } })
+  server = await MongoMemoryServer.create({ binary: { version: MONGODB_VERSION } })
   // Le pilote MongoDB charge « os » par un import() dynamique, que Jest refuse : la connexion
   // échouait avec « Missing required sub-document 'driver' ». On lui fournit donc le module.
   await mongoose.connect(server.getUri(), { runtimeAdapters: { os } })

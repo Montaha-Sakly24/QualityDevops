@@ -2,7 +2,7 @@
 
 PFE Tracker aide à suivre les projets de fin d'études. L'étudiant y gère ses sprints, ses user stories, ses tâches, ses réunions et ses rapports. Ses encadrants suivent l'avancement et valident le travail.
 
-Ce dépôt reprend une application existante pour améliorer sa qualité, sans ajouter de fonctionnalité métier. Le travail suit la démarche DMAIC : l'état de départ est le tag `v0-baseline`, l'état final sera le tag `v1-final`.
+Ce dépôt reprend une application existante pour améliorer sa qualité, sans ajouter de fonctionnalité métier. Le travail suit la démarche DMAIC : l'état de départ est le tag `v0-baseline`, l'état final est le tag `v1-final`.
 
 **Équipe :** Montaha Sakly (cheffe de projet), Wiem Assadi, Ismail Mohamed.
 
@@ -111,13 +111,7 @@ docker run -d --name pfe-mongo -p 127.0.0.1:27017:27017 mongo:7.0.28
 
 ## Lancer les tests
 
-Les tests n'ont besoin ni de Docker ni d'une base installée : une base MongoDB temporaire est créée automatiquement. Avant le tout premier lancement, télécharger cette base depuis `backend-main` (environ 630 Mo sous Windows), après `npm ci` :
-
-```sh
-node -e "require('mongodb-memory-server-core').MongoBinary.getPath({version:'7.0.28'}).then(console.log)"
-```
-
-Sans cette étape, les tests d'intégration font le téléchargement eux-mêmes et échouent s'il dépasse 10 minutes. Si le téléchargement a été interrompu, supprimer le dossier `.cache/mongodb-binaries` du dossier personnel, puis recommencer.
+Les tests n'ont besoin ni de Docker ni d'une base installée : une base MongoDB temporaire est créée automatiquement. Elle est téléchargée une seule fois, avant les tests du premier lancement (environ 630 Mo sous Windows) : ce premier lancement peut donc être long. Si le téléchargement a été interrompu, supprimer le dossier `.cache/mongodb-binaries` du dossier personnel, puis recommencer.
 
 | Commande | Dossier | Ce qui est testé |
 |---|---|---|

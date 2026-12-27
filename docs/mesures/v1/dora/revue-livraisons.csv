@@ -1,0 +1,12 @@
+livraison;commit;livraison_reprise;delai_h;fichiers;decision;raison
+c907288;112b4de;c0ff83c;20,5;docs/contrat-qualite.md;ecarte;Document du projet : précision du contrat
+505d6b5;bbd9ee4;73efccf;17,2;scripts/measure/objet.mjs et son compte rendu;ecarte;Ajout du PF et de la moyenne LCOM, aucune panne corrigée
+12bf984;4fa42c7;c907288;8,1;docs/contrat-qualite.md;ecarte;Document du projet : ajout des cibles DORA
+5d1a1e2;1db129d;12bf984;6,8;infra/mesure/compose.yaml;cas_limite;Outil de mesure : le jeton Git n'est plus écrit en clair dans la configuration. L'ancienne version fonctionnait
+5d1a1e2;1db129d;505d6b5 et 73efccf;10,8 et 28,0;scripts/measure et leur compte rendu;ecarte;Mise en conteneur des mesures, aucune panne corrigée
+e85554a;c743099;12bf984;16,5;docs/IA.md;ecarte;Document du projet
+a9239f7;3d2c771;e85554a et c0ff83c;1,1 et 46,1;docs/IA.md;ecarte;Document du projet
+5c45e0a;e0a3a88;68fb4b5;12,6;docs/analyse/plan-action.md;ecarte;Document du projet
+97ccbd7;fe0bf8c;5c45e0a;23,0;docs/analyse/plan-action.md;ecarte;Document du projet
+6f8f003;11099d1;97ccbd7;8,7;.github/workflows/ci.yml et infra/ci/quality-gate.json;ecarte;Activation prévue du seuil M17, aucune panne corrigée
+6f8f003;96c18e1;97ccbd7;8,7;docs/IA.md;ecarte;Document du projet
